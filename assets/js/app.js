@@ -32,9 +32,10 @@
   narrow.addEventListener('change', syncMenu);
 
   /* ---------- mục lục ---------- */
+  const nav = (p) => p.nav.replace(/–(?=\S)/g, '–\u2060');   // không ngắt dòng giữa (1–3)
   const pagesOf = (book) => LX.pages.filter((p) => p.book === book);
   const lessons = (book) => pagesOf(book).filter((p) => p.unit && p.unit !== 'tools');
-  const link = (p) => `<a href="#${p.id}" ${cur && cur.id === p.id ? 'aria-current="page"' : ''}><span>${p.nav}</span>${done[p.id] ? `<span class="ck" title="Đã học">${ic('check')}</span>` : ''}</a>`;
+  const link = (p) => `<a href="#${p.id}" ${cur && cur.id === p.id ? 'aria-current="page"' : ''}><span>${nav(p)}</span>${done[p.id] ? `<span class="ck" title="Đã học">${ic('check')}</span>` : ''}</a>`;
   const drawSide = () => {
     const b = LX.books.find((x) => x.id === cur.book), ls = lessons(b.id), n = ls.filter((p) => done[p.id]).length;
     const top = side.dataset.book === b.id ? side.scrollTop : 0;
@@ -57,9 +58,9 @@
   const find = (hash) => { let id = hash; while (id && !LX.byId.has(id)) id = id.includes('-') ? id.slice(0, id.lastIndexOf('-')) : ''; return id ? LX.byId.get(id) : null; };
   const pager = (p) => {
     const ps = pagesOf(p.book), i = ps.indexOf(p), a = ps[i - 1], z = ps[i + 1];
-    return `<nav class="pager" aria-label="Chuyển bài">${a ? `<a class="pv" href="#${a.id}">${ic('arrow-left')}<span><small>Bài trước</small>${a.nav}</span></a>` : ''}
+    return `<nav class="pager" aria-label="Chuyển bài">${a ? `<a class="pv" href="#${a.id}">${ic('arrow-left')}<span><small>Bài trước</small>${nav(a)}</span></a>` : ''}
       ${p.unit && p.unit !== 'tools' ? `<button type="button" class="bt dn" aria-pressed="${!!done[p.id]}">${ic(done[p.id] ? 'circle-check' : 'check')}${done[p.id] ? 'Đã học bài này' : 'Đánh dấu đã học'}</button>` : ''}
-      ${z ? `<a class="nx" href="#${z.id}"><span><small>Bài tiếp theo</small>${z.nav}</span>${ic('arrow-right')}</a>` : ''}</nav>`;
+      ${z ? `<a class="nx" href="#${z.id}"><span><small>Bài tiếp theo</small>${nav(z)}</span>${ic('arrow-right')}</a>` : ''}</nav>`;
   };
   const show = (p) => {
     cur = p;

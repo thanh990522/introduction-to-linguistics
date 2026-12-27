@@ -308,7 +308,7 @@
     blocks: [
       h('1', 'The book', 'Cuốn sách'),
       p('', 'Tô Minh Thanh (2003). *English Morphology*, **Giáo trình Hình thái học tiếng Anh**. NXB Đại học Quốc gia TP. Hồ Chí Minh, 140 trang.'),
-      p('', 'Trang web giữ cấu trúc bốn bài, thứ tự các mục, mọi ví dụ, bảng và bài tập của sách. Phần giảng giải được **viết lại** bằng hai thứ tiếng chứ không chép nguyên văn; các định nghĩa trích nguyên văn đều ngắn và ghi rõ nguồn. Hãy đọc cùng bản in, và trích dẫn từ bản in khi làm bài.'),
+      p('', 'Trang web giữ cấu trúc bốn bài, thứ tự các mục, mọi từ ví dụ, bảng và bài tập của sách. Phần giảng giải, chú nghĩa từ vựng và câu ví dụ được **viết lại** bằng hai thứ tiếng chứ không chép nguyên văn; các định nghĩa trích nguyên văn đều ngắn và ghi rõ nguồn. Hãy đọc cùng bản in, và trích dẫn từ bản in khi làm bài.'),
       h('2', 'Bibliography of the book', 'Danh mục tài liệu của sách', 140),
       tb({ head: ['Tác giả, năm', 'Tác phẩm', 'Được trích ở trang'], rows: [
         ['Arnold, I. V. (1986)', '*The English Word*. Moscow.', '46, 47, 65, 89, 92–95'],

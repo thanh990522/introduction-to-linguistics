@@ -14,16 +14,16 @@
     id: 'u4-4', nav: '4. Chín cách tạo từ (A)', short: 'Unit 4, mục 3.2.1–3.2.5', en: 'Word-formation processes: coinage to acronymy', vi: 'Các cách tạo từ (A): từ đặt từ mới đến viết tắt chữ đầu', pg: '94–97',
     blocks: [
       lead('New words appear every year. English makes them in nine ways.', 'Năm nào cũng có từ mới. Tiếng Anh tạo ra chúng bằng chín cách.'),
-      tb({ cap: 'Toàn cảnh chín cách tạo từ', pg: '94–109', head: ['Quy trình', 'Làm gì', 'Ví dụ', 'Học ở'], rows: [
-        ['① *Coinage* · đặt từ mới', 'tạo ra một từ hoàn toàn mới', '*nylon*', '[trang này](#morph-u4-4-h1)'],
-        ['② *Borrowing* · vay mượn', 'lấy từ của ngôn ngữ khác', '*garage* ← tiếng Pháp', '[trang này](#morph-u4-4-h2)'],
-        ['③ *Blending* · pha trộn', 'nhập hai từ làm một, thường mỗi từ bị cắt bớt', cw('sm(oke)') + ' + ' + cw('(f)og') + ' → *smog*', '[trang này](#morph-u4-4-h3)'],
-        ['④ *Clipping* · cắt ngắn', 'cắt bớt một từ, giữ nguyên nghĩa', cw('exam(ination)'), '[trang này](#morph-u4-4-h4)'],
-        ['⑤ *Acronymy* · viết tắt chữ đầu', 'lấy các chữ (hoặc phần) đầu của một cụm từ', '*NATO*', '[trang này](#morph-u4-4-h5)'],
-        ['⑥ *Conversion* · chuyển loại', 'đổi từ loại, không thêm gì', '*walk* (v) → *a walk* (n)', '[mục 5](#morph-u4-5)'],
-        ['⑦ *Affixation* · thêm phụ tố', 'gắn tiền tố hoặc hậu tố', '*re–* + *cycle* → *recycle*', '[mục 6](#morph-u4-6)'],
-        ['⑧ *Back-formation* · phái sinh ngược', 'bỏ phần trông giống hậu tố', '*editor* → *edit*', '[mục 6](#morph-u4-6-h4)'],
-        ['⑨ *Compounding* · ghép từ', 'ghép hai từ trở lên', '*home* + *sick* → *homesick*', '[mục 6](#morph-u4-6-h5)'],
+      tb({ cap: 'Toàn cảnh chín cách tạo từ', pg: '94–109', head: ['Quy trình', 'Làm gì', 'Ví dụ', 'Mục'], rows: [
+        ['① *Coinage* · đặt từ mới', 'tạo ra một từ hoàn toàn mới', '*nylon*', '[3.2.1](#morph-u4-4-h1)'],
+        ['② *Borrowing* · vay mượn', 'lấy từ của ngôn ngữ khác', '*garage* ← tiếng Pháp', '[3.2.2](#morph-u4-4-h2)'],
+        ['③ *Blending* · pha trộn', 'nhập hai từ làm một, thường mỗi từ bị cắt bớt', cw('sm(oke)') + ' + ' + cw('(f)og') + ' → *smog*', '[3.2.3](#morph-u4-4-h3)'],
+        ['④ *Clipping* · cắt ngắn', 'cắt bớt một từ, giữ nguyên nghĩa', cw('exam(ination)'), '[3.2.4](#morph-u4-4-h4)'],
+        ['⑤ *Acronymy* · viết tắt chữ đầu', 'lấy các chữ (hoặc phần) đầu của một cụm từ', '*NATO*', '[3.2.5](#morph-u4-4-h5)'],
+        ['⑥ *Conversion* · chuyển loại', 'đổi từ loại, không thêm gì', '*walk* (v) → *a walk* (n)', '[3.2.6](#morph-u4-5)'],
+        ['⑦ *Affixation* · thêm phụ tố', 'gắn tiền tố hoặc hậu tố', '*re–* + *cycle* → *recycle*', '[3.2.7](#morph-u4-6-h1)'],
+        ['⑧ *Back-formation* · phái sinh ngược', 'bỏ phần trông giống hậu tố', '*editor* → *edit*', '[3.2.8](#morph-u4-6-h4)'],
+        ['⑨ *Compounding* · ghép từ', 'ghép hai từ trở lên', '*home* + *sick* → *homesick*', '[3.2.9](#morph-u4-6-h5)'],
       ] }),
       tip('Nhớ công thức **2A – 3B – 4C**. <br>**A**: *Acronymy, Affixation*. <br>**B**: *Back-formation, Blending, Borrowing*. <br>**C**: *Clipping, Coinage, Compounding, Conversion*. Hai cộng ba cộng bốn là chín.', 'Mẹo nhớ đủ chín cách'),
 

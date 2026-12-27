@@ -137,7 +137,7 @@
   ];
 
   page({
-    id: 'u4-6', nav: '6. Phụ tố, phái sinh ngược, ghép từ', short: 'Unit 4, mục 3.2.7–3.2.9', en: 'Affixation, back-formation and compounding', vi: 'Các cách tạo từ (B): thêm phụ tố, phái sinh ngược, ghép từ', pg: '102–109',
+    id: 'u4-6', nav: '6. Phụ tố, phái sinh ngược, ghép từ', short: 'Unit 4, mục 3.2.7–3.2.9', en: 'Affixation, <span class="nb">back-formation</span> and compounding', vi: 'Các cách tạo từ (B): thêm phụ tố, phái sinh ngược, ghép từ', pg: '102–109',
     blocks: [
       lead('Add a piece, take a piece away, or join two words.', 'Thêm một mảnh, bớt một mảnh, hoặc ghép hai từ.'),
       h('3.2.7', 'Affixation', 'Thêm phụ tố', '102–108'),

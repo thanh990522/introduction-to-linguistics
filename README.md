@@ -4,7 +4,7 @@ Trang web song ngữ Anh – Việt để tự học ngôn ngữ học tiếng A
 
 | Tab | Sách | Tình trạng |
 | --- | --- | --- |
-| Hình thái học | *English Morphology* – Giáo trình Hình thái học tiếng Anh (2003) | Đủ 4 bài, 41 bài tập có đáp án và lời giải |
+| Hình thái học | *English Morphology* – Giáo trình Hình thái học tiếng Anh (2003) | Đủ 4 bài, 43 bài tập có đáp án và lời giải |
 | Cú pháp học | *English Syntax* (2008) | Mới có mục lục |
 | Ngữ nghĩa học | Giáo trình Ngữ nghĩa học tiếng Anh (2007) | Mới có mục lục |
 
@@ -22,7 +22,7 @@ Không cần cài đặt hay biên dịch. Mở tệp `index.html` bằng trình
 | `assets/js/exercises.js` | Bài tập: chấm điểm, đáp án, lời giải |
 | `assets/js/widgets.js` | Hoạt động tương tác (cắt hình vị, phòng cắt IC, thẻ ghi nhớ…) |
 | `assets/js/app.js` | Tab, mục lục, tìm kiếm, song ngữ, nền tối, toàn màn hình |
-| `data/morphology/` | Nội dung cuốn Hình thái học, mỗi tệp một bài |
+| `data/morphology/` | Nội dung cuốn Hình thái học, mỗi bài một nhóm tệp |
 | `data/coming-soon.js` | Mục lục hai cuốn chưa soạn |
 
 Cách viết nội dung được ghi ở đầu tệp `assets/js/core.js` và `assets/js/exercises.js`.
