@@ -124,7 +124,7 @@
     const o = lay(root, 0); draw(o, o.l + 6);
     const W = Math.ceil(o.l + o.r + 12);
     const words = LX.leaves(root).map((l) => dash(l[0])).join(' + ');
-    return `<svg class="tree" viewBox="0 0 ${W} ${bottom}" style="max-width:${W}px" role="img" aria-label="Sơ đồ cây của ${LX.esc(root[0])}: ${LX.esc(words)}"><g class="tlines">${out.l}</g>${out.n}</svg>`;
+    return `<svg class="tree" viewBox="0 0 ${W} ${bottom}" style="width:${(W / 16).toFixed(2)}rem;min-width:${(W / 20).toFixed(2)}rem" role="img" aria-label="Sơ đồ cây của ${LX.esc(root[0])}: ${LX.esc(words)}"><g class="tlines">${out.l}</g>${out.n}</svg>`;
   };
 
   /* ---------- các khối nội dung ---------- */

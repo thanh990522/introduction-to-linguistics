@@ -12,7 +12,7 @@
   /* ---------- thanh trên cùng ---------- */
   const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 11h12l5 9-5 9H3z" fill="#8ec9ff"/><path d="M19 11h18v18H19l5-9z" fill="#ffd84d"/></svg>';
   $('#top').innerHTML = `
-    <button class="ib menu" type="button" aria-label="Mở mục lục" aria-controls="side" aria-expanded="false">${ic('menu')}</button>
+    <button class="ib menu" type="button" aria-label="Mục lục" title="Ẩn/hiện mục lục" aria-controls="side">${ic('menu')}</button>
     <a class="brand" href="#${LX.books[0].id}">${LOGO}<span>Nhập môn<br>Ngôn ngữ học</span></a>
     <nav class="tabs" aria-label="Chọn sách">${LX.books.map((b) => `<a class="tab" data-tab="${b.id}" href="#${b.id}">${b.vi}<small lang="en">${b.en}</small></a>`).join('')}</nav>
     <div class="tools">
@@ -21,13 +21,15 @@
         <button type="button" data-l="both">Song ngữ</button><button type="button" data-l="en" aria-label="Chỉ tiếng Anh">EN</button><button type="button" data-l="vi" aria-label="Chỉ tiếng Việt">VI</button>
       </div>
       <button class="ib theme" type="button"></button>
-      <button class="ib full" type="button" aria-label="Toàn màn hình" title="Toàn màn hình">${ic('maximize')}</button>
-      <button class="ib hideside" type="button" aria-label="Ẩn hoặc hiện mục lục" title="Ẩn/hiện mục lục">${ic('panel-left')}</button>
+      <button class="find full" type="button"></button>
     </div>`;
   const syncLang = () => document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === html.dataset.lang));
   const syncTheme = () => { const dark = html.dataset.theme === 'dark', b = $('.theme'); b.innerHTML = ic(dark ? 'sun' : 'moon'); b.title = dark ? 'Nền sáng' : 'Nền tối'; b.setAttribute('aria-label', b.title); };
+  const narrow = matchMedia('(max-width: 980px)');
+  const syncMenu = () => $('.menu').setAttribute('aria-expanded', narrow.matches ? side.classList.contains('open') : !html.classList.contains('no-side'));
   if (LX.load('noside', false)) html.classList.add('no-side');
-  syncLang(); syncTheme();
+  syncLang(); syncTheme(); syncMenu();
+  narrow.addEventListener('change', syncMenu);
 
   /* ---------- mục lục ---------- */
   const pagesOf = (book) => LX.pages.filter((p) => p.book === book);
@@ -46,7 +48,7 @@
   };
   const drawer = (open) => {
     side.classList.toggle('open', open);
-    $('.menu').setAttribute('aria-expanded', open);
+    syncMenu();
     const old = $('.shade'); if (old) old.remove();
     if (open) { const s = document.createElement('button'); s.className = 'shade'; s.type = 'button'; s.setAttribute('aria-label', 'Đóng mục lục'); s.onclick = () => drawer(false); document.body.append(s); const f = $('a', side); if (f) f.focus(); }
   };
@@ -65,12 +67,12 @@
     html.dataset.book = b.id;
     document.title = (p.id === b.id ? '' : LX.plain(p.vi || p.nav) + ' · ') + b.vi + ' · Nhập môn Ngôn ngữ học';
     const toc = (p.blocks || []).filter((x) => x.k === 'h' || (x.k === 'ex')).map((x) => x.k === 'h' ? [x.id, (x.no ? x.no + (/[①-⑳]/.test(x.no) ? ' ' : '. ') : '') + LX.plain(LX.md(x.vi))] : [p.id + '-' + x.id, x.short || (x.title || 'Exercise ' + x.no)]);
-    main.innerHTML = `<header class="ph">
-        <p class="crumb">${u ? `${u.vi}${u.en ? ` <span lang="en">(${u.en})</span>` : ''}` : (p.crumb || '')}</p>
+    main.innerHTML = `<header class="ph${p.hero ? ' has-w' : ''}">
+        <div class="phl"><p class="crumb">${u ? `${u.vi}${u.en ? ` <span lang="en">(${u.en})</span>` : ''}` : (p.crumb || '')}</p>
         <h1 tabindex="-1"><span class="ht"><span class="en" lang="en">${LX.md(p.en)}</span><span class="vi">${LX.md(p.vi)}</span></span></h1>
-        ${p.pg || p.meta ? `<p class="meta">${p.pg ? 'Sách gốc: trang ' + p.pg : ''}${p.pg && p.meta ? ' · ' : ''}${p.meta || ''}</p>` : ''}
-        ${p.hero ? LX.R.w({ name: p.hero, o: p.heroOpts }) : ''}
+        ${p.pg || p.meta ? `<p class="meta">${p.pg ? 'Sách gốc: trang ' + p.pg : ''}${p.pg && p.meta ? ' · ' : ''}${p.meta || ''}</p>` : ''}</div>
         ${toc.length > 1 ? `<nav class="toc" aria-label="Trong bài này">${toc.map((t) => `<a href="#${t[0]}">${t[1]}</a>`).join('')}</nav>` : ''}
+        ${p.hero ? LX.R.w({ name: p.hero, o: p.heroOpts }) : ''}
       </header>
       <article class="body">${LX.renderBlocks(p)}</article>${pager(p)}
       <footer class="foot">${b.foot || ''}</footer>`;
@@ -89,6 +91,38 @@
     if (fresh && first !== true) $('h1', main).focus({ preventScroll: true });
   };
   window.addEventListener('hashchange', route);
+
+  /* ---------- toàn màn hình ----------
+   * Bật bằng nút, phím F hoặc F11. Mục lục tự ẩn, thanh trên cùng thu lên khi cuộn xuống.
+   * Trình duyệt không cho phóng to (iPhone, khung nhúng) thì nội dung vẫn chiếm hết cửa sổ. */
+  const fsNow = matchMedia('(display-mode: fullscreen)');
+  let sideWas = false, spot = null;
+  const findSpot = () => { const el = window.scrollY > 40 && [...main.querySelectorAll('.body > *, .it, tbody tr, .bl > li')].find((x) => x.offsetParent && x.getBoundingClientRect().top > 60); return el ? [el, el.getBoundingClientRect().top] : null; };
+  const syncFull = () => { const on = html.classList.contains('fs'), b = $('.full'), t = on ? 'Thoát toàn màn hình' : 'Toàn màn hình'; b.innerHTML = `${ic(on ? 'minimize' : 'maximize')}<span>${on ? 'Thu nhỏ' : t}</span>`; b.title = t + ' (phím F)'; b.setAttribute('aria-label', t); };
+  const setFs = (on) => {
+    if (on === html.classList.contains('fs')) return;
+    const at = spot || findSpot(); spot = null;
+    html.classList.toggle('fs', on);
+    if (on) { sideWas = html.classList.contains('no-side'); html.classList.add('no-side'); } else html.classList.toggle('no-side', sideWas);
+    syncFull(); syncMenu();
+    if (at) window.scrollBy(0, at[0].getBoundingClientRect().top - at[1]);
+  };
+  const toggleFs = () => {
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (html.classList.contains('fs')) { setFs(false); return; }
+    spot = findSpot();
+    if (html.requestFullscreen) html.requestFullscreen().catch(() => setFs(true)); else setFs(true);
+  };
+  const onFs = () => setFs(!!document.fullscreenElement || fsNow.matches);
+  document.addEventListener('fullscreenchange', onFs);
+  fsNow.addEventListener('change', onFs);
+  syncFull(); onFs();
+  let lastY = 0;
+  window.addEventListener('scroll', () => {
+    const y = Math.max(0, window.scrollY);
+    if (Math.abs(y - lastY) < 8) return;
+    html.classList.toggle('bar-up', y > lastY && y > 160); lastY = y;
+  }, { passive: true });
 
   /* ---------- phát âm ---------- */
   const synth = window.speechSynthesis;
@@ -153,12 +187,15 @@
   /* ---------- sự kiện chung ---------- */
   document.addEventListener('click', (e) => {
     const say = e.target.closest('.say'); if (say) { e.preventDefault(); speak(say.dataset.say, say); return; }
-    if (e.target.closest('.menu')) { drawer(!side.classList.contains('open')); return; }
+    if (e.target.closest('.full')) { toggleFs(); return; }
+    if (e.target.closest('.menu')) {
+      if (narrow.matches) drawer(!side.classList.contains('open'));
+      else { const at = findSpot(), off = html.classList.toggle('no-side'); if (!html.classList.contains('fs')) LX.save('noside', off); syncMenu(); if (at) window.scrollBy(0, at[0].getBoundingClientRect().top - at[1]); }
+      return;
+    }
     if (e.target.closest('.find')) { openFind(); return; }
     const l = e.target.closest('.seg [data-l]'); if (l) { html.dataset.lang = l.dataset.l; LX.save('lang', l.dataset.l); syncLang(); return; }
     if (e.target.closest('.theme')) { html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'; LX.save('theme', html.dataset.theme); syncTheme(); return; }
-    if (e.target.closest('.full')) { if (document.fullscreenElement) document.exitFullscreen(); else if (html.requestFullscreen) html.requestFullscreen().catch(() => {}); return; }
-    if (e.target.closest('.hideside')) { LX.save('noside', html.classList.toggle('no-side')); return; }
     const dn = e.target.closest('.dn');
     if (dn) { if (done[cur.id]) delete done[cur.id]; else done[cur.id] = 1; LX.save('done', done); const box = dn.closest('.pager'); box.outerHTML = pager(cur); $('.dn', main).focus(); drawSide(); return; }
     // bấm lại đúng liên kết của trang đang mở: cuộn tới chỗ đó
@@ -169,10 +206,10 @@
     LX.exKey(e);
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
     if (e.key === '/' && !typing && !dlg.open) { e.preventDefault(); openFind(); }
+    if (/^f$/i.test(e.key) && !typing && !dlg.open && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); toggleFs(); }
     if (e.key === 'Escape' && side.classList.contains('open')) { drawer(false); $('.menu').focus(); }
   });
   document.addEventListener('toggle', (e) => { if (e.target.open) LX.drawTrees(e.target); }, true);
-  document.addEventListener('fullscreenchange', () => { $('.full').innerHTML = ic(document.fullscreenElement ? 'minimize' : 'maximize'); });
 
   route(true);
 })();

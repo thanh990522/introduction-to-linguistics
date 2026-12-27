@@ -98,7 +98,7 @@
 
   /* =============== Bài tập 4–8 =============== */
   page({
-    id: 'u4-exb', nav: 'Bài tập B: cắt, trộn, viết tắt (4–8)', short: 'Unit 4, bài tập B', en: 'Exercises on clipping, blending, acronymy and back-formation', vi: 'Bài tập B: cắt ngắn, pha trộn, viết tắt, phái sinh ngược', pg: '114–115',
+    id: 'u4-exb', nav: 'Bài tập B: cắt, trộn, viết tắt (4–8)', short: 'Unit 4, bài tập B', en: 'Exercises: clipping, blending, acronymy, back-formation', vi: 'Bài tập B: cắt ngắn, pha trộn, viết tắt, phái sinh ngược', pg: '114–115',
     meta: 'Gõ câu trả lời bằng tiếng Anh, không phân biệt chữ hoa chữ thường',
     blocks: [
       ex({ id: 'ex4', no: 4, pg: 114, key: 'tr. 135', type: 'text', cols: 2,
