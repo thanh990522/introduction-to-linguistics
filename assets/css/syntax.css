@@ -150,3 +150,41 @@ tbody td > .en + .vi { color: var(--ink-2); }
   .fnn:empty { display: none; }
 }
 @media print { .stb, .str { display: none !important; } }
+
+/* ---------- tập cắt thành tố ---------- */
+.icc { margin-top: .8rem; }
+.icp { margin: .9rem 0; padding: 1.1rem 1.2rem 1rem; background: var(--page); color: var(--ink); border-radius: var(--r); display: grid; gap: .6rem; }
+.icp .vi { color: var(--ink-2); }
+.icp .tct { min-height: 4.4rem; }
+.icu { display: inline-flex; align-items: center; background: var(--panel); border-radius: .3em; }
+.icg { position: relative; width: 1.75rem; height: 2.75rem; display: grid; place-items: center; color: var(--accent); cursor: pointer; }
+.icg::before { content: ''; position: absolute; inset: .35rem auto .35rem 50%; border-left: 2px dashed var(--line-2); }
+.icg .ic { position: relative; width: 1.1rem; height: 1.1rem; opacity: 0; background: var(--panel); }
+.icg:hover .ic, .icg:focus-visible .ic, .icg.hint .ic { opacity: 1; }
+.icg:hover::before, .icg:focus-visible::before, .icg.hint::before { border-left: 3px solid var(--red); }
+.icg.hint { background: var(--t-b); color: var(--t-ink); border-radius: .3em; } .icg.hint .ic { background: none; }
+.icm { min-height: 3.2em; line-height: 1.55; } .icm [lang='en'] { font-family: var(--serif); font-size: 1.08em; }
+.icm b .ic { margin-right: .35em; vertical-align: -.2em; } .icm .yes { color: var(--t-d); } .icm .no { color: #ffb3bb; }
+
+/* ---------- các kiểu sơ đồ khác: giá nến, Reed–Kellogg ---------- */
+.odg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.4rem 2rem; }
+.odg figure { display: grid; gap: .5rem; align-content: start; background: var(--panel); border-radius: var(--r); padding: 1rem 1.2rem; }
+.odg figcaption { font-weight: 600; }
+.odg svg { width: 100%; max-width: 24rem; height: auto; overflow: visible; }
+.odg svg text { font: 400 20px var(--serif); fill: var(--ink); text-anchor: middle; }
+.odg svg path { fill: none; stroke: var(--ink-2); stroke-width: 1.8; } .odg svg path.hd { fill: var(--accent); stroke: none; } .odg svg path.rd { stroke: var(--red); }
+.odg .vi { color: var(--ink-2); }
+
+/* ---------- thang tầng: từ → cụm từ → mệnh đề → câu ---------- */
+.lad { display: grid; gap: .5rem; }
+.lad li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .8rem; padding: .6rem 1rem; border-radius: var(--r); background: var(--panel); margin-left: calc(var(--i) * clamp(.6rem, 3cqi, 3rem)); }
+.lad b { font: 700 1.2rem/1.3 var(--serif); color: var(--accent); }
+.lad i { font: 400 1.12rem/1.4 var(--serif); }
+.odg.sm { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+.odg.wide { grid-template-columns: minmax(0, 1fr); }
+.odg.wide svg { max-width: none; min-width: 47rem; }
+.odg svg circle, .odg svg path.pin { fill: var(--accent); } .odg svg path.pin { stroke: none; }
+.odg svg circle.o { fill: var(--panel); stroke: var(--accent); stroke-width: 4; }
+.odg svg path.bar { stroke: var(--accent); stroke-width: 12; } .odg svg path.hr { fill: var(--red); stroke: none; }
+.odg svg path.rt { stroke: var(--accent); stroke-width: 3.5; } .odg svg path.dash { stroke-dasharray: 5 6; }
+.odg svg text.b { font-weight: 700; font-size: 18px; } .odg svg text.v { font: 500 15px var(--sans); fill: var(--ink-2); } .odg svg text.i { font-style: italic; font-size: 17px; }

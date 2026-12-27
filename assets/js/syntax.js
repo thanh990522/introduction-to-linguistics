@@ -122,7 +122,7 @@
     place(top, 0);
     all.sort((a, b) => a.id - b.id);
     const lfs = all.filter((o) => !o.kids.length);
-    const foot = (o) => y[o.d] + 24 + o.ann.length * 15;
+    const foot = (o) => o.n.lab ? y[o.d] + 24 + o.ann.length * 15 : y[o.d] - 3;   // nhánh không nhãn: nối thẳng xuống từ
     let e = '', g = '';
     all.forEach((o) => {
       if (o.up) e += `<path class="se${o.n.dash ? ' dash' : ''}" data-e="${o.id}" data-d="${o.d}" d="M${o.up.px.toFixed(1)} ${foot(o.up) + 2}L${o.px.toFixed(1)} ${y[o.d] - 1}"/>`;
@@ -134,7 +134,7 @@
         e += `<path class="se tri tmp" data-f="${o.d}" d="M${o.px.toFixed(1)} ${foot(o) + 2}L${(a.px - a.ww / 2 - 4).toFixed(1)} ${base - 1}H${(z.px + z.ww / 2 + 4).toFixed(1)}Z"/>`;
       }
       const lab = `${esc(o.n.lab)}${o.n.sub ? `<tspan class="ssub" dy="4">${o.n.sub}</tspan>` : ''}`;
-      g += `<g class="sn${o.cat ? ' c' + o.cat : ''}" data-i="${o.id}" data-d="${o.d}">${o.cat ? `<rect class="sp" x="${(o.px - o.lw / 2).toFixed(1)}" y="${y[o.d]}" width="${o.lw.toFixed(1)}" height="24" rx="6"/>` : ''}<text class="sl" x="${o.px.toFixed(1)}" y="${y[o.d] + 17}">${lab}</text>${o.ann.map((t, k) => `<text class="sa" x="${o.px.toFixed(1)}" y="${y[o.d] + 24 + 12 + k * 15}">${esc(t)}</text>`).join('')}<rect class="sh" x="${(o.px - Math.max(o.lw, 40) / 2).toFixed(1)}" y="${y[o.d] - 9}" width="${Math.max(o.lw, 40).toFixed(1)}" height="${42 + o.ann.length * 13}"/></g>`;
+      if (o.n.lab) g += `<g class="sn${o.cat ? ' c' + o.cat : ''}" data-i="${o.id}" data-d="${o.d}">${o.cat ? `<rect class="sp" x="${(o.px - o.lw / 2).toFixed(1)}" y="${y[o.d]}" width="${o.lw.toFixed(1)}" height="24" rx="6"/>` : ''}<text class="sl" x="${o.px.toFixed(1)}" y="${y[o.d] + 17}">${lab}</text>${o.ann.map((t, k) => `<text class="sa" x="${o.px.toFixed(1)}" y="${y[o.d] + 24 + 12 + k * 15}">${esc(t)}</text>`).join('')}<rect class="sh" x="${(o.px - Math.max(o.lw, 40) / 2).toFixed(1)}" y="${y[o.d] - 9}" width="${Math.max(o.lw, 40).toFixed(1)}" height="${42 + o.ann.length * 13}"/></g>`;
     });
     const w = lfs.map((o) => `<text class="sw2${o.b ? ' b' : ''}${/^(φ|\[E\])$/.test(o.text) ? ' nil' : ''}" data-w="${o.i}" x="${o.px.toFixed(1)}" y="${base + 19}">${esc(o.text)}</text>`).join('');
     const W = Math.ceil(top.w);
@@ -282,7 +282,7 @@
     let i = 0, r = 0;
     const draw = (focus) => {
       const x = o.items[i];
-      el.innerHTML = `<p class="wt">${o.title}</p>${o.sub ? `<p class="ws">${o.sub}</p>` : ''}
+      el.innerHTML = `<p class="wt">${md(o.title)}</p>${o.sub ? `<p class="ws">${md(o.sub)}</p>` : ''}
         ${o.items.length > 1 ? `<div class="row twc" role="group" aria-label="Chọn ví dụ">${o.items.map((y, k) => `<button type="button" class="bt" data-i="${k}" aria-pressed="${k === i}" lang="en">${esc(y.s || y.w)}</button>`).join('')}</div>` : ''}
         <p class="tww" lang="en">${esc(x.w)}</p>
         <div class="twr" role="group" aria-label="Chọn cách hiểu">${x.r.map((y, k) => `<button type="button" data-k="${k}" aria-pressed="${k === r}"><b>${'ABCD'[k]}</b><span><span class="en" lang="en">${md(y.en)}</span><span class="vi">${md(y.vi)}</span></span></button>`).join('')}</div>
@@ -302,7 +302,7 @@
     let at = 0;
     const draw = (focus) => {
       const x = o.items[at], k = x[1] === 1 ? 'good' : x[1] ? 'may' : 'bad';
-      el.innerHTML = `<p class="wt">${o.title}</p>${o.sub ? `<p class="ws">${o.sub}</p>` : ''}
+      el.innerHTML = `<p class="wt">${md(o.title)}</p>${o.sub ? `<p class="ws">${md(o.sub)}</p>` : ''}
         <p class="slt" lang="en">${x[1] === 1 ? '' : `<span class="star">${x[1] ? '?' : '*'}</span>`}${o.pre ? md(o.pre) + ' ' : ''}<span class="slg ${k}">${esc(tidy(x[0]))}</span>${o.post ? (/^[.,?!]/.test(o.post) ? '' : ' ') + md(o.post) : ''}</p>
         <div class="row slc" role="group" aria-label="Chọn từ để thử vào ô trống">${o.items.map((y, i) => `<button type="button" class="bt" lang="en" data-i="${i}" aria-pressed="${i === at}">${esc(tidy(y[0]))}</button>`).join('')}</div>
         <p class="slm ${k}" aria-live="polite"><b>${ic(k === 'good' ? 'circle-check' : k === 'may' ? 'circle-help' : 'circle-x')}${k === 'good' ? 'Dùng được.' : k === 'may' ? 'Đáng ngờ.' : 'Không dùng được.'}</b> ${md(x[2] || '')}</p>`;
@@ -321,7 +321,7 @@
     const draw = (focus) => {
       let n = 'a'; const seen = path.map((k) => { const d = o.nodes[n], c = d.a[k]; const r = `<li><span>${md(d.q)}</span><b>${md(c[0])}</b></li>`; n = c[1]; return r; });
       const end = n.startsWith('r:') ? o.ends[n.slice(2)] : null, d = end ? null : o.nodes[n];
-      el.innerHTML = `<p class="wt">${o.title}</p>${o.sub ? `<p class="ws">${o.sub}</p>` : ''}${seen.length ? `<ol class="flp">${seen.join('')}</ol>` : ''}
+      el.innerHTML = `<p class="wt">${md(o.title)}</p>${o.sub ? `<p class="ws">${md(o.sub)}</p>` : ''}${seen.length ? `<ol class="flp">${seen.join('')}</ol>` : ''}
         <div class="flq" aria-live="polite">${end ? `<p class="fle"><b>${end[0]}</b> <span class="en" lang="en">${md(end[1])}</span><span class="vi">${md(end[2])}</span></p>${end[3] ? `<p class="flx">${md(end[3])}</p>` : ''}`
         : `<p class="flh"><span class="en" lang="en">${md(d.en || '')}</span><span class="vi">${md(d.q)}</span></p><div class="fla">${d.a.map((c, k) => `<button type="button" class="bt" data-k="${k}"><b>${md(c[0])}</b>${c[2] ? `<small>${md(c[2])}</small>` : ''}</button>`).join('')}</div>`}</div>
         ${path.length ? `<div class="row"><button type="button" class="bt" data-g="back">${ic('undo-2')}Lùi lại</button><button type="button" class="bt" data-g="new">${ic('rotate-ccw')}Làm lại từ đầu</button></div>` : ''}`;
@@ -335,5 +335,48 @@
     draw();
   };
   LX.W.flow.text = (o) => (Object.values(o.nodes).map((n) => `${n.en || ''} ${n.q}`).join(' ') + ' ' + Object.values(o.ends).map((x) => x.join(' ')).join(' ')).replace(/[*]/g, '');
+  /* ---------- tập cắt thành tố: tìm đúng chỗ cắt ở từng tầng ---------- */
+  /* o: { title, sub, items: [{ t: '[[Max < [sat < here]] …]', vi, why: ['lời giải cho nhát 1', …] }, …] }, các nhát đi theo từng tầng, từ trên xuống */
+  LX.W.icut = (el, o) => {
+    let at = 0, list, done, miss, msg, hint;
+    const wordsOf = (n) => n.kids ? n.kids.flatMap(wordsOf) : n.t.split(' ');
+    const join = (a) => a.join(' ').replace(/ (’)/g, '$1');
+    const start = () => {
+      const root = cutParse(o.items[at].t); list = []; done = 0; miss = 0; msg = ''; hint = false;
+      const q = [root]; while (q.length) { const n = q.shift(); if (n.kids) { list.push(n); q.push(...n.kids); } }
+      list.forEach((n) => { n.split = false; });
+    };
+    const show = (n, cur) => {
+      if (n.split) return `<span class="tcn go-${n.op === '<' ? 'l' : n.op === '>' ? 'r' : n.op === '+' ? 'c' : 'x'}">${n.kids.map((k, i) => (i ? `<i class="tcv" aria-hidden="true">${n.op === '<' || n.op === '>' ? '<u></u>' : ''}</i>` : '') + show(k, cur)).join('')}</span>`;
+      const w = wordsOf(n);
+      if (n !== cur) return `<span class="tcl">${w.map(esc).join(' ').replace(/ ’/g, '’')}</span>`;
+      const ok = n.kids.slice(0, -1).reduce((a, k) => [...a, (a[a.length - 1] || 0) + wordsOf(k).length], []);
+      return `<span class="tcl icu">${w.map((x, i) => (i ? `<button type="button" class="icg${hint && ok.includes(i) ? ' hint' : ''}" data-g="${i}" aria-label="Cắt giữa ${esc(w[i - 1])} và ${esc(x)}">${ic('scissors')}</button>` : '') + `<span>${esc(x)}</span>`).join('')}</span>`;
+    };
+    const draw = (focus) => {
+      const cur = list[done], x = o.items[at];
+      el.innerHTML = `<p class="wt">${md(o.title)}</p>${o.sub ? `<p class="ws">${md(o.sub)}</p>` : ''}
+        ${o.items.length > 1 ? `<div class="row icc" role="group" aria-label="Chọn câu">${o.items.map((y, k) => `<button type="button" class="bt" data-i="${k}" aria-pressed="${k === at}" lang="en">${esc(join(wordsOf(cutParse(y.t))))}</button>`).join('')}</div>` : ''}
+        <div class="icp"><div class="scroll"><span class="tct" lang="en">${show(list[0], cur)}</span></div>${x.vi ? `<p class="vi">${md(x.vi)}</p>` : ''}</div>
+        <p class="icm" aria-live="polite">${msg || `Nhát 1 trong ${list.length}: bấm vào chỗ chia cụm này thành hai phần lớn nhất.`}</p>
+        <div class="row">${cur ? `<button type="button" class="bt" data-a="hint">${ic('lightbulb')}Gợi ý</button>` : ''}<button type="button" class="bt" data-a="new">${ic('rotate-ccw')}Làm lại</button></div>`;
+      const t = el.querySelector('.icu'); if (t) { const s = el.querySelector('.icp .scroll'), a = t.getBoundingClientRect(), b = s.getBoundingClientRect(); if (a.left < b.left || a.right > b.right) s.scrollLeft += a.left - b.left - 12; }
+      if (focus) { const f = el.querySelector(focus) || el.querySelector('.icg') || el.querySelector('[data-a="new"]'); if (f) f.focus({ preventScroll: true }); }
+    };
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-g], [data-a], [data-i]'); if (!b) return;
+      if (b.dataset.i) { at = +b.dataset.i; start(); draw(`[data-i="${at}"]`); return; }
+      if (b.dataset.a === 'new') { start(); draw('.icg'); return; }
+      if (b.dataset.a === 'hint') { hint = true; miss++; msg = 'Chỗ cắt đúng đang sáng lên.'; draw('.icg.hint'); return; }
+      const n = list[done], g = +b.dataset.g, w = wordsOf(n);
+      const cuts = n.kids.slice(0, -1).reduce((a, k) => [...a, (a[a.length - 1] || 0) + wordsOf(k).length], []);
+      if (!cuts.includes(g)) { miss++; msg = `<b class="no">${ic('circle-x')}Chưa đúng.</b> <span lang="en">“${esc(join(w.slice(0, g)))}”</span> và <span lang="en">“${esc(join(w.slice(g)))}”</span> không phải hai phần trực tiếp của cụm này. Thử thay từng phần bằng một từ xem.`; draw(`[data-g="${g}"]`); return; }
+      const why = (o.items[at].why || [])[done]; n.split = true; done++; hint = false;
+      msg = `<b class="yes">${ic('circle-check')}Đúng.</b> ${n.kids.map((k) => `<span lang="en">${esc(join(wordsOf(k)))}</span>`).join(' | ')}${why ? `. ${md(why)}` : ''}${done === list.length ? `<br><b class="yes">Xong!</b> ${list.length} nhát cắt, ${miss ? miss + ' lần cần sửa hoặc gợi ý' : 'không sai lần nào'}.` : `<br>Nhát ${done + 1} trong ${list.length}.`}`;
+      draw('.icg');
+    });
+    start(); draw();
+  };
+  LX.W.icut.text = (o) => o.items.map((x) => cutText(cutParse(x.t)) + ' ' + (x.vi || '') + ' ' + (x.why || []).join(' ')).join(' ').replace(/[*]/g, '');
   LX.W.two.text = (o) => o.items.map((x) => x.w + ' ' + x.r.map((y) => `${y.en} ${y.vi}`).join(' ')).join(' ').replace(/[*]/g, '');
 })();
