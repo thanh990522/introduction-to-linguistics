@@ -130,6 +130,7 @@
         ['106', '*My bother*', '*My brother*', 'Hai lần'],
         ['107', '*Many nouns … takes*', '*take*', 'Ngữ pháp'],
         ['108', '*his son’s health*', '*her son’s health*', 'Chủ ngữ là *She*'],
+        ['111', '*Anxious, however, take*', '*takes*', 'Ngữ pháp'],
         ['111', '*a affirmative answer*', '*an affirmative answer*', 'Mạo từ'],
         ['111', '*oblibatory*', '*obligatory*', 'Chính tả'],
         ['111', '*adjectives complements*', '*adjective complements*', 'Số ít'],
