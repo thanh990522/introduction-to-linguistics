@@ -147,6 +147,30 @@ html[data-book='morph'] { --c-s: #0f4034; }
 .rhy .sy.x { font-weight: 700; color: var(--ink); } .rhy .sy.x::before { width: 1.7rem; height: 1.7rem; margin-bottom: 0; background: var(--accent); }
 .rhy .sp { width: .5rem; } .rhy .vi { flex-basis: 100%; color: var(--ink-2); }
 
+/* ---------- đồng hồ làm bài ---------- */
+.ckb { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 2rem; margin: .6rem 0 .9rem; }
+.ckt { font: 700 clamp(2.6rem, 6cqw, 4rem)/1.1 var(--sans); font-variant-numeric: tabular-nums; min-width: 4.6em; }
+.ckp { display: flex; gap: .5rem; } .ckp li { flex: 1 1 0; display: grid; gap: .3rem; font-size: .92rem; color: var(--chalk-2); }
+.ckp i { display: block; height: .7rem; border-radius: 99px; background: rgb(255 255 255 / .16); overflow: hidden; } .ckp i b { display: block; height: 100%; background: var(--t-b); transform-origin: 0 0; transition: transform .4s linear; }
+.ckp .on { color: var(--chalk); font-weight: 600; } .cks:not(:empty) { margin-top: .8rem; font-weight: 600; }
+/* ---------- nét nghĩa ---------- */
+.fts { display: inline-flex; flex-wrap: wrap; gap: .3rem; vertical-align: middle; }
+.ft { font: 600 1rem/1.3 var(--serif); padding: .12em .6em; border-radius: 99px; color: var(--t-ink); background: var(--t-d); } .ft.m { background: var(--t-i); } .ft.z { background: var(--t-x); }
+.kin { border-collapse: separate; border-spacing: .3rem; margin: .8rem -.3rem; min-width: min(100%, 40rem); }
+.widget .kin thead th { font: 600 .92rem/1.3 var(--sans); color: var(--chalk-2); padding: .2rem .4rem; background: none; border: 0; text-align: center; }
+.kin td { text-align: center; vertical-align: middle; font: 700 1.3rem/1.2 var(--serif); padding: .55rem .9rem; border: 0; border-radius: 8px; background: rgb(255 255 255 / .1); color: var(--chalk-2); transition: background-color .2s, color .2s; }
+.kin td[lang='vi'] { font: 600 1.15rem/1.35 var(--sans); }
+.kin td.on { background: var(--t-b); color: var(--t-ink); } .kis { line-height: 1.9; }
+@container (max-width: 30rem) { .kin { min-width: 0; border-spacing: .2rem; margin-inline: -.2rem; } .kin td { padding: .55rem .25rem; font-size: 1.05rem; } .kin td[lang='vi'] { font-size: 1rem; } }
+.k1 th:first-child, .k1 td:first-child { white-space: nowrap; }
+.iq .vq { font: 600 1.12rem/1.4 var(--sans); }
+.odg .bearp circle, .odg .bearp ellipse { fill: #b9814a; stroke: #7a4f26; stroke-width: 1.5; } .odg .bearp .k { fill: #2b1a0b; stroke: none; }
+.why > .tbw, .why > .odg, .why > .map { margin-block: .7rem; }
+/* ---------- bài viết mẫu ---------- */
+.essay { display: grid; gap: .9rem; margin-top: .7rem; padding: 1rem 1.2rem; border-left: 4px solid var(--accent); background: var(--panel); border-radius: 0 var(--r) var(--r) 0; }
+.essay > .bi { display: grid; gap: .3rem 2rem; } .essay h4 { font-size: 1.02rem; }
+@container (min-width: 60rem) { .essay > .bi { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
 /* ---------- hỏi từng câu ---------- */
 .flp { display: grid; gap: .3rem; margin: .9rem 0 0; font-size: .97rem; }
 .flp li { display: flex; flex-wrap: wrap; gap: 0 .7rem; padding-left: 1rem; border-left: 3px solid rgb(255 255 255 / .3); color: var(--chalk-2); }
@@ -207,9 +231,12 @@ tbody td > .en + .vi { color: var(--ink-2); }
 .odg.sm { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
 .odg.wide { grid-template-columns: minmax(0, 1fr); }
 .odg.wide svg { max-width: none; min-width: 47rem; }
-.odg svg circle, .odg svg path.pin { fill: var(--accent); } .odg svg path.pin { stroke: none; }
+.odg svg > circle, .odg svg path.pin { fill: var(--accent); } .odg svg path.pin { stroke: none; }
 .odg svg circle.o { fill: var(--panel); stroke: var(--accent); stroke-width: 4; }
 .odg svg path.bar { stroke: var(--accent); stroke-width: 12; } .odg svg path.hr { fill: var(--red); stroke: none; }
 .odg svg path.ice { fill: var(--page); stroke: var(--accent); stroke-width: 2.5; } .odg svg path.deep { fill: color-mix(in srgb, var(--accent) 14%, var(--panel)); stroke: var(--accent); stroke-width: 2.5; } .odg svg path.sea { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 5; } .odg svg tspan.cut { fill: var(--red); font-weight: 700; text-decoration: line-through; }
 .odg svg path.rt { stroke: var(--accent); stroke-width: 3.5; } .odg svg path.dash { stroke-dasharray: 5 6; }
 .odg svg text.b { font-weight: 700; font-size: 18px; } .odg svg text.v { font: 500 15px var(--sans); fill: var(--ink-2); } .odg svg text.i { font-style: italic; font-size: 17px; }
+.outl { list-style: decimal; padding-left: 1.5rem; display: grid; gap: .55rem; margin-top: .6rem; } .outl > li::marker { font-weight: 700; color: var(--accent); }
+.outl .bi { display: grid; gap: .1rem 2rem; } @container (min-width: 60rem) { .outl .bi { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.dlg { display: grid; gap: .15rem; margin: .5rem 0 .3rem; padding: .7rem 1rem; border-radius: var(--r); background: var(--panel); } .dlg .bi { display: grid; } .dlg .vi { color: var(--ink-2); font-size: .97em; }

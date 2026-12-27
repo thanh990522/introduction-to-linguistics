@@ -22,7 +22,7 @@
   /* ---------- tiện ích ---------- */
   LX.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   LX.plain = (html) => html.replace(/\u2060/g, '').replace(/<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, ' ').replace(/<\/?(?:em|strong|sub|sup|u|i|b|mark)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#42;/g, '*').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
   LX.fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   LX.save = (k, v) => { try { localStorage.setItem('lx.' + k, JSON.stringify(v)); } catch (e) { /* chế độ riêng tư */ } };
   LX.load = (k, d) => { try { const v = localStorage.getItem('lx.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
@@ -60,7 +60,7 @@
       .replace(/\[\[(.+?)\]\]/g, (_, x) => put(LX.tiles(x)))
       .replace(/\{\/(.+?)\/\}/g, (_, x) => put(`<span class="ipa">/${x}/</span>`))
       .replace(/\[([^\]\[]+)\]\(([^)\s]+)\)/g, (_, t, u) => put(`<a href="${u}"${u[0] === '#' ? '' : ' target="_blank" rel="noopener"'}>`) + t + put('</a>'))
-      .replace(/\{\*\}/g, () => put('<span class="star" title="không chấp nhận được">*</span>'))
+      .replace(/\{\*\}/g, () => put('<span class="star" title="không chấp nhận được">&#42;</span>'))   // viết &#42; để HTML đã dựng có thể đi qua md lần nữa
       .replace(/\{(S|D|ing|er|est|ly)(\d)\}/g, (_, a, n) => put(`<span class="mph">{–${a}<sub>${n}</sub>}</span>`))
       .replace(/~([^~]+)~/g, '<i class="vx2">$1</i>')
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')

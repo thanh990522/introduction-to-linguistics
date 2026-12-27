@@ -33,7 +33,7 @@
     A: ['adjective', 'tính từ'], headA: ['head adjective', 'tính từ trung tâm'], headAP: ['head adjective phrase', 'cụm tính từ trung tâm'], ComA: ['compound adjective', 'tính từ ghép'], ComparA: ['comparative adjective', 'tính từ so sánh hơn'], headComparA: ['head comparative adjective', 'tính từ so sánh hơn, trung tâm'], SuperA: ['superlative adjective', 'tính từ so sánh nhất'], 'V-Part': ['verb participle', 'phân từ'],
     Adv: ['adverb', 'trạng từ'], headAdv: ['head adverb', 'trạng từ trung tâm'], DEG: ['degree adverb', 'trạng từ mức độ'],
     Vgrp: ['verb group', 'nhóm động từ'], V: ['verb', 'động từ'], P: ['preposition', 'giới từ'], Prep: ['preposition', 'giới từ'], PREP: ['preposition', 'giới từ'], Prt: ['adverbial particle', 'tiểu từ trạng ngữ'], Conj: ['co-ordinate conjunction', 'liên từ đẳng lập'], Comp: ['complementizer', 'từ dẫn mệnh đề'], COMP: ['COMP slot (complementizer or subordinator)', 'ô COMP, chỗ của từ dẫn mệnh đề'], Art: ['article', 'mạo từ'],
-    SubACl: ['subordinate adjective clause', 'mệnh đề tính ngữ phụ thuộc'], EmACl: ['embedded adjective clause', 'mệnh đề tính ngữ lồng'], SubAdvCl: ['subordinate adverbial clause', 'mệnh đề trạng ngữ phụ thuộc'], EmAdvCl: ['embedded adverbial clause', 'mệnh đề trạng ngữ lồng'],
+    EmNCl: ['embedded nominal clause', 'mệnh đề danh ngữ lồng'], SubACl: ['subordinate adjective clause', 'mệnh đề tính ngữ phụ thuộc'], EmACl: ['embedded adjective clause', 'mệnh đề tính ngữ lồng'], SubAdvCl: ['subordinate adverbial clause', 'mệnh đề trạng ngữ phụ thuộc'], EmAdvCl: ['embedded adverbial clause', 'mệnh đề trạng ngữ lồng'],
     'AP/NP/PP': ['adjective, noun or prepositional phrase', 'cụm tính từ, cụm danh từ hoặc cụm giới từ'], 'AP/NP': ['adjective or noun phrase', 'cụm tính từ hoặc cụm danh từ'], 'AP/NP/PP/non-finite Cl': ['adjective, noun or prepositional phrase, or non-finite clause', 'cụm tính từ, danh từ, giới từ hoặc mệnh đề không hữu hạn'],
   };
   L['EXCLAMATORY DET'] = L['EXCLAM. DET'];
@@ -356,6 +356,59 @@
     draw();
   };
   LX.W.gen.text = (o) => `${o.title} ${o.sub || ''}`.replace(/[*]/g, '');
+
+  /* ---------- đồng hồ làm bài thi: chạy tiếp cả khi sang trang khác hay tải lại ---------- */
+  /* o: { id, title, sub, parts: [['Syntax', 60], …] } (phút) */
+  LX.W.clock = (el, o) => {
+    const all = o.parts.reduce((n, x) => n + x[1], 0) * 60, key = 'clock';
+    const put = (v) => { const m = LX.load(key, {}); m[o.id] = v; LX.save(key, m); };
+    let st = LX.load(key, {})[o.id] || { left: all }, tm = 0;
+    const left = () => Math.max(0, st.end ? Math.round((st.end - Date.now()) / 1000) : st.left);
+    const two = (x) => String(x).padStart(2, '0'), fmt = (s) => `${Math.floor(s / 3600)}:${two(Math.floor(s % 3600 / 60))}:${two(s % 60)}`;
+    el.innerHTML = `<p class="wt">${md(o.title)}</p>${o.sub ? `<p class="ws">${md(o.sub)}</p>` : ''}
+      <div class="ckb"><p class="ckt" role="timer" aria-label="Thời gian còn lại"></p><div class="row"><button type="button" class="bt pri" data-c="go"></button><button type="button" class="bt" data-c="new">${ic('rotate-ccw')}Đặt lại</button></div></div>
+      <ol class="ckp">${o.parts.map((x) => `<li style="flex-grow:${x[1]}"><i><b></b></i><span><span lang="en">${x[0]}</span> ${x[1]} phút</span></li>`).join('')}</ol><p class="cks" aria-live="polite"></p>`;
+    const q = (c) => el.querySelector(c), bars = el.querySelectorAll('.ckp li');
+    const show = () => {
+      const n = left(), used = all - n; let from = 0;
+      q('.ckt').textContent = fmt(n);
+      bars.forEach((b, i) => { const len = o.parts[i][1] * 60; b.querySelector('b').style.transform = `scaleX(${Math.min(1, Math.max(0, (used - from) / len))})`; b.classList.toggle('on', !!st.end && used >= from && used < from + len); from += len; });
+      if (!n && st.end) { st = { left: 0 }; put(st); }
+      const run = !!st.end;
+      if (q('[data-c="go"]').dataset.run !== String(run) + (n > 0)) { q('[data-c="go"]').dataset.run = String(run) + (n > 0); q('[data-c="go"]').innerHTML = run ? `${ic('pause')}Tạm dừng` : `${ic('play')}${n === all ? 'Bắt đầu' : 'Tiếp tục'}`; q('[data-c="go"]').disabled = !n; q('.cks').textContent = n ? '' : 'Hết giờ. Dừng bút, rồi mở đáp án để tự chấm.'; }
+      if (!run) { clearInterval(tm); tm = 0; }
+    };
+    const start = () => { clearInterval(tm); tm = setInterval(() => (el.isConnected ? show() : clearInterval(tm)), 500); };
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-c]'); if (!b) return;
+      if (b.dataset.c === 'new') st = { left: all }; else if (st.end) st = { left: left() }; else { st = { end: Date.now() + st.left * 1000 }; start(); }
+      put(st); show();
+    });
+    if (st.end) start();
+    show();
+  };
+  LX.W.clock.text = (o) => o.title;
+
+  /* ---------- anh, chị, em trong ba thứ tiếng ---------- */
+  LX.W.kin = (el, o) => {
+    const P = [['anh trai', 'an older brother', '+male', '+older'], ['em trai', 'a younger brother', '+male', '−older'], ['em gái', 'a younger sister', '−male', '−older'], ['chị gái', 'an older sister', '−male', '+older']];
+    /* [từ, hàng bắt đầu, số hàng, ngôn ngữ] theo đúng bảng in ở trang 181 */
+    const C = [['sibling', 0, 4, 'en'], ['brother', 0, 2, 'en'], ['anh', 0, 1, 'vi'], ['huynh', 0, 1, 'zh'], ['em', 1, 2, 'vi'], ['đệ', 1, 1, 'zh'], ['sister', 2, 2, 'en'], ['muội', 2, 1, 'zh'], ['chị', 3, 1, 'vi'], ['tỷ', 3, 1, 'zh']];
+    let i = 0;
+    const draw = (focus) => {
+      const has = (c) => i >= c[1] && i < c[1] + c[2], w = (l) => C.filter((c) => c[3] === l && has(c)).map((c) => `<em lang="${l === 'en' ? 'en' : 'vi'}">${c[0]}</em>`).join(' hoặc ');
+      el.innerHTML = `<p class="wt">${md(o.title)}</p>${o.sub ? `<p class="ws">${md(o.sub)}</p>` : ''}
+        <div class="row" role="group" aria-label="Chọn một người">${P.map((x, k) => `<button type="button" class="bt" data-i="${k}" aria-pressed="${k === i}">${x[0]}</button>`).join('')}</div>
+        <div class="scroll"><table class="kin"><thead><tr><th scope="col" colspan="2">Tiếng Anh</th><th scope="col">Tiếng Việt</th><th scope="col">Tiếng Hán</th></tr></thead><tbody>${[0, 1, 2, 3].map((r) => `<tr>${C.filter((c) => c[1] === r).map((c) => `<td rowspan="${c[2]}" class="${has(c) ? 'on' : ''}" lang="${c[3] === 'en' ? 'en' : 'vi'}">${c[0]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+        <p class="kis" aria-live="polite">Để gọi <b>${P[i][0]}</b>: tiếng Anh dùng ${w('en')}, tiếng Việt dùng ${w('vi')}, tiếng Hán dùng ${w('zh')}. ${LX.feat('+born by the same parents', P[i][2], P[i][3])}</p>`;
+      if (focus) el.querySelector(focus).focus({ preventScroll: true });
+    };
+    el.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { i = +b.dataset.i; draw(`[data-i="${i}"]`); } });
+    draw();
+  };
+  LX.W.kin.text = (o) => `${o.title} sibling brother sister anh em chị huynh đệ muội tỷ`;
+  /* nét nghĩa: LX.feat('+human', '−male') */
+  LX.feat = (...a) => `<span class="fts" lang="en">${a.map((x) => `<span class="ft ${x[0] === '+' ? 'p' : x[0] === '−' ? 'm' : 'z'}">${x}</span>`).join('')}</span>`;
 
   /* ---------- hỏi từng câu để ra kết luận ---------- */
   /* o: { title, sub, ex: [[câu ví dụ, [lựa chọn…]], …], nodes: { a: { q, vi, a: [[nhãn, 'b' | 'r:x', lời thêm], …] } }, ends: { x: [nhãn, en, vi, ví dụ] } } */
