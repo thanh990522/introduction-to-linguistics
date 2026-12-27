@@ -266,10 +266,10 @@
         { q: '*some beautiful print collectors*', a: 'Không mơ hồ: hiểu là *some beautiful collectors of prints*, không phải *some collectors of beautiful prints*.', w: 'Theo Burton-Roberts (1997: 164), ít nhất là với ông, *print* khi đã đứng làm từ bổ nghĩa thì không nhận thêm *beautiful* bổ nghĩa cho nó. Nghĩa: một số nhà sưu tập tranh in xinh đẹp. So với *some Japanese print collectors* ở 33.1.1: *Japanese print* là một loại tranh có tên hẳn hoi, còn *beautiful print* thì không.', st: { t: adjComp(['Q', 'some'], 'beautiful', 'print', 'collectors') } },
       ] }),
       ex({ id: 'q2', title: 'Tự kiểm tra: mơ hồ hay không?', own: extra, type: 'choice', cols: 2, opts: ['Mơ hồ', 'Không mơ hồ'], en: 'Ambiguous or not?', vi: 'Cụm này có mơ hồ về cấu trúc không?', items: [
-        { q: '*tired bus drivers*', a: 1, w: 'Người mệt được, xe buýt thì không: *tired [bus drivers]*.' },
+        { q: '*hungry bus drivers*', a: 1, w: '‘những bác tài xe buýt đang đói’. Người đói được, xe buýt thì không: *hungry [bus drivers]*.' },
         { q: '*an Italian art dealer*', a: 0, w: 'Người Ý buôn tranh, *Italian [art dealer]*, hoặc người buôn tranh Ý, *[Italian art] dealer*. Cả hai đều hợp lý.' },
-        { q: '*a fresh fruit seller*', a: 1, w: 'Trái cây tươi, không phải người bán tươi: *[fresh fruit] seller*.' },
-        { q: '*a cheap hotel guide*', a: 0, w: 'Sách hướng dẫn khách sạn giá rẻ, hoặc sách hướng dẫn về khách sạn rẻ.' },
+        { q: '*a tropical fruit seller*', a: 1, w: '‘người bán trái cây nhiệt đới’. Trái cây có loại nhiệt đới, người bán thì không: *[tropical fruit] seller*.' },
+        { q: '*a cheap hotel guide*', a: 0, w: 'Cuốn sách rẻ tiền, viết về khách sạn: *cheap [hotel guide]*. Hoặc cuốn sách chỉ viết về các khách sạn rẻ: *[cheap hotel] guide*.' },
       ] }),
       fix('Trang 137, cây (3)b: nút trên cùng in *NP*, đúng ra là *NP₁* vì bên trong có NP₂. Trang 138: câu hỏi in *Are … STRUCTURALLY NON-AMBIGUOUS? If **not**, how do you account for this?*, còn đáp án lại xác nhận là chúng **không** mơ hồ; ở đây bỏ chữ *if not* cho khớp.<br>Trang 136: ở (2)b mệnh đề quan hệ nằm dưới nhãn AP₁, ở (3)a thì gắn thẳng vào NP₁. Hai cách vẽ có cùng ý nghĩa.', '136–138'),
       sum(
