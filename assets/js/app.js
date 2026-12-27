@@ -209,6 +209,7 @@
   fi.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const a = $('a', fr); if (a) a.click(); } if (e.key === 'ArrowDown') { const a = $('a', fr); if (a) { e.preventDefault(); a.focus(); } } });
   fr.addEventListener('keydown', (e) => { const a = e.target.closest('a'); if (!a) return; const n = e.key === 'ArrowDown' ? a.nextElementSibling : e.key === 'ArrowUp' ? a.previousElementSibling || fi : null; if (n) { e.preventDefault(); n.focus(); } });
   dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('.ib') || e.target.closest('a')) dlg.close(); });
+  window.addEventListener('hashchange', () => { if (dlg.open) dlg.close(); });   // bấm nút Back khi đang mở ô tìm kiếm
 
   /* ---------- sự kiện chung ---------- */
   document.addEventListener('click', (e) => {
