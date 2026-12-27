@@ -32,7 +32,7 @@
     Q: ['quantifier', 'từ chỉ lượng'], QA: ['quantifying adjective', 'tính từ chỉ lượng'], NUM: ['numeral', 'số từ'], RESTRIC: ['restricter', 'từ giới hạn'],
     A: ['adjective', 'tính từ'], headA: ['head adjective', 'tính từ trung tâm'], headAP: ['head adjective phrase', 'cụm tính từ trung tâm'], ComA: ['compound adjective', 'tính từ ghép'], ComparA: ['comparative adjective', 'tính từ so sánh hơn'], headComparA: ['head comparative adjective', 'tính từ so sánh hơn, trung tâm'], SuperA: ['superlative adjective', 'tính từ so sánh nhất'], 'V-Part': ['verb participle', 'phân từ'],
     Adv: ['adverb', 'trạng từ'], headAdv: ['head adverb', 'trạng từ trung tâm'], DEG: ['degree adverb', 'trạng từ mức độ'],
-    Vgrp: ['verb group', 'nhóm động từ'], V: ['verb', 'động từ'], P: ['preposition', 'giới từ'], Prep: ['preposition', 'giới từ'], Prt: ['adverbial particle', 'tiểu từ trạng ngữ'], Conj: ['co-ordinate conjunction', 'liên từ đẳng lập'], Comp: ['complementizer', 'từ dẫn mệnh đề'], COMP: ['COMP slot (complementizer or subordinator)', 'ô COMP, chỗ của từ dẫn mệnh đề'], Art: ['article', 'mạo từ'],
+    Vgrp: ['verb group', 'nhóm động từ'], V: ['verb', 'động từ'], P: ['preposition', 'giới từ'], Prep: ['preposition', 'giới từ'], PREP: ['preposition', 'giới từ'], Prt: ['adverbial particle', 'tiểu từ trạng ngữ'], Conj: ['co-ordinate conjunction', 'liên từ đẳng lập'], Comp: ['complementizer', 'từ dẫn mệnh đề'], COMP: ['COMP slot (complementizer or subordinator)', 'ô COMP, chỗ của từ dẫn mệnh đề'], Art: ['article', 'mạo từ'],
     SubACl: ['subordinate adjective clause', 'mệnh đề tính ngữ phụ thuộc'], EmACl: ['embedded adjective clause', 'mệnh đề tính ngữ lồng'], SubAdvCl: ['subordinate adverbial clause', 'mệnh đề trạng ngữ phụ thuộc'], EmAdvCl: ['embedded adverbial clause', 'mệnh đề trạng ngữ lồng'],
     'AP/NP/PP': ['adjective, noun or prepositional phrase', 'cụm tính từ, cụm danh từ hoặc cụm giới từ'], 'AP/NP': ['adjective or noun phrase', 'cụm tính từ hoặc cụm danh từ'], 'AP/NP/PP/non-finite Cl': ['adjective, noun or prepositional phrase, or non-finite clause', 'cụm tính từ, danh từ, giới từ hoặc mệnh đề không hữu hạn'],
   };
@@ -299,19 +299,63 @@
   /* ---------- thử thế vào ô trống ---------- */
   /* o: { title, sub, pre, post, items: [[từ, 1|0|'?', lời giải], …] } */
   LX.W.slot = (el, o) => {
-    let at = 0;
+    /* o.sets: [{ s: 'nhãn khung', pre, post, items }, …] nếu có nhiều khung câu */
+    let at = 0, si = 0;
     const draw = (focus) => {
-      const x = o.items[at], k = x[1] === 1 ? 'good' : x[1] ? 'may' : 'bad';
+      const f = o.sets ? o.sets[si] : o, x = f.items[at], k = x[1] === 1 ? 'good' : x[1] ? 'may' : 'bad';
       el.innerHTML = `<p class="wt">${md(o.title)}</p>${o.sub ? `<p class="ws">${md(o.sub)}</p>` : ''}
-        <p class="slt" lang="en">${x[1] === 1 ? '' : `<span class="star">${x[1] ? '?' : '*'}</span>`}${o.pre ? md(o.pre) + ' ' : ''}<span class="slg ${k}">${esc(tidy(x[0]))}</span>${o.post ? (/^[.,?!]/.test(o.post) ? '' : ' ') + md(o.post) : ''}</p>
-        <div class="row slc" role="group" aria-label="Chọn từ để thử vào ô trống">${o.items.map((y, i) => `<button type="button" class="bt" lang="en" data-i="${i}" aria-pressed="${i === at}">${esc(tidy(y[0]))}</button>`).join('')}</div>
+        ${o.sets ? `<div class="row sls" role="group" aria-label="Chọn mảnh để thử">${o.sets.map((y, i) => `<button type="button" class="bt" data-s="${i}" aria-pressed="${i === si}">${md(y.s)}</button>`).join('')}</div>` : ''}
+        <p class="slt" lang="en">${x[1] === 1 ? '' : `<span class="star">${x[1] ? '?' : '*'}</span>`}${f.pre ? md(f.pre) + ' ' : ''}<span class="slg ${k}">${esc(tidy(x[0]))}</span>${f.post ? (/^[.,?!]/.test(f.post) ? '' : ' ') + md(f.post) : ''}</p>
+        <div class="row slc" role="group" aria-label="Chọn từ để thử vào ô trống">${f.items.map((y, i) => `<button type="button" class="bt" lang="en" data-i="${i}" aria-pressed="${i === at}">${esc(tidy(y[0]))}</button>`).join('')}</div>
         <p class="slm ${k}" aria-live="polite"><b>${ic(k === 'good' ? 'circle-check' : k === 'may' ? 'circle-help' : 'circle-x')}${k === 'good' ? 'Dùng được.' : k === 'may' ? 'Đáng ngờ.' : 'Không dùng được.'}</b> ${md(x[2] || '')}</p>`;
-      if (focus) el.querySelector(`[data-i="${at}"]`).focus({ preventScroll: true });
+      if (focus) el.querySelector(focus).focus({ preventScroll: true });
     };
-    el.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { at = +b.dataset.i; draw(true); } });
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-i], [data-s]'); if (!b) return;
+      if (b.dataset.s) { si = +b.dataset.s; at = 0; draw(`[data-s="${si}"]`); } else { at = +b.dataset.i; draw(`[data-i="${at}"]`); }
+    });
     draw();
   };
-  LX.W.slot.text = (o) => `${o.pre || ''} ${o.items.map((x) => x[0] + ' ' + (x[2] || '')).join(' ')} ${o.post || ''}`.replace(/[*]/g, '');
+  LX.W.slot.text = (o) => (o.sets || [o]).map((f) => `${f.pre || ''} ${f.items.map((x) => x[0] + ' ' + (x[2] || '')).join(' ')} ${f.post || ''}`).join(' ').replace(/[*]/g, '');
+
+  /* ---------- máy sinh câu từ bốn quy tắc cấu trúc cụm từ ---------- */
+  LX.W.gen = (el, o) => {
+    const on = { D: 1, A: 1, P: 0, n: 1, p: 0, s: 0 };
+    const SUBJ = { '000': 'Lou', 100: 'Người phục vụ', '010': 'Những người phục vụ bực bội', 110: 'Người phục vụ bực bội', '001': 'Những người phục vụ quê Boston', 101: 'Người phục vụ quê Boston', '011': 'Những người phục vụ bực bội quê Boston', 111: 'Người phục vụ bực bội quê Boston' };
+    const PRED = {
+      '000': [9, 'won', 'đã thắng'], 100: [10, 'won', 'thắng được một chiếc xe đạp', '(NP (DET a) (N bicycle))'],
+      101: [11, 'warned', 'cảnh báo đầu bếp rằng anh ta phải rửa cần tây', '(NP (DET the) (N cook))', '', 'that he must wash the celery'],
+      111: [12, 'warned', 'cảnh báo đầu bếp hôm thứ Hai rằng anh ta phải rửa cần tây', '(NP (DET the) (N cook))', 'on Monday', 'that he must wash the celery'],
+      '001': [13, 'charged', 'tố rằng đầu bếp biển thủ tiền', '', '', 'that the cook embezzled funds'], '010': [14, 'flew', 'bay đến Miami', '', 'to Miami'],
+      110: [15, 'won', 'thắng chiếc xe đạp trong một cuộc thi', '(NP (DET the) (N bike))', 'in a contest'], '011': [16, 'denied', 'phủ nhận trước toà rằng đầu bếp đã bay đến Miami', '', 'in court', 'that the cook flew to Miami'],
+    };
+    const pp = (t) => { const [a, ...r] = t.split(' '); return `(PP (PREP ${a}) (NP ${r.length > 1 ? `(DET ${r[0]}) (N ${r[1]})` : `(N ${r[0]})`}))`; };
+    const draw = (focus) => {
+      const a = `${on.D}${on.A}${on.P}`, b = `${on.n}${on.p}${on.s}`, [no, v, vi, np, p, s] = PRED[b];
+      const noun = on.D ? 'waiter' : on.A || on.P ? 'waiters' : 'Lou';
+      const t = `(S (NP ${on.D ? '(DET the)' : ''} ${on.A ? '(A angry)' : ''} (N ${noun}) ${on.P ? pp('from Boston') : ''}) (VP (V ${v}) ${np || ''} ${p ? pp(p) : ''} ${s ? `(S^ ${s})` : ''}))`;
+      const text = [on.D && 'the', on.A && 'angry', noun, on.P && 'from Boston', v, np && np.replace(/\((NP|DET|N) ?|\)/g, '').trim(), p, s].filter(Boolean).join(' ');
+      const rule = (l, r) => `${l} → ${r.filter(Boolean).join(' ')}`;
+      const used = [...new Set([rule('S', ['NP', 'VP']), rule('NP', [on.D && 'DET', on.A && 'A', 'N', on.P && 'PP']), rule('VP', ['V', np && 'NP', p && 'PP', s && 'S']), np && 'NP → DET N', (on.P || p) && 'PP → PREP NP', (on.P || (p && p.split(' ').length === 2)) && 'NP → N', p === 'in a contest' && 'NP → DET N'].filter(Boolean))];
+      const tg = (k, l, w) => `<button type="button" class="bt" data-t="${k}" aria-pressed="${!!on[k]}"><b>(${l})</b><small lang="${/[DAP]/.test(k) ? 'en' : 'vi'}">${w}</small></button>`;
+      el.innerHTML = `<p class="wt">${md(o.title)}</p>${o.sub ? `<p class="ws">${md(o.sub)}</p>` : ''}
+        <div class="row gnf" role="group" aria-label="Cụm danh từ làm chủ ngữ"><span class="gnl">NP →</span>${tg('D', 'DET', 'the')}${tg('A', 'A', 'angry')}<span class="gnh"><b>N</b><small lang="en">${noun}</small></span>${tg('P', 'PP', 'from Boston')}</div>
+        <div class="row gnf" role="group" aria-label="Cụm động từ"><span class="gnl">VP →</span><span class="gnh"><b>V</b><small lang="en">${v}</small></span>${tg('n', 'NP', 'tân ngữ')}${tg('p', 'PP', 'cụm giới từ')}${tg('s', 'S', 'mệnh đề')}</div>
+        <p class="slt" lang="en">${esc(text[0].toUpperCase() + text.slice(1))}.</p><p class="gnv">${SUBJ[a]} ${vi}.</p>
+        <div class="twt" aria-live="polite">${synTree({ t })}</div>
+        <p class="gnr"><span>Quy tắc đã dùng:</span> ${used.map((x) => `<code>${x}</code>`).join(' ')} <span>(VP theo quy tắc ${no})</span></p>
+        <div class="row"><button type="button" class="bt" data-t="r">${ic('refresh-cw')}Câu ngẫu nhiên</button></div>`;
+      LX.drawTrees(el);
+      if (focus) { const f = el.querySelector(focus); if (f) f.focus({ preventScroll: true }); }
+    };
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-t]'); if (!b) return;
+      if (b.dataset.t === 'r') { const was = JSON.stringify(on); do { Object.keys(on).forEach((k) => { on[k] = Math.random() < .5 ? 1 : 0; }); } while (JSON.stringify(on) === was); } else on[b.dataset.t] = on[b.dataset.t] ? 0 : 1;
+      draw(`[data-t="${b.dataset.t}"]`);
+    });
+    draw();
+  };
+  LX.W.gen.text = (o) => `${o.title} ${o.sub || ''}`.replace(/[*]/g, '');
 
   /* ---------- hỏi từng câu để ra kết luận ---------- */
   /* o: { title, sub, ex: [[câu ví dụ, [lựa chọn…]], …], nodes: { a: { q, vi, a: [[nhãn, 'b' | 'r:x', lời thêm], …] } }, ends: { x: [nhãn, en, vi, ví dụ] } } */

@@ -123,6 +123,30 @@ html[data-book='morph'] { --c-s: #0f4034; }
 .slm b { white-space: nowrap; margin-right: .3em; } .slm .ic { margin-right: .35em; }
 .slm.good b { color: var(--t-d); } .slm.bad b { color: #ffb3bb; } .slm.may b { color: var(--t-b); }
 
+/* ---------- máy sinh câu ---------- */
+.gnf { align-items: stretch; margin-top: .8rem; }
+.gnl { align-self: center; font: 700 1.3rem/1 var(--serif); min-width: 3.4rem; }
+.gnf .bt, .gnh { display: grid; justify-items: center; align-content: center; gap: .1rem; padding: .45rem .95rem; min-height: 3.4rem; line-height: 1.25; }
+.gnf b { font: 700 1.12rem/1.2 var(--serif); } .gnf small { font-size: .9rem; }
+.gnf .bt[aria-pressed='false'] { border-style: dashed; } .gnf .bt[aria-pressed='false'] b { opacity: .75; }
+.gnh { border-radius: var(--r); background: var(--t-b); color: var(--t-ink); }
+.gnv { color: var(--chalk-2); margin: -.5rem 0 1rem; }
+.gnr { margin: .9rem 0; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; } .gnr code { font: 600 1rem/1.3 var(--serif); background: rgb(255 255 255 / .1); padding: .25em .7em; border-radius: .35em; }
+/* ---------- dây chuyền: quy tắc → cấu trúc ---------- */
+.pipe { list-style: none; padding: 0; margin: 1.2rem 0 .6rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.pipe li { position: relative; display: grid; gap: .15rem; align-content: start; padding: .85rem 1rem; border-radius: var(--r); background: var(--panel); border-top: 5px solid var(--accent); }
+.pipe li.st2 { background: var(--panel-2); border-top-color: var(--c-v); }
+.pipe li + li::before { content: '→'; position: absolute; left: -1.62rem; top: 50%; translate: 0 -50%; font: 700 1.3rem/1 var(--sans); color: var(--accent); }
+.pipe .en { font: 700 1.1rem/1.3 var(--serif); } .pipe .vi { color: var(--ink-2); line-height: 1.4; }
+@container (max-width: 46rem) { .pipe { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; } .pipe li + li::before { content: '↓'; left: 1rem; top: -1.45rem; translate: none; } }
+/* ---------- nhịp nói: chấm to, chấm nhỏ ---------- */
+.rhy { display: grid; gap: 1.2rem; list-style: none; padding: 0; margin: 1.2rem 0 .8rem; }
+.rhy li { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .2rem .1rem; }
+.rhy .sy { display: inline-grid; justify-items: center; align-items: end; grid-template-rows: 1.9rem auto; gap: .3rem; padding: 0 .28rem; font: 400 1.15rem/1.2 var(--serif); color: var(--ink-2); }
+.rhy .sy::before { content: ''; width: .6rem; height: .6rem; margin-bottom: .3rem; border-radius: 50%; background: var(--line-2); }
+.rhy .sy.x { font-weight: 700; color: var(--ink); } .rhy .sy.x::before { width: 1.7rem; height: 1.7rem; margin-bottom: 0; background: var(--accent); }
+.rhy .sp { width: .5rem; } .rhy .vi { flex-basis: 100%; color: var(--ink-2); }
+
 /* ---------- hỏi từng câu ---------- */
 .flp { display: grid; gap: .3rem; margin: .9rem 0 0; font-size: .97rem; }
 .flp li { display: flex; flex-wrap: wrap; gap: 0 .7rem; padding-left: 1rem; border-left: 3px solid rgb(255 255 255 / .3); color: var(--chalk-2); }
@@ -186,5 +210,6 @@ tbody td > .en + .vi { color: var(--ink-2); }
 .odg svg circle, .odg svg path.pin { fill: var(--accent); } .odg svg path.pin { stroke: none; }
 .odg svg circle.o { fill: var(--panel); stroke: var(--accent); stroke-width: 4; }
 .odg svg path.bar { stroke: var(--accent); stroke-width: 12; } .odg svg path.hr { fill: var(--red); stroke: none; }
+.odg svg path.ice { fill: var(--page); stroke: var(--accent); stroke-width: 2.5; } .odg svg path.deep { fill: color-mix(in srgb, var(--accent) 14%, var(--panel)); stroke: var(--accent); stroke-width: 2.5; } .odg svg path.sea { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 5; } .odg svg tspan.cut { fill: var(--red); font-weight: 700; text-decoration: line-through; }
 .odg svg path.rt { stroke: var(--accent); stroke-width: 3.5; } .odg svg path.dash { stroke-dasharray: 5 6; }
 .odg svg text.b { font-weight: 700; font-size: 18px; } .odg svg text.v { font: 500 15px var(--sans); fill: var(--ink-2); } .odg svg text.i { font-style: italic; font-size: 17px; }
