@@ -388,6 +388,7 @@
           { q: 'a **stolen** wallet', a: 0, w: 'Ví **đã bị** đánh cắp; không nói {*}*a very stolen wallet*.' },
           { q: 'a **worried** mother', a: 2, w: '*a very worried mother* ✓: tính từ ‘lo lắng’.' },
         ] }),
+      fix('Trang 31: trích dẫn ghi *Stageberg, 1956*; cuốn *An Introductory English Grammar* mà sách dùng ở mọi chỗ khác là bản **1965**.', 31),
       sum(
         ['Noun + noun = compound noun: nothing can come in between.', 'Danh từ + danh từ = danh từ ghép: không gì chen vào giữa.'],
         ['*–ing* before a noun: “doing it” → participle (AP); “for doing it” → gerund (ComN); goes with *very* → adjective.', '*–ing* trước danh từ: “đang làm” → phân từ (AP); “để làm” → danh động từ (ComN); đi với *very* → tính từ.'],

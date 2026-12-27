@@ -224,6 +224,7 @@ th, td { text-align: left; vertical-align: baseline; padding: .6rem .9rem; borde
 thead th { background: var(--panel); font: 600 .92rem/1.35 var(--sans); border-bottom: 2px solid var(--line-2); white-space: nowrap; }
 thead th em { font-size: 1em; }
 tbody th { font-weight: 600; }
+tbody th.xh { font-weight: 400; }   /* ô đầu dòng là một câu ví dụ, không phải tên mục */
 td em[lang], th em[lang] { font-size: 1.1em; }
 table.lay td, table.lay th { min-width: 9rem; }
 table.pat td:nth-child(2) { min-width: 11.5rem; }

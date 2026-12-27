@@ -47,7 +47,7 @@
     const scored = b.items.some((it) => typeOf(it, b) !== 'open');
     return `<section class="ex" id="${id}" data-ex="${id}">
       <header class="exh">
-        <h2><span class="exn ${b.title ? 'vn' : ''}">${b.title || 'Exercise ' + b.no}</span>${b.pg ? `<span class="pg">tr. ${b.pg}</span>` : ''}${b.key ? `<span class="exk">đáp án sách: ${b.key}</span>` : `<span class="exk own">${b.own || 'sách không in đáp án, lời giải tự soạn'}</span>`}</h2>
+        <h2><span class="exn ${b.title ? 'vn' : ''}">${b.title ? LX.md(b.title) : 'Exercise ' + b.no}</span>${b.pg ? `<span class="pg">tr. ${b.pg}</span>` : ''}${b.key ? `<span class="exk">đáp án sách: ${b.key}</span>` : `<span class="exk own">${b.own || 'sách không in đáp án, lời giải tự soạn'}</span>`}</h2>
         ${LX.bi(b.en, b.vi)}
         ${b.note ? `<div class="exnote">${md(b.note)}</div>` : ''}
         <div class="exb">${scored ? '<span class="exs" aria-live="polite"></span>' : ''}<button type="button" class="bt" data-act="all">${ic('eye')}Hiện mọi đáp án</button><button type="button" class="bt" data-act="reset">${ic('rotate-ccw')}Làm lại</button></div>

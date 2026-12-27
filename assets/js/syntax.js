@@ -32,7 +32,7 @@
     Q: ['quantifier', 'từ chỉ lượng'], QA: ['quantifying adjective', 'tính từ chỉ lượng'], NUM: ['numeral', 'số từ'], RESTRIC: ['restricter', 'từ giới hạn'],
     A: ['adjective', 'tính từ'], headA: ['head adjective', 'tính từ trung tâm'], headAP: ['head adjective phrase', 'cụm tính từ trung tâm'], ComA: ['compound adjective', 'tính từ ghép'], ComparA: ['comparative adjective', 'tính từ so sánh hơn'], headComparA: ['head comparative adjective', 'tính từ so sánh hơn, trung tâm'], SuperA: ['superlative adjective', 'tính từ so sánh nhất'], 'V-Part': ['verb participle', 'phân từ'],
     Adv: ['adverb', 'trạng từ'], headAdv: ['head adverb', 'trạng từ trung tâm'], DEG: ['degree adverb', 'trạng từ mức độ'],
-    Vgrp: ['verb group', 'nhóm động từ'], V: ['verb', 'động từ'], P: ['preposition', 'giới từ'], Prep: ['preposition', 'giới từ'], Prt: ['adverbial particle', 'tiểu từ trạng ngữ'], Conj: ['co-ordinate conjunction', 'liên từ đẳng lập'], Comp: ['complementizer', 'từ dẫn mệnh đề'], Art: ['article', 'mạo từ'],
+    Vgrp: ['verb group', 'nhóm động từ'], V: ['verb', 'động từ'], P: ['preposition', 'giới từ'], Prep: ['preposition', 'giới từ'], Prt: ['adverbial particle', 'tiểu từ trạng ngữ'], Conj: ['co-ordinate conjunction', 'liên từ đẳng lập'], Comp: ['complementizer', 'từ dẫn mệnh đề'], COMP: ['COMP slot (complementizer or subordinator)', 'ô COMP, chỗ của từ dẫn mệnh đề'], Art: ['article', 'mạo từ'],
     SubACl: ['subordinate adjective clause', 'mệnh đề tính ngữ phụ thuộc'], EmACl: ['embedded adjective clause', 'mệnh đề tính ngữ lồng'], SubAdvCl: ['subordinate adverbial clause', 'mệnh đề trạng ngữ phụ thuộc'], EmAdvCl: ['embedded adverbial clause', 'mệnh đề trạng ngữ lồng'],
     'AP/NP/PP': ['adjective, noun or prepositional phrase', 'cụm tính từ, cụm danh từ hoặc cụm giới từ'], 'AP/NP': ['adjective or noun phrase', 'cụm tính từ hoặc cụm danh từ'], 'AP/NP/PP/non-finite Cl': ['adjective, noun or prepositional phrase, or non-finite clause', 'cụm tính từ, danh từ, giới từ hoặc mệnh đề không hữu hạn'],
   };
@@ -43,9 +43,10 @@
     dO: 'tân ngữ trực tiếp', 'direct object': 'tân ngữ trực tiếp', iO: 'tân ngữ gián tiếp', 'sP/sC': 'bổ ngữ của chủ ngữ', sC: 'bổ ngữ của chủ ngữ', 'oP/oC': 'bổ ngữ của tân ngữ', oC: 'bổ ngữ của tân ngữ', predC: 'bổ ngữ của vị từ', 'dO/predC': 'tân ngữ trực tiếp hoặc bổ ngữ của vị từ', prepO: 'tân ngữ giới từ', prepC: 'bổ ngữ của giới từ', nC: 'bổ ngữ của danh từ', aC: 'bổ ngữ của tính từ', 'POST-M': 'bổ nghĩa sau', subject: 'chủ ngữ', predicate: 'vị ngữ',
     ordinal: 'số thứ tự', cardinal: 'số đếm', ComparA: 'tính từ so sánh hơn', ComparAdv: 'trạng từ so sánh hơn', 'anticipatory subject': 'chủ ngữ giả, đứng thế chỗ', 'real subject': 'chủ ngữ thật', 'anticipatory dO': 'tân ngữ giả, đứng thế chỗ',
     'finite clause': 'mệnh đề hữu hạn', 'embedded finite clause': 'mệnh đề hữu hạn lồng', 'finite that-clause': 'mệnh đề hữu hạn có that', 'non-finite clause': 'mệnh đề không hữu hạn', 'non-finite -ing clause': 'mệnh đề –ing không hữu hạn', 'non-finite subordinate clause': 'mệnh đề phụ không hữu hạn',
+    '(non-)finite clause': 'mệnh đề hữu hạn hoặc không hữu hạn', 'finite wh-clause': 'mệnh đề hữu hạn có từ wh-', 'non-finite wh-clause': 'mệnh đề không hữu hạn có từ wh-', 'non-finite –ing clause': 'mệnh đề –ing không hữu hạn', 'non-finite –ing or –ed clause': 'mệnh đề –ing hoặc –ed không hữu hạn', 'non-finite bare infinitive clause': 'mệnh đề nguyên mẫu không to', 'non-finite to-infinitive clause': 'mệnh đề nguyên mẫu có to',
   };
-  const PLACE = { Time: 'thời gian', 'Point of Time': 'thời điểm', Duration: 'thời lượng', Frequency: 'tần suất', Place: 'nơi chốn', Location: 'địa điểm', Direction: 'hướng', Terminus: 'điểm đến', Source: 'điểm xuất phát', Path: 'đường đi', Distance: 'khoảng cách', Extent: 'phạm vi', 'Extent in Time or Space': 'phạm vi thời gian hoặc không gian', Manner: 'cách thức', Purpose: 'mục đích', Agent: 'tác nhân', 'Terminus ⇒ Purpose': 'điểm đến, suy ra mục đích', Means: 'phương tiện', Cause: 'nguyên nhân' };
-  const annVi = (a) => A[a] || (() => {
+  const PLACE = { Time: 'thời gian', 'Point of Time': 'thời điểm', Duration: 'thời lượng', Frequency: 'tần suất', Place: 'nơi chốn', Location: 'địa điểm', Direction: 'hướng', Terminus: 'điểm đến', Source: 'điểm xuất phát', Path: 'đường đi', Distance: 'khoảng cách', Extent: 'phạm vi', 'Extent in Time or Space': 'phạm vi thời gian hoặc không gian', Manner: 'cách thức', Purpose: 'mục đích', Agent: 'tác nhân', 'Terminus ⇒ Purpose': 'điểm đến, suy ra mục đích', Means: 'phương tiện', Cause: 'nguyên nhân', Reason: 'lý do', Instrument: 'công cụ', Behalf: 'người được làm thay', Guise: 'tư cách', Comparison: 'so sánh', Accompaniment: 'người, vật đi cùng', Contingency: 'điều kiện hoàn cảnh', Result: 'kết quả', Concession: 'nhượng bộ', Condition: 'điều kiện', Degree: 'mức độ', Addition: 'bổ sung', Restriction: 'giới hạn', 'Extent in Time': 'khoảng thời gian', 'Extent in Space': 'khoảng cách, tầm rộng', 'Degree of Certainty': 'mức độ chắc chắn', Topic: 'chủ đề' };
+  const annVi = (a) => a.includes('; ') ? a.split('; ').map(annVi).join('; ') : A[a] || (() => {
     const m = a.match(/^(opA|obA|optional Adjunct)(?: of (.+))?$/); if (!m) return '';
     return `trạng ngữ ${m[1] === 'obA' ? 'bắt buộc' : 'tuỳ ý'}${m[2] ? ' chỉ ' + (PLACE[m[2]] || m[2]) : ''}`;
   })();
@@ -62,7 +63,7 @@
       while (i < src.length && !/[\s()]/.test(src[i])) lab += src[i++];
       if (lab[0] === '~') { n.dash = true; lab = lab.slice(1); }
       if (lab.endsWith('^')) { n.tri = true; lab = lab.slice(0, -1); }
-      const k = lab.indexOf(':'); if (k > 0) { n.ann = lab.slice(k + 1).replace(/_/g, ' '); lab = lab.slice(0, k); }
+      const k = lab.indexOf(':'); if (k > 0) { n.ann = tidy(lab.slice(k + 1).replace(/_/g, ' ')); lab = lab.slice(0, k); }
       const m = lab.match(/^(.*?)(\d*)$/); n.lab = m[1].replace(/_/g, ' '); n.sub = m[2];
       while (i < src.length && src[i] !== ')') { if (src[i] === '(') n.kids.push(node()); else text += src[i++]; }
       if (src[i] !== ')') throw new Error('Cây thiếu ngoặc đóng: ' + src);
@@ -77,7 +78,7 @@
   };
   const tidy = (t) => t.replace(/\s+/g, ' ').replace(/'/g, '’').replace(/\{/g, '(').replace(/\}/g, ')');
   const leaves = LX.synLeaves = (n) => n.kids.length ? n.kids.flatMap(leaves) : [n];
-  const sentence = (ws) => ws.filter((w) => w && !/^(φ|\[E\])$/.test(w)).join(' ').replace(/ (’(?:s|ll|ve|d|re|m)\b)/g, '$1').replace(/ ([,.;!?])/g, '$1');
+  const sentence = (ws) => ws.map((w) => (w || '').replace(/^\((φ|\[E\])$/, '(')).filter((w) => w && !/^(φ|\[E\])$/.test(w)).join(' ').replace(/\( /g, '(').replace(/ (’(?:s|ll|ve|d|re|m)\b)/g, '$1').replace(/ ([,.;!?])/g, '$1');
   const bracket = (n) => `[${n.lab}${n.sub || ''} ${n.kids.length ? n.kids.map(bracket).join(' ') : n.text || ''}]`;
 
   /* ---------- vẽ ---------- */
