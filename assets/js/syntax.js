@@ -164,7 +164,8 @@
     const data = JSON.parse(el.dataset.st); el.removeAttribute('data-st');
     const root = parse(data.t), view = el.querySelector('.stv'), info = el.querySelector('.sti'), bar = el.querySelector('.stb');
     let cur = 0, d, k = -1, sel = null;
-    const hint = document.querySelector('main .stw') === el ? 'Chạm vào một nhãn trên cây để xem tên và phạm vi của nó.' : ''; info.innerHTML = hint;
+    const lead = document.querySelector('main .stw') === el ? 'Chạm vào một nhãn trên cây để xem tên và phạm vi của nó. ' : '';
+    const wide = () => view.scrollWidth > view.clientWidth + 8, hint = (w) => lead + (w ? 'Kéo ngang để xem hết cây.' : '');
     const svg = () => view.firstElementChild;
     const paint = () => { d = draw(root, data.rows ? data.rows[cur][1] : null); view.innerHTML = d.svg; el.style.setProperty('--w', (d.w / 16 + 2.4).toFixed(1) + 'rem'); if (k >= 0) step(); };
     const text = (o) => sentence(d.lfs.slice(o.from, o.to + 1).map((z) => z.text));
@@ -175,7 +176,7 @@
     const pick = (o) => {
       sel = o; const s = svg(); s.classList.toggle('sel', !!o);
       s.querySelectorAll('.in, .on').forEach((x) => x.classList.remove('in', 'on'));
-      if (!o) { info.innerHTML = k >= 0 ? stepText() : hint; return; }
+      if (!o) { info.innerHTML = k >= 0 ? stepText() : hint(wide()); return; }
       const mark = (z) => { s.querySelectorAll(`[data-i="${z.id}"], [data-e="${z.id}"]`).forEach((x) => { if (z !== o || x.matches('.sn') || !z.kids.length) x.classList.add('in'); }); z.kids.forEach(mark); };
       mark(o);
       const own = s.querySelector(`.sn[data-i="${o.id}"]`); own.classList.add('on');
@@ -209,13 +210,14 @@
       if (b && b.dataset.g) {
         const g = b.dataset.g; sel = null;
         if (g === 'on') k = 0; else if (g === 'prev') k -= 1; else if (g === 'next') k = k < d.depth ? k + 1 : -1;
-        pick(null); step(); buttons(); info.innerHTML = k >= 0 ? stepText() : hint;
+        pick(null); step(); buttons(); info.innerHTML = k >= 0 ? stepText() : hint(wide());
         const f = bar.querySelector(g === 'prev' && k >= 0 ? '[data-g="prev"]' : '.pri') || bar.querySelector('button'); f.focus({ preventScroll: true }); return;
       }
       const n = e.target.closest('.sn'); if (!n || n.classList.contains('off')) { if (sel && e.target.closest('.stv')) pick(null); return; }
       const o = d.all[+n.dataset.i]; pick(sel === o ? null : o);
     });
     paint();
+    return { wide, tell: (w) => { info.innerHTML = hint(w); } };
   };
   /** Vẽ các cây còn chờ trong một vùng (bỏ qua phần đang ẩn). */
   const old = LX.drawTrees;
@@ -223,7 +225,7 @@
     old(root);
     const todo = [...root.querySelectorAll('[data-st]')].filter((el) => !el.closest('[hidden]') && !el.closest('details:not([open])'));
     if (!todo.length) return;
-    const run = () => todo.forEach((el) => { if (el.dataset.st && el.isConnected) boot(el); });
+    const run = () => { const made = todo.filter((el) => el.dataset.st && el.isConnected).map(boot), w = made.map((x) => x.wide()); made.forEach((x, i) => x.tell(w[i])); };   // vẽ hết rồi mới đo
     if (document.fonts && document.fonts.load) Promise.all(Object.values(F).map((f) => document.fonts.load(f, 'aà'))).then(run, run); else run();
   };
 

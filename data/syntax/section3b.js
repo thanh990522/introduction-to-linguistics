@@ -140,7 +140,7 @@
       p('*To bed* is a Terminus that implies a Purpose: one goes to bed to sleep.', '*To bed* là điểm đến, nhưng hàm ý mục đích: lên giường là để ngủ.'),
 
       h3('30.5', 'An obligatory adjunct may be understood', 'Trạng ngữ bắt buộc có khi được hiểu ngầm', '121'),
-      p('With enough context an obligatory adjunct may be left out. The missing part is shown in &lt; &gt;.', 'Khi ngữ cảnh đã đủ rõ, trạng ngữ bắt buộc có thể lược đi. Phần bị lược để trong dấu &lt; &gt;.'),
+      p('With enough context an obligatory adjunct may be left out. The missing part is shown in &lt;\u00a0&gt;.', 'Khi ngữ cảnh đã đủ rõ, trạng ngữ bắt buộc có thể lược đi. Phần bị lược để trong dấu &lt;\u00a0&gt;.'),
       ul(
         ['(28)a *[The two patients were also released from Guy’s yesterday afternoon.] One remained &lt;**in hospital**&gt; for an exploratory operation on a shoulder injury.*', 'Chiều qua hai bệnh nhân ấy cũng được bệnh viện Guy’s cho ra. Một người ở lại &lt;**bệnh viện**&gt; để mổ thăm dò vết thương ở vai.'],
         ['(28)b *“Why have I been here?” he wanted to say. “How long do I have to stay &lt;**here**&gt;?”*', '“Sao tôi lại ở đây?” ông muốn nói. “Tôi phải ở &lt;**đây**&gt; bao lâu?”'],

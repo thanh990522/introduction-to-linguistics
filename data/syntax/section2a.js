@@ -117,7 +117,7 @@
 
       h('6.2', 'The verb phrase', 'Cụm động từ (VP)', '19–20'),
       p('The one thing a VP must contain is a **verb group** (Vgrp): one lexical verb with up to four auxiliaries and *not*. The Vgrp is the head of the VP.', 'Thứ duy nhất bắt buộc phải có trong VP là **nhóm động từ** (Vgrp): một động từ chính, kèm tối đa bốn trợ động từ và *not*. Vgrp là trung tâm của VP.'),
-      tb({ cap: 'Nhóm động từ dài nhất (ví dụ của Jackson 1980: 18)', noth: true, head: ['trợ động từ 1', '', 'trợ động từ 2', 'trợ động từ 3', 'trợ động từ 4', 'động từ chính'], cls: 'symt', rows: [
+      tb({ cap: 'Nhóm động từ dài nhất (ví dụ của Jackson 1980: 18)', noth: true, head: ['trợ động từ 1', '', 'trợ động từ 2', 'trợ động từ 3', 'trợ động từ 4', 'động từ chính'], cls: 'symt q6', rows: [
         ['*may*', '*not*', '*have*', '*been*', '*being*', '***interrogated***'],
         ['tình thái', 'phủ định', 'hoàn thành', 'tiếp diễn', 'bị động', 'thẩm vấn'],
       ] }),
@@ -167,7 +167,7 @@
     id: 'u2-3', nav: '8.1–8.4 Trước danh từ: từ hạn định, lượng, số, AP', short: 'Section 2, mục 8.1–8.4', en: 'Pre-nominal modifiers (1): determiners, quantities, numerals, adjective phrases', vi: 'Bổ nghĩa trước danh từ (1): từ hạn định, từ chỉ lượng, số từ, cụm tính từ', pg: '21–27',
     blocks: [
       lead('Up to nine kinds of element can queue up in front of a noun. Here are the first four.', 'Có tới chín loại thành phần xếp hàng được trước một danh từ. Đây là bốn loại đầu.'),
-      tb({ cap: 'Hàng chờ trước danh từ (tóm tắt mục 8)', cls: 'symt', noth: true, rows: [
+      tb({ cap: 'Hàng chờ trước danh từ (tóm tắt mục 8)', cls: 'symt q7', noth: true, rows: [
         ['**8.9** từ giới hạn', '**8.1** tiền hạn định', '**8.1** từ hạn định', '**8.2–8.3** lượng, số', '**8.4, 8.6, 8.7** tính từ, sở hữu, phân từ', '**8.5, 8.8** danh từ, danh động từ', '**danh từ trung tâm**'],
         ['*especially*', '*all*', '*my*', '*three*', '*very charming*', '*college*', '***friends***'],
       ] }),

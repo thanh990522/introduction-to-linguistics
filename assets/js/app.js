@@ -125,6 +125,14 @@
     html.classList.toggle('bar-up', y > lastY && y > 160); lastY = y;
   }, { passive: true });
 
+  /* ---------- khối cuộn ngang (cây, sơ đồ, bảng rộng): mờ dần ở mép còn nội dung ---------- */
+  const edge = (s) => { s.classList.toggle('cut-l', s.scrollLeft > 4); s.classList.toggle('cut-r', s.scrollLeft + s.clientWidth < s.scrollWidth - 4); };
+  let sweep = 0;
+  const edges = () => { sweep = sweep || requestAnimationFrame(() => { sweep = 0; main.querySelectorAll('.scroll').forEach(edge); }); };
+  new MutationObserver(edges).observe(main, { childList: true, subtree: true });
+  new ResizeObserver(edges).observe(main);
+  document.addEventListener('scroll', (e) => { if (e.target.classList && e.target.classList.contains('scroll')) edge(e.target); }, { capture: true, passive: true });
+
   /* ---------- phát âm ---------- */
   const synth = window.speechSynthesis;
   if (!synth) html.classList.add('no-tts');
@@ -151,10 +159,10 @@
       let seg = { p, at: p.id, title: LX.plain(LX.md(p.vi || p.nav)) + (p.en ? ' · ' + LX.plain(LX.md(p.en)) : ''), text: '' };
       const push = () => { const tidy = (t) => t.normalize('NFC').replace(/\s+/g, ' ').trim(); seg.text = tidy(seg.text); seg.show = seg.show === undefined ? seg.text : tidy(seg.show); seg.tf = flat(tidy(seg.title)); seg.fold = seg.tf + ' ' + flat(seg.text); seg.low = (tidy(seg.title) + ' ' + seg.text).toLowerCase(); index.push(seg); };
       (p.blocks || []).forEach((b, i) => {
-        if (b.k === 'h' || b.k === 'ex') { push(); seg = { p, at: b.k === 'h' ? b.id : p.id + '-' + b.id, title: b.k === 'h' ? LX.plain(LX.md(b.vi)) + ' · ' + LX.plain(LX.md(b.en)) : LX.plain(b.title || 'Exercise ' + b.no) + ' · ' + LX.plain(LX.md(p.vi)), text: '' };
+        if (b.k === 'h' || b.k === 'ex') { push(); seg = { p, at: b.k === 'h' ? b.id : p.id + '-' + b.id, title: b.k === 'h' ? LX.plain(LX.md(b.vi)) + ' · ' + LX.plain(LX.md(b.en)) : LX.plain(LX.md(b.title || 'Exercise ' + b.no)) + ' · ' + LX.plain(LX.md(p.vi)), text: '' };
           if (b.k === 'ex') { seg.ex = true; seg.show = LX.plain(LX.md(b.vi || '')) + ' ' + LX.plain(LX.md(b.en || '')); } }   // kết quả tìm kiếm không để lộ đáp án
-        if (b.k !== 'w' && b.k !== 'h') seg.text += ' ' + LX.plain(LX.R[b.k](b, p, i));
-        if (b.k === 'w' && LX.W[b.name].text) seg.text += ' ' + LX.W[b.name].text(b.o);
+        if (b.k !== 'w' && b.k !== 'h') seg.text += ' ' + LX.plain(LX.R[b.k](b, p, i).replace(/<button\b[^>]*\sdata-(?:g|act)=[\s\S]*?<\/button>/g, ' '));   // bỏ chữ trên nút điều khiển
+        if (b.k === 'w' && LX.W[b.name].text) seg.text += ' ' + LX.plain(LX.W[b.name].text(b.o));
       });
       push();
     });
