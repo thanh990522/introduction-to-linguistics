@@ -1,0 +1,332 @@
+/* Công cụ ôn tập: tổng kết, thuật ngữ, thẻ ghi nhớ, đính chính, tài liệu tham khảo.
+   Nạp sau cùng vì trang tài liệu tham khảo gom liên kết từ tất cả các bài. */
+(function () {
+  const { p, lead, h, ul, tb, cards, tip, sum, w, ex, map, html, nm } = LX.B;
+  const page = (o) => LX.page('morph', { unit: 'tools', crumb: 'Công cụ ôn tập', ...o });
+  const at = (id, t) => `<span class="nw">[${t}](#morph-${id})</span>`;
+
+  /* =============== Tổng kết =============== */
+  page({
+    id: 'sum', nav: 'Tổng kết cả sách', short: 'Tổng kết', en: 'The whole book on one page', vi: 'Cả cuốn sách trên một trang', pg: '9–122',
+    meta: 'Dùng để ôn nhanh',
+    blocks: [
+      lead('Four units answer four questions about any word.', 'Bốn bài trả lời bốn câu hỏi về một từ bất kỳ.'),
+      map('Sơ đồ cả cuốn sách', { en: 'A word', vi: 'một từ', kids: [
+        { k: 'b', en: '1. Morphemes', vi: 'gồm những mảnh nào?', kids: [
+          { en: 'Definition', vi: 'đơn vị nhỏ nhất có nghĩa', x: 'bright | –en' },
+          { en: 'Kinds', vi: 'tự do hay phụ thuộc; căn tố hay phụ tố', x: 'un– | break | –able' },
+          { en: 'Allomorphs', vi: 'một hình vị, nhiều hình dạng', x: 'cats, dogs, boxes' },
+        ] },
+        { k: 'd', en: '2. Derivation and inflection', vi: 'mảnh đó làm việc gì?', kids: [
+          { k: 'd', en: 'Derivation', vi: 'tạo từ mới', x: 'mother → motherly' },
+          { k: 'i', en: 'Inflection', vi: 'đổi dạng của cùng một từ', x: 'mother → mothers' },
+        ] },
+        { k: 'p', en: '3. Immediate constituents', vi: 'các mảnh lắp theo thứ tự nào?', kids: [
+          { en: 'Cutting', vi: 'mỗi nhát chia đôi, từ ngoài vào trong', x: 'un– | gentlemanly' },
+          { en: 'Tree diagram', vi: 'sơ đồ cây ghi lại mọi nhát cắt' },
+        ] },
+        { k: 'x', en: '4. Words', vi: 'thế nào là một từ, từ mới ở đâu ra?', kids: [
+          { en: 'Characteristics', vi: 'không chia cắt được, ổn định bên trong, di chuyển được', x: 'alive' },
+          { en: 'Structure', vi: 'từ đơn, từ phức, từ ghép', x: 'stay · rainy · northeast' },
+          { en: 'Nine processes', vi: 'chín cách tạo từ', x: 'smog, flu, NATO…' },
+        ] },
+      ] }),
+
+      h('1', 'Analysing any word, step by step', 'Phân tích một từ bất kỳ, từng bước'),
+      p('Here all four units work together on one word: *disagreements*.', 'Bốn bài cùng làm việc trên một từ: *disagreements* ‘những sự bất đồng’.'),
+      w('peel', { title: 'Bóc từng lớp của <span lang="en">disagreements</span>', sub: 'Bấm “Cắt tiếp” để xuống một lớp.',
+        t: ['disagreements', 'danh từ, số nhiều', ['disagreement', 'danh từ', ['disagree', 'động từ', ['dis-', 'p', 'không, ngược lại'], ['agree', 'b', 'đồng ý']], ['-ment', 'd', 'sự, việc']], ['-s', 'i', 'số nhiều {S1}']],
+        steps: [
+          ['Từ còn nguyên.'],
+          ['*disagreement* + *–s*. Đuôi biến tố cắt trước tiên.'],
+          ['*disagree* + *–ment*. Mảnh lớn là một động từ có thật.'],
+          ['*dis–* + *agree*. Chỉ còn hình vị, dừng lại.'],
+        ] }),
+      tb({ cap: 'Bảy bước, áp dụng cho từ nào cũng được', head: ['Bước', 'Làm gì', 'Với *disagreements*', 'Xem lại'], rows: [
+        ['1', 'Có đuôi biến tố thì cắt ra trước', '*disagreement* | *–s*', at('u3-2', 'Unit 3, mục 2')],
+        ['2', 'Cắt đôi tiếp; mảnh lớn phải là từ có thật', '*disagree* | *–ment*, rồi *dis–* | *agree*', at('u3-2', 'Unit 3, mục 2')],
+        ['3', 'Gọi tên từng hình vị', '*dis–* tiền tố phái sinh, giữ nguyên từ loại<br>*agree* căn tố tự do<br>*–ment* hậu tố phái sinh, động từ → danh từ<br>*–s* hậu tố biến tố {S1}', at('u1-3', 'Unit 1, mục 3')],
+        ['4', 'Chỉ ra căn tố và thân từ', 'căn tố *agree*; thân từ *disagreement*', at('u2-4', 'Unit 2, mục 3')],
+        ['5', 'Xét tha hình vị của đuôi biến tố', '{S1} đọc {/–s/} vì đứng sau {/t/} vô thanh: điều kiện âm vị', at('u1-4', 'Unit 1, mục 4')],
+        ['6', 'Xếp loại cấu tạo của thân từ', '*disagree* | *–ment* có một vế tự do: từ phức FB', at('u4-3', 'Unit 4, mục 3.1')],
+        ['7', 'Gọi tên cách tạo từ', 'thêm phụ tố (*affixation*)', at('u4-6', 'Unit 4, mục 3.2.7')],
+      ] }),
+
+      h('2', 'Pairs that are easy to mix up', 'Những cặp dễ nhầm'),
+      tb({ head: ['Cặp', 'Hỏi câu này', 'Ví dụ', 'Xem lại'], rows: [
+        [nm('phoneme / morpheme', 'âm vị / hình vị'), 'Có mang nghĩa không?', '{/k/} trong *cat* không có nghĩa; {/–s/} trong *cats* có nghĩa ‘nhiều hơn một’', at('u1-2', 'Unit 1, mục 2')],
+        [nm('syllable / morpheme', 'âm tiết / hình vị'), 'Đang đếm âm hay đếm nghĩa?', '*spirit*: 2 âm tiết, 1 hình vị; *boys*: 1 âm tiết, 2 hình vị', at('u1-2', 'Unit 1, mục 2')],
+        [nm('homophone / allomorph', 'đồng âm / tha hình vị'), 'Một âm nhiều nghĩa, hay nhiều âm một nghĩa?', '{/–z/} của {S1}, {S2}, {S3} là đồng âm; {/–s, –z, –ɪz/} của {S1} là tha hình vị', at('u1-exb-h11', 'Unit 1, bài tập B')],
+        [nm('base / stem', 'căn tố / thân từ'), 'Bỏ **hết** phụ tố, hay chỉ bỏ đuôi biến tố?', '*heartiest*: căn tố *heart*, thân từ *hearty*', at('u2-4', 'Unit 2, mục 3')],
+        [nm('derivation / inflection', 'phái sinh / biến tố'), 'Ra từ mới, hay ra dạng khác của từ cũ?', '*teach* → *teacher* / *teach* → *teaches*', at('u2-4', 'Unit 2, mục 3')],
+        ['{ing1} / {ing2} / {ing3}', 'Là động từ, danh từ hay tính từ?', '*a **burning** house* / *the **findings*** / *a very **exciting** film*', at('u1-exb-h11', 'Unit 1, bài tập B')],
+        ['*un–* ‘không’ / *un–* ‘ngược lại’', 'Đứng trước tính từ hay động từ?', '*unkind* không tử tế / *untie* cởi ra', at('u2-2', 'Unit 2, mục 1.3')],
+        [nm('complex word / compound word', 'từ phức / từ ghép'), 'Có mấy căn tố tự do?', '*rainy* có một / *rainbow* có hai', at('u4-3', 'Unit 4, mục 3.1')],
+        [nm('compound / phrase', 'từ ghép / cụm từ'), 'Nhấn, nhét, nghĩa?', '*a ˈhot dog* bánh mì kẹp xúc xích / *a hot ˈdog* con chó đang nóng', at('u4-3', 'Unit 4, mục 3.1')],
+        [nm('clipping / back-formation', 'cắt ngắn / phái sinh ngược'), 'Từ loại có đổi không?', '*telephone* → *phone* không đổi / *editor* → *edit* có đổi', at('u4-6-h4', 'Unit 4, mục 3.2.8')],
+        [nm('clipping / blending / acronymy', 'cắt ngắn / pha trộn / viết tắt'), 'Giữ lại mảnh của mấy từ?', '*flu*: của một từ / *smog*: của hai từ / *NATO*: chữ đầu của cả cụm', at('u4-4', 'Unit 4, mục 3.2')],
+        [nm('conversion / zero allomorph', 'chuyển loại / tha hình vị zero'), 'Đổi từ loại hay chỉ đổi dạng?', '*to walk* → *a walk* động từ thành danh từ / *one sheep* → *two sheep* vẫn là danh từ', at('u4-5', 'Unit 4, mục 3.2.6')],
+      ] }),
+
+      h('3', 'Every memory aid in one place', 'Gom lại mọi mẹo nhớ'),
+      cards([
+        { ic: 'puzzle', vi: 'Có phải hình vị không?', body: '**Có nghĩa? Cắt nữa được? Gặp lại ở từ khác?** Trả lời ~có, không, có~ thì là hình vị.' },
+        { ic: 'list-checks', vi: 'Tám đuôi biến tố', body: '**2 – 4 – 2**: danh từ 2, động từ 4, tính từ và trạng từ 2.' },
+        { ic: 'audio-lines', vi: 'Đuôi –s đọc {/–s/} khi nào?', body: 'Sau **p, t, k, f, θ**: “**P**opcorn **T**ặng **K**èm **Ph**im **Th**ái”.' },
+        { ic: 'shuffle', vi: 'Năm kiểu tha hình vị', body: '**Thêm – Thay – Bớt – Đổi hẳn – Đứng yên.**' },
+        { ic: 'git-fork', vi: 'Phái sinh hay biến tố?', body: 'Phái sinh là **sinh con**, biến tố là **thay áo**.' },
+        { ic: 'scissors', vi: 'Cắt IC', body: 'Ba chữ **Đ**: **đuôi** biến tố trước, có mảnh **đứng** một mình được, **đúng** nghĩa.' },
+        { ic: 'scan-search', vi: 'Tả trọn một từ', body: '**Âm – Ghép – Dạng – Dùng.**' },
+        { ic: 'blocks', vi: 'Có phải từ ghép không?', body: 'Ba chữ **N**: **Nhấn** vế đầu, không **nhét** được gì, có **nghĩa** riêng.' },
+        { ic: 'sparkles', vi: 'Chín cách tạo từ', body: '**2A – 3B – 4C**: *Acronymy, Affixation; Back-formation, Blending, Borrowing; Clipping, Coinage, Compounding, Conversion*.' },
+        { ic: 'volume-2', vi: 'Trọng âm khi chuyển loại', body: '**D**anh từ nhấn **đ**ầu, **động** từ nhấn **đuôi**: *a REcord / to reCORD*.' },
+        { ic: 'arrow-right', vi: 'Từ loại của từ ghép', body: '**Vế cuối cầm lái**, trừ khi vế cuối là giới từ.' },
+      ], { min: 260 }),
+
+      ex({ id: 'q1', title: 'Hai mươi câu ôn cả sách', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Trộn cả bốn bài. Sai câu nào, bấm đường dẫn trong lời giải để đọc lại đúng mục đó.',
+        items: [
+          { q: '*unbreakable* có mấy hình vị?', o: ['2', '3', '4'], a: 1, w: '*un–* + *break* + *–able*. ' + at('u1-3', 'Unit 1, mục 3') },
+          { q: 'Phần nào **không** phải là hình vị?', o: ['*–er* trong *singer*', '*–er* trong *butter*', '*–s* trong *cups*'], a: 1, w: '*butter* ‘bơ’ là một hình vị; tách *–er* ra thì mất nghĩa. ' + at('u1-1', 'Unit 1, mục 1') },
+          { q: 'Đuôi *–es* trong *she watches* đọc thế nào?', o: ['{/–s/}', '{/–z/}', '{/–ɪz/}'], a: 2, w: 'Đứng sau âm xuýt {/tʃ/}: {/ˈwɒtʃɪz/}. ' + at('u1-4', 'Unit 1, mục 4') },
+          { q: '*go* → *went* là kiểu tha hình vị nào?', o: ['thêm', 'thay', 'đổi hẳn', 'zero'], a: 2, w: '*went* không giữ lại âm nào của *go*. ' + at('u1-4', 'Unit 1, mục 4') },
+          { q: '*–ing* trong *a very **boring** film* là', o: ['{ing1}', '{ing2}', '{ing3}'], a: 2, w: 'Đi được với *very*: tính từ. ' + at('u1-exb-h11', 'Unit 1, bài tập B') },
+          { q: 'Đuôi nào là **biến tố**?', o: ['*–ness* trong *kindness*', '*–er* trong *faster*', '*–er* trong *teacher*'], a: 1, w: '{er1}, so sánh hơn, thuộc nhóm tám đuôi biến tố. ' + at('u1-3', 'Unit 1, mục 3') },
+          { q: '*en–* trong *enrich* thuộc loại nào?', o: ['phái sinh, đổi từ loại', 'phái sinh, giữ từ loại', 'biến tố'], a: 0, w: 'Tính từ *rich* thành động từ *enrich*. Đa số tiền tố giữ nguyên từ loại, *en–* là ngoại lệ. ' + at('u2-1', 'Unit 2, mục 1') },
+          { q: '*un–* trong *unwrap* nghĩa là', o: ['‘không’', '‘làm ngược lại’'], a: 1, w: '*wrap* ‘gói’ là động từ, nên *unwrap* là ‘mở gói ra’. ' + at('u2-2', 'Unit 2, mục 1.3') },
+          { q: '**Thân từ** của *modernizers* là', o: ['*modern*', '*modernize*', '*modernizer*'], a: 2, w: 'Chỉ bỏ đuôi biến tố {S1}. *modern* là **căn tố**. ' + at('u2-4', 'Unit 2, mục 3') },
+          { q: 'Hệ hình *long – longer – longest* là', o: ['hệ hình phái sinh', 'hệ hình biến tố'], a: 1, w: 'Ba dạng của cùng một tính từ. ' + at('u2-4', 'Unit 2, mục 3') },
+          { q: 'Nhát cắt đầu tiên của *workshops*?', o: ['*work* | *shops*', '*workshop* | *–s*'], a: 1, w: 'Đuôi biến tố cắt trước. ' + at('u3-2', 'Unit 3, mục 2') },
+          { q: 'Nhát cắt đầu tiên của *unhappiness*?', o: ['*un–* | *happiness*', '*unhappy* | *–ness*'], a: 1, w: '*un–* gắn vào **tính từ** *happy*, không gắn vào danh từ *happiness*. ' + at('u3-2', 'Unit 3, mục 2') },
+          { q: 'Phép thử nào cho thấy *alive* là một từ, còn *a lion* thì không?', o: ['chèn một từ vào giữa', 'đếm âm tiết', 'tìm khoảng trắng'], a: 0, w: '*a **dead** lion* nói được; *alive* thì không chèn được gì. ' + at('u4-2', 'Unit 4, mục 2') },
+          { q: '*receive* thuộc loại nào?', o: ['từ đơn', 'từ phức FB', 'từ phức BB', 'từ ghép'], a: 2, w: '*re–* | *–ceive*: cả hai vế đều phụ thuộc. ' + at('u4-3', 'Unit 4, mục 3.1') },
+          { q: '*sunbather* thuộc loại nào?', o: ['từ đơn', 'từ phức', 'từ ghép'], a: 2, w: 'Có hai căn tố tự do *sun* và *bathe*. ' + at('u4-exc', 'Unit 4, bài tập 9') },
+          { q: '*brunch* được tạo bằng cách nào?', o: ['ghép từ', 'pha trộn', 'cắt ngắn'], a: 1, w: '*breakfast* + *lunch*, cả hai đều bị cắt bớt. ' + at('u4-4-h3', 'Unit 4, mục 3.2.3') },
+          { q: '*to bottle* ‘đóng chai’ được tạo bằng cách nào?', o: ['chuyển loại', 'thêm phụ tố', 'phái sinh ngược'], a: 0, w: 'Danh từ *bottle* dùng làm động từ, hình thức giữ nguyên. ' + at('u4-5', 'Unit 4, mục 3.2.6') },
+          { q: '*burgle* ‘ăn trộm’ được tạo bằng cách nào?', o: ['cắt ngắn', 'phái sinh ngược', 'vay mượn'], a: 1, w: '*burglar* có trước; bỏ phần trông giống hậu tố, được động từ mới. ' + at('u4-6-h4', 'Unit 4, mục 3.2.8') },
+          { q: 'Trong từ ghép tiếng Anh, vế nào thường được nhấn?', o: ['vế đầu', 'vế sau'], a: 0, w: '*ˈgreenhouse* nhà kính, so với *a green ˈhouse* ngôi nhà màu xanh. ' + at('u4-3', 'Unit 4, mục 3.1') },
+          { q: '*pickpocket* = động từ + danh từ. Cả từ thuộc từ loại nào?', o: ['động từ', 'danh từ'], a: 1, w: 'Vế cuối cầm lái: *pocket* là danh từ. ' + at('u4-read', 'Unit 4, đọc thêm') },
+        ] }),
+      sum(
+        ['Find the morphemes, name them, order the cuts, then say what kind of word it is and how it was made.', 'Tìm hình vị, gọi tên chúng, xếp thứ tự các nhát cắt, rồi nói đó là loại từ gì và được tạo bằng cách nào.'],
+        ['Meaning decides. Spelling and sound only help.', 'Nghĩa quyết định. Mặt chữ và âm thanh chỉ hỗ trợ.'],
+      ),
+    ],
+  });
+
+  /* =============== Thuật ngữ =============== */
+  LX.store.terms = [
+    // Unit 1
+    ['morphology', 'hình thái học', 'ngành nghiên cứu cấu tạo bên trong của từ', '*un–* + *kind* → *unkind*', 'u1-1'],
+    ['morpheme', 'hình vị', 'đơn vị nhỏ nhất có nghĩa của ngôn ngữ', '*unkind* có hai hình vị', 'u1-1'],
+    ['lexical meaning', 'nghĩa từ vựng', 'nghĩa tra được trong từ điển', '*kind* ‘tử tế’', 'u1-1'],
+    ['grammatical meaning', 'nghĩa ngữ pháp', 'nghĩa về số, ngôi, thì, so sánh…', '*–s* trong *talks*', 'u1-1'],
+    ['phoneme', 'âm vị', 'đơn vị âm phân biệt từ này với từ kia, tự nó không có nghĩa', '{/k/} trong *cat*', 'u1-2'],
+    ['syllable', 'âm tiết', 'đơn vị phát âm; không liên quan tới nghĩa', '*spirit*: 2 âm tiết, 1 hình vị', 'u1-2'],
+    ['free morpheme', 'hình vị tự do', 'nói ra một mình vẫn có nghĩa, tự nó là một từ', '*drink*', 'u1-3'],
+    ['bound morpheme', 'hình vị phụ thuộc', 'phải gắn vào hình vị khác mới dùng được', '*–ing, un–, –cide*', 'u1-3'],
+    ['base (root)', 'căn tố, gốc từ', 'hình vị mang nghĩa chính của từ', '*break* trong *unbreakable*', 'u1-3'],
+    ['free base', 'căn tố tự do', 'gỡ hết phụ tố ra vẫn là một từ', '*friend* trong *friendship*', 'u1-3'],
+    ['bound base', 'căn tố phụ thuộc', 'mang nghĩa chính nhưng không đứng một mình được', '*audi–* ‘nghe’ trong *audience*', 'u1-3'],
+    ['affix', 'phụ tố', 'hình vị gắn vào trước, sau hoặc giữa căn tố', '*un–, –ness*', 'u1-3'],
+    ['prefix', 'tiền tố', 'phụ tố đứng trước căn tố', '*re–* trong *reconsider*', 'u1-3'],
+    ['suffix', 'hậu tố', 'phụ tố đứng sau căn tố', '*–ly* trong *quickly*', 'u1-3'],
+    ['infix', 'trung tố', 'phụ tố chen vào giữa từ', '*–um–* trong *sumulat* (Tagalog)', 'u1-3'],
+    ['inflectional affix', 'phụ tố biến tố', 'một trong tám hậu tố báo nghĩa ngữ pháp, không tạo từ mới', '*–s* trong *books*', 'u1-3'],
+    ['derivational affix', 'phụ tố phái sinh', 'phụ tố tạo ra từ mới', '*–al* trong *national*', 'u1-3'],
+    ['allomorph', 'tha hình vị', 'một trong các dạng khác nhau của cùng một hình vị', '{/–s, –z, –ɪz/} của {S1}', 'u1-4'],
+    ['complementary distribution', 'phân bố bổ sung', 'nơi dạng này xuất hiện thì dạng kia không bao giờ xuất hiện', '*a* trước phụ âm, *an* trước nguyên âm', 'u1-4'],
+    ['phonologically conditioned', 'chịu điều kiện âm vị', 'âm bên cạnh quyết định dùng tha hình vị nào; đoán được bằng quy tắc', '*cats* {/–s/}, *dogs* {/–z/}', 'u1-4'],
+    ['morphologically conditioned', 'chịu điều kiện hình vị', 'chính từ đi kèm quyết định; phải học thuộc', '*ox* → *oxen*', 'u1-4'],
+    ['additive allomorph', 'tha hình vị thêm', 'thêm một phần vào từ', '*ask* → *asked*', 'u1-4'],
+    ['replacive allomorph', 'tha hình vị thay', 'thay một âm bằng âm khác', '*drink* → *drank*', 'u1-4'],
+    ['subtractive allomorph', 'tha hình vị bớt', 'bỏ bớt một phần của từ', 'tiếng Nga *gora* → *gor*', 'u1-4'],
+    ['suppletive allomorph', 'tha hình vị đổi hẳn', 'đổi sang một hình dạng khác hẳn', '*go* → *went*', 'u1-4'],
+    ['zero allomorph', 'tha hình vị zero', 'nghĩa đổi nhưng hình thức không đổi', '*sheep* → *sheep*', 'u1-4'],
+    ['sibilant', 'âm xuýt', 'sáu phụ âm {/s, z, ʃ, ʒ, tʃ, dʒ/}; sau chúng đuôi *–(e)s* đọc {/–ɪz/}', '*buses, washes*', 'u1-4'],
+    ['voiced / voiceless', 'hữu thanh / vô thanh', 'dây thanh rung / không rung khi phát âm', '{/z/} / {/s/}', 'sym'],
+    ['homophones', 'đơn vị đồng âm', 'phát âm giống nhau nhưng nghĩa khác nhau', '*two, to, too*', 'u1-exb'],
+    ['possessive', 'sở hữu cách', 'dạng {S2} của danh từ', '*girl’s*', 'u1-3'],
+    ['present participle', 'hiện tại phân từ', 'dạng {ing1} của động từ', '*playing*', 'u1-3'],
+    ['past participle', 'quá khứ phân từ', 'dạng {D2} của động từ', '*drunk, broken*', 'u1-3'],
+    // Unit 2
+    ['derivation', 'phái sinh', 'tạo từ mới bằng cách thêm phụ tố phái sinh vào căn tố', '*mother* → *motherhood*', 'u2-1'],
+    ['class-changing affix', 'phụ tố đổi từ loại', 'từ mới thuộc từ loại khác', '*boy* (n) → *boyish* (adj)', 'u2-1'],
+    ['class-maintaining affix', 'phụ tố giữ từ loại', 'từ mới cùng từ loại với từ gốc', '*boy* (n) → *boyhood* (n)', 'u2-1'],
+    ['morphological rule', 'quy tắc hình thái', 'cho biết phụ tố nào gắn vào loại từ nào và từ mới nghĩa là gì', 'động từ + *–able* = ‘có thể … được’', 'u2-2'],
+    ['inflection', 'biến tố', 'đổi dạng của một từ để báo quan hệ ngữ pháp', '*break* → *breaks, broke*', 'u2-3'],
+    ['derivational paradigm', 'hệ hình phái sinh', 'tập hợp các từ dựng trên cùng một căn tố', '*pure – purely – purify…*', 'u2-4'],
+    ['inflectional paradigm', 'hệ hình biến tố', 'tập hợp các dạng của cùng một thân từ', '*long – longer – longest*', 'u2-4'],
+    ['stem', 'thân từ', 'phần còn lại khi bỏ hậu tố biến tố', '*hearty* trong *heartiest*', 'u2-4'],
+    ['derived stem', 'thân từ phái sinh', 'thân từ có chứa ít nhất một phụ tố', '*heart* + *–y* = *hearty*', 'u2-4'],
+    // Unit 3
+    ['immediate constituent (IC)', 'thành tố trực tiếp', 'một trong hai phần có nghĩa sau mỗi nhát cắt', '*un–* | *gentlemanly*', 'u3-1'],
+    ['ultimate constituent', 'thành tố cuối cùng', 'hình vị còn lại sau mọi nhát cắt', '*un–, gentle, man, –ly*', 'u3-1'],
+    ['tree diagram', 'sơ đồ cây', 'hình vẽ ghi lại thứ tự các nhát cắt, mỗi nút chia làm hai', '*disagreements* ở trang Tổng kết', 'u3-3'],
+    // Unit 4
+    ['word', 'từ', 'đơn vị ngôn ngữ nhỏ nhất xuất hiện một mình được trong lời nói và chữ viết', '*sleep, alive*', 'u4-1'],
+    ['indivisibility', 'tính không chia cắt được', 'không chèn được gì vào giữa từ', '*alive*', 'u4-2'],
+    ['internal stability', 'tính ổn định bên trong', 'các hình vị trong từ giữ trật tự cố định', '*slowly*, không phải *ly–slow*', 'u4-2'],
+    ['positional mobility', 'tính linh hoạt về vị trí', 'cả từ đổi được chỗ trong câu', '***Slowly**, he walked down the street.*', 'u4-2'],
+    ['simple word', 'từ đơn', 'gồm đúng một căn tố tự do', '*stay, spirit*', 'u4-3'],
+    ['complex word', 'từ phức', 'có ít nhất một hình vị phụ thuộc làm thành tố trực tiếp', '*rainy, televise*', 'u4-3'],
+    ['compound word', 'từ ghép', 'có từ hai căn tố tự do trở lên', '*northeast, mother-in-law*', 'u4-3'],
+    ['derivational compound', 'từ ghép phái sinh', 'hậu tố gắn vào cả khối hai căn tố', '*kind-hearted*', 'u4-3'],
+    ['repetitive compound', 'từ ghép lặp', 'hai vế lặp lại nhau, toàn phần hoặc một phần', '*hush-hush, zigzag*', 'u4-3'],
+    ['reduplicative compound', 'từ ghép lặp nguyên', 'vế sau lặp y nguyên vế đầu', '*hush-hush*', 'u4-3'],
+    ['ablaut compound', 'từ ghép đổi nguyên âm', 'lặp lại nhưng đổi nguyên âm', '*zigzag*', 'u4-3'],
+    ['rhyme compound', 'từ ghép vần', 'giữ vần, đổi phụ âm đầu', '*humdrum*', 'u4-3'],
+    ['grammatical structure', 'cấu trúc ngữ pháp', 'cụm từ ghép tự do theo ngữ pháp, chen được từ khác vào giữa', '*a hot ˈdog*', 'u4-3'],
+    ['primary / secondary stress', 'trọng âm chính / phụ', 'mức nhấn mạnh nhất / mạnh nhì, ghi {/ˈ/} và {/ˌ/}', '{/ˈɡriːn ˌhaʊs/}', 'u4-3'],
+    ['word-formation process', 'quy trình tạo từ', 'cách một ngôn ngữ làm ra từ mới; sách nêu chín cách', '*2A – 3B – 4C*', 'u4-4'],
+    ['coinage', 'đặt từ mới', 'tạo ra một từ hoàn toàn mới', '*nylon*', 'u4-4'],
+    ['borrowing', 'vay mượn', 'lấy từ của ngôn ngữ khác', '*garage* ← tiếng Pháp', 'u4-4'],
+    ['blending', 'pha trộn', 'nhập hai từ làm một, thường cắt bớt mỗi từ', '*smoke* + *fog* → *smog*', 'u4-4'],
+    ['portmanteau word', 'từ va li', 'tên gọi khác của từ pha trộn', '*brunch*', 'u4-4'],
+    ['clipping', 'cắt ngắn', 'cắt bớt một từ, giữ nguyên nghĩa và từ loại', '*examination* → *exam*', 'u4-4'],
+    ['acronymy', 'viết tắt chữ đầu', 'ghép các chữ đầu, hoặc phần đầu, của một cụm từ', '*NATO, radar*', 'u4-4'],
+    ['conversion', 'chuyển loại', 'đổi từ loại mà không thêm phụ tố', '*to walk* → *a walk*', 'u4-5'],
+    ['approximate conversion', 'chuyển loại gần đúng', 'đổi từ loại kèm thay đổi nhỏ về âm, chính tả hoặc trọng âm', '*ˈrecord* → *to reˈcord*', 'u4-5'],
+    ['affixation', 'thêm phụ tố', 'gắn tiền tố hoặc hậu tố vào căn tố', '*re–* + *cycle* → *recycle*', 'u4-6'],
+    ['back-formation', 'phái sinh ngược', 'bỏ phần trông giống hậu tố để có từ mới', '*editor* → *edit*', 'u4-6'],
+    ['compounding', 'ghép từ', 'ghép hai căn tố tự do trở lên', '*home* + *sick* → *homesick*', 'u4-6'],
+  ].map((x) => [...x.slice(0, 4), 'morph-' + x[4]]);
+
+  page({
+    id: 'terms', nav: 'Bảng thuật ngữ', short: 'Thuật ngữ', en: 'Glossary', vi: 'Bảng thuật ngữ Anh – Việt',
+    meta: `${LX.store.terms.length} thuật ngữ, xếp theo thứ tự xuất hiện trong sách`,
+    blocks: [
+      p('', 'Gõ vào ô lọc bằng tiếng Anh hoặc tiếng Việt, không cần dấu. Mỗi dòng có đường dẫn về đúng bài đã giảng thuật ngữ đó.'),
+      w('gloss'),
+      tip('Tài liệu tiếng Việt dịch các thuật ngữ này không thống nhất. *Morpheme* có nơi gọi là ~hình vị~, có nơi gọi là ~từ tố~; *conversion* có nơi gọi là ~chuyển loại~, có nơi gọi là ~chuyển từ loại~. Khi viết bài, nên ghi kèm thuật ngữ tiếng Anh ở lần đầu tiên.', 'Một thuật ngữ, nhiều cách dịch'),
+    ],
+  });
+
+  page({
+    id: 'cards', nav: 'Thẻ ghi nhớ', short: 'Thẻ ghi nhớ', en: 'Flashcards', vi: 'Thẻ ghi nhớ thuật ngữ',
+    meta: 'Tiến độ được lưu trên máy của bạn',
+    blocks: [w('cards'), p('', 'Muốn xem tất cả cùng lúc? Mở [bảng thuật ngữ](#morph-terms).')],
+  });
+
+  /* =============== Đính chính =============== */
+  const E = (rows) => tb({ head: ['Trang', 'Sách in', 'Nên đọc là', 'Ghi chú'], cls: 'errt', rows });
+  page({
+    id: 'errata', nav: 'Đính chính so với bản in', short: 'Đính chính', en: 'Corrections to the printed book', vi: 'Các chỗ đính chính so với bản in',
+    blocks: [
+      p('These are the places where this site departs from the 2003 printing, listed so that you can mark your own copy. Most are misprints. None of them changes a main point of the book.',
+        'Đây là những chỗ trang web viết khác bản in năm 2003, ghi lại để bạn đánh dấu vào sách của mình. Phần lớn là lỗi in. Không chỗ nào làm thay đổi ý chính của sách.'),
+      h('1', 'Morphemes', 'Hình vị', '9–40'),
+      E([
+        ['12', '*–um–* báo thì quá khứ (tiếng Tagalog)', '*–um–* báo hành động đã hoàn thành', 'Tiếng Tagalog đánh dấu thể, không phải thì. ' + at('u1-3-h3-3', 'Xem mục 3.3')],
+        ['14–15', '*box* → *box* {/ˈbɒksɪz/}', '*box* → *boxes*', 'Phiên âm vẫn đúng'],
+        ['14', '*can hardly be underestimated*', '*can hardly be **over**estimated*', 'Ý tác giả là ‘đánh giá cao mấy cũng không quá’'],
+        ['16', '*zopa* (tiếng Nga)', '*gora* (гора ‘núi’) → *gor*', 'Có lẽ đọc nhầm chữ Kirin'],
+        ['18, 124', '*aquaduct*', '*aqueduct*', 'Chính tả'],
+        ['18', '*eject, inject, inject, reject*', 'một chữ *inject* bị lặp', 'Có thể là *project*'],
+        ['20', '*mortal … that must be die*', '*that must die*', 'Ngữ pháp'],
+        ['20', '*immortal* {/ˈmɔːtl/}', '{/ɪˈmɔːtl/}', 'Thiếu âm {/ɪ/} đầu từ'],
+        ['22', '*cenima, peniciline*', '*cinema, penicillin*', 'Chính tả'],
+        ['23–24, 125', '*devise* thuộc nhóm *–vise* ‘nhìn’', '*devise* thuộc gốc *dividere* ‘chia’', at('u1-exa', 'Xem bài tập A')],
+        ['32', '*chat* → *chatter*, *wit* → *witter*', 'chiều phái sinh chưa chắc', '*chatter* có trước *chat*. ' + at('u1-exb-h11', 'Xem mục 11')],
+        ['38–39', '*build* {/bjuːld/}, *built* {/bjuːlt/}', '{/bɪld/}, {/bɪlt/}', 'Phiên âm'],
+        ['38', '*burnt* = {/bɜːnt/} + {/–t/}', '{/bɜːn/} + {/–t/}', 'Phần gốc thừa {/t/}'],
+      ]),
+      h('2', 'Derivation and inflection', 'Phái sinh và biến tố', '41–64'),
+      E([
+        ['41', '*a– + mortal*, *mortal + –ise*', 'có lẽ là *a– + moral*, *moral + –ise*', 'Tr. 62 dùng *moralizers*'],
+        ['43', '*tread* {/triːd/}, *untread* {/ˌʌnˈtriːd/}', '{/tred/}, {/ˌʌnˈtred/}', 'Phiên âm'],
+        ['48–49', '*preferer, referer, referal, inferer, conferer, conferal, conferable, deferable, transfererer, transfereree*', '*preferrer, referrer, referral, inferrer, conferrer, conferral, conferrable, deferrable, transferrer, transferee*', 'Gấp đôi *r* khi trọng âm rơi vào *–fer*'],
+        ['50, 127', 'đề in *collapse*, đáp án in *collaborate*', 'cả hai đều có *col–* ‘cùng’', 'Trang này giữ cả hai'],
+        ['50, 128', '*impalpable* thuộc nhóm *im–* ‘vào, trên’', 'thuộc nhóm *im–* ‘không’', '‘Không sờ thấy được’'],
+        ['51, 128', '*obstrude, obstrusion, obstrusive*', '*obtrude, obtrusion, obtrusive*', 'Tr. 58 viết đúng'],
+        ['57, 128', '*imbile*', '*imbibe*', 'Tr. 50 viết đúng'],
+        ['53', '*consonant*: âm ‘không có thanh’', 'phụ âm có cả loại hữu thanh', 'Ví dụ {/b, d, z/}'],
+        ['55', '*decrease* (v) {/dɪˈkriːz/}', '{/dɪˈkriːs/}', 'Phiên âm'],
+        ['60', '*affective from a past date*', '***effective** from a past date*', '*Effective* ‘có hiệu lực’'],
+        ['129', '*gruesomely* = *frightful, in a horrid … manner*', '*in a frightful, horrid manner*', '*Gruesomely* là trạng từ'],
+      ]),
+      h('3', 'Immediate constituents', 'Thành tố trực tiếp', '65–88'),
+      E([
+        ['69', '*unequal* là *un–* + tính từ phái sinh', '*un–* + tính từ gốc', '*Equal* không có phụ tố'],
+        ['71', '*false* {/fɔːs/}', '{/fɔːls/}', 'Phiên âm'],
+        ['72', '*–ly* trong *visibly* tạo tính từ', 'tạo **trạng từ**', 'Tên gọi'],
+        ['72–73', '*(ir)resistable*', '*(ir)resistible*', 'Chính tả'],
+        ['75', '*imbursarge* (Latin)', '*imbursare*', 'Chính tả'],
+        ['75', '*fertile* {/fəˈtaɪl/}', '{/ˈfɜːtaɪl/}', 'Phiên âm'],
+        ['77', '*enemy aircrafts*', '*enemy aircraft*', 'Số nhiều không thêm *–s*'],
+        ['80', '*contradictory* = *contradiction* + *–ory*', '*contradict* + *–ory* gọn hơn', at('u3-ex1', 'Xem từ 31b')],
+        ['82', '*solften, adverds*', '*soften, adverbs*', 'Chính tả'],
+        ['82', '*lengthen, strengthen* xếp cùng nhóm từ tính từ', 'tạo từ danh từ *length, strength*', at('u3-pat', 'Xem mẫu cấu tạo')],
+        ['84', '*–er* trong *learner* giữ từ loại', '**đổi** từ loại', 'Động từ → danh từ'],
+        ['84', '*violin* {/ˈvaɪəlɪn/}', '{/ˌvaɪəˈlɪn/}', 'Trọng âm'],
+        ['85', 'mục 42 thiếu chữ *con*', '*con–* {/kən–/}, {/ˌkɒn–/}', 'Thiếu chữ'],
+        ['131', '“Exercise 2”', 'Exercise 3', 'Đánh số ở phần đáp án'],
+        ['132', '*Reappearrance*', '*Reappearance*', 'Chính tả'],
+      ]),
+      h('4', 'Words', 'Từ', '89–122'),
+      E([
+        ['89–90', 'câu trích Sapir: *one or two other or both of the several parts*', 'có vẻ sai chữ', 'Trang này chỉ trích hai cụm ngắn'],
+        ['89, 140', 'Sapir [1921: 35], nhưng danh mục ghi 1925', 'sách ra lần đầu năm 1921', 'Có thể là một lần in khác'],
+        ['92, 94', '*see-saw* thuộc nhóm {/ɪ → ɒ/}; *humdrum* ‘bored’', '{/ˈsiː sɔː/}; ‘boring’', at('u4-3', 'Xem mục 3.1')],
+        ['95', '*Rossum’s Universal Robot*', '*Rossum’s Universal Robot**s***', 'Tên vở kịch R.U.R.'],
+        ['95', '*form de Nimes*', '***from** de Nîmes*', 'Nguồn gốc của *denim*'],
+        ['95', '*shampoo, cot* từ tiếng của người bản địa châu Mỹ', 'từ tiếng Hindi', at('u4-4-h2', 'Xem mục 3.2.2')],
+        ['96', '*G.I.* = *Government Issue*; *S.O.S* = *Save Our Souls*', 'nghĩa được gán về sau', at('u4-4-h5', 'Xem mục 3.2.5')],
+        ['97', '*radar* {/ˈreɪdə/}, *snafu* {/ˈsnæfʊ/}', '{/ˈreɪdɑː/}, {/snæˈfuː/}', 'Phiên âm'],
+        ['102', '*pro–* ‘on the other side of’', '‘on the side of’', '*Pro-choice, pro-life* là ‘ủng hộ’'],
+        ['104', '*extramaterial, forecount, interratial, interdiscilinary, superubundant, superterestrial*', '*extramarital, forecourt, interracial, interdisciplinary, superabundant, superterrestrial*', '*Extramarital* là phỏng đoán'],
+        ['105', '*supramundance, too litle, subodinate*', '*supramundane, too little, subordinate*', 'Chính tả'],
+        ['105', '*hyper–* ‘huge and complex’', '‘quá mức’', '*Hypersensitive* ‘quá mẫn cảm’'],
+        ['106', '*unidimentional, di-gragh*', '*unidimensional, digraph*', 'Chính tả'],
+        ['106', '*ensure* có ở cả mẫu ① và ④ của *en–*', 'chỉ mẫu ④: *en–* + tính từ', '*Sure* là tính từ'],
+        ['106, 107', '*paramilitary* và *Arabic* in hai lần', 'một lần', 'Lặp'],
+        ['108', '*legislator* trong danh sách động từ', '*legislate*', '*Legislator* là danh từ có trước'],
+        ['110', 'tiếng Latin *merger*', '*mergere*', 'Chính tả'],
+        ['111', '*technolcracy*', '*technocracy*', 'Chính tả'],
+        ['112, 133', '*we caught in a black … market*', '*we **were** caught in*', 'Thiếu động từ'],
+        ['112', '*bought it in the black market*', '*on the black market*', 'Đáp án tr. 133 in *on*'],
+        ['113', 'nhãn *WCp*', '*Comp* (*compound* từ ghép)', 'Đáp án dùng *Comp*'],
+        ['113, 134', '*sharpshooter*: *one who is killed*', '*one who is **skilled***', 'Đổi hẳn nghĩa'],
+        ['114, 135', '*gin* ← *Geneva*', '*geneva* ← tiếng Hà Lan *genever* ‘cây bách xù’', 'Không phải thành phố Geneva'],
+        ['122', '*Fox in Sox*', '*Fox in Socks*', 'Tên truyện'],
+        ['136', '*Federation of International Football Associations*', '*Fédération Internationale de Football Association*', 'Tên thật của FIFA'],
+        ['138', '*There is nothing beer left*', '*nothing **but** beer* hoặc *no beer*', 'Thiếu chữ'],
+      ]),
+      p('', 'Ngoài các chỗ trên, phiên âm trong sách in {/ɪ/} ở cuối từ (*happy* {/ˈhæpɪ/}); trang này ghi {/i/} theo cách của từ điển hiện nay. Sách dùng *base* và *root* như nhau; nhiều giáo trình khác phân biệt, xem ' + at('u2-4', 'Unit 2, mục 3') + '.'),
+    ],
+  });
+
+  /* =============== Tài liệu tham khảo =============== */
+  const links = LX.pages.filter((q) => q.book === 'morph').map((q) => {
+    const seen = new Map();
+    // các từ của phòng cắt IC nằm trong LX.store.ic, không nằm trong khối của trang
+    JSON.stringify([q.blocks, q.id === 'morph-u3-ex1' ? LX.store.ic : 0]).replace(/\[([^\]\[]+)\]\((https?:[^)\s]+)\)/g, (_, t, u) => seen.set(u, t));
+    return [q, [...seen]];
+  }).filter((x) => x[1].length);
+  const HOST = (u) => new URL(u).hostname.replace(/^www\./, '');
+  page({
+    id: 'refs', nav: 'Tài liệu tham khảo', short: 'Tài liệu', en: 'References', vi: 'Tài liệu tham khảo và ghi công', pg: '140',
+    blocks: [
+      h('1', 'The book', 'Cuốn sách'),
+      p('', 'Tô Minh Thanh (2003). *English Morphology*, **Giáo trình Hình thái học tiếng Anh**. NXB Đại học Quốc gia TP. Hồ Chí Minh, 140 trang.'),
+      p('', 'Trang web giữ cấu trúc bốn bài, thứ tự các mục, mọi ví dụ, bảng và bài tập của sách. Phần giảng giải được **viết lại** bằng hai thứ tiếng chứ không chép nguyên văn; các định nghĩa trích nguyên văn đều ngắn và ghi rõ nguồn. Hãy đọc cùng bản in, và trích dẫn từ bản in khi làm bài.'),
+      h('2', 'Bibliography of the book', 'Danh mục tài liệu của sách', 140),
+      tb({ head: ['Tác giả, năm', 'Tác phẩm', 'Được trích ở trang'], rows: [
+        ['Arnold, I. V. (1986)', '*The English Word*. Moscow.', '46, 47, 65, 89, 92–95'],
+        ['Bloomfield, L. (1935)', '*Language*. London.', '65'],
+        ['Fromkin, V. & Rodman, R. (1993)', '*An Introduction to Language*, 5th edition. Harcourt Brace Jovanovich.', '44, 121'],
+        ['Greenbaum, S. (1996)', '*The Oxford English Grammar*. Oxford University Press.', '102, 106'],
+        ['Jackson, H. (1980)', '*Analyzing English*. Pergamon Institute of English.', '11–13'],
+        ['Lyons, J. (1969)', '*Introduction to Theoretical Linguistics*. Cambridge University Press.', '90'],
+        ['Quirk, R. et al. (1973)', '*A University Grammar of English*. Longman.', '97'],
+        ['Richards, J., Platt, J. & Weber, H. (1987)', '*Longman Dictionary of Applied Linguistics*. Longman.', '9, 11, 14, 41, 45, 89'],
+        ['Sapir, E. (1925)', '*Language: An Introduction to the Study of Speech*. London.', '89'],
+        ['Stageberg, N. C. (1965)', '*An Introductory English Grammar*. Holt, Rinehart and Winston.', '9, 11, 12, 47'],
+      ] }),
+      h('3', 'Extra sources used on this site', 'Nguồn tra cứu thêm cho phần “ngoài sách”'),
+      html(`<ul class="reff">${links.map(([q, a]) => `<li><a href="#${q.id}">${q.short || q.nav}</a><span>${a.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${LX.plain(LX.md(t))}<small>${HOST(u)}</small></a>`).join('')}</span></li>`).join('')}</ul>`),
+      h('4', 'Credits', 'Ghi công'),
+      p('', 'Phông chữ: *Be Vietnam Pro*, và một bản rút gọn của *Gentium Book Plus* (đổi tên thành *LX Serif* theo yêu cầu của giấy phép), đều theo SIL Open Font License 1.1. Biểu tượng *Lucide*, giấy phép ISC. Giọng đọc là giọng có sẵn trong trình duyệt của bạn.'),
+      p('', 'Nội dung gốc thuộc bản quyền của tác giả và nhà xuất bản. Trang này soạn cho mục đích học tập.'),
+    ],
+  });
+})();

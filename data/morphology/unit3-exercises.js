@@ -1,0 +1,290 @@
+/* Unit 3. Bài tập (sách trang 67–88, đáp án Exercise 3 ở trang 131–132) */
+(function () {
+  const { p, lead, h, h3, tb, tip, more, fix, sum, w, ex, voc, nm } = LX.B;
+  const page = (o) => LX.page('morph', { unit: 'u3', ...o });
+
+  /* ---------- Cách ghi chú từng hình vị, theo đúng nhãn của sách ---------- */
+  const CL = { n: ['a noun', 'danh từ'], v: ['a verb', 'động từ'], adj: ['an adjective', 'tính từ'], prep: ['a preposition', 'giới từ'] };
+  const OUT = { n: ['noun-forming', 'tạo danh từ'], v: ['verb-forming', 'tạo động từ'], adj: ['adjective-forming', 'tạo tính từ'], adv: ['adverb-forming', 'tạo trạng từ'] };
+  const snd = (i) => i ? `{/${i}/} ` : '';
+  const F = (t, c, vi) => `${t}|b|a free base, ${CL[c][0]}|căn tố tự do, ${CL[c][1]} ‘${vi}’`;
+  const G = (t, i, en, vi) => `${t}|bb|${snd(i)}a bound base, ${en}|căn tố phụ thuộc, ${vi}`;
+  const P = (t, i, en, vi, x) => `${t}|p|${snd(i)}derivational class-maintaining prefix: ‘${en}’${x ? '; ' + x[0] : ''}|tiền tố phái sinh, giữ từ loại: ‘${vi}’${x ? '; ' + x[1] : ''}`;
+  const S = (t, i, m, out, en, vi, x) => `${t}|d|${snd(i)}derivational class-${m === 'c' ? 'changing' : 'maintaining'} ${OUT[out][0]} suffix: ‘${en}’${x ? '; ' + x[0] : ''}|hậu tố phái sinh, ${m === 'c' ? 'đổi' : 'giữ'} từ loại, ${OUT[out][1]}: ‘${vi}’${x ? '; ' + x[1] : ''}`;
+  const INF = {
+    S1: ['the inflectional noun plural {S1}', 'hậu tố biến tố, số nhiều {S1}'],
+    S3: ['the inflectional verb present tense, third person singular {S3}', 'hậu tố biến tố, ngôi thứ ba số ít thì hiện tại {S3}'],
+    D: ['the inflectional verb past simple {D1} or past participle {D2}', 'hậu tố biến tố, quá khứ đơn {D1} hoặc quá khứ phân từ {D2}'],
+    D2: ['the inflectional verb past participle {D2}', 'hậu tố biến tố, quá khứ phân từ {D2}'],
+    ing1: ['the inflectional verb present participle {ing1}', 'hậu tố biến tố, hiện tại phân từ {ing1}'],
+  };
+  const I = (t, i, k) => `${t}|i|${snd(i)}${k === 'ing1' ? '' : 'an allomorph of '}${INF[k][0]}|${INF[k][1]}`;
+  // Các phụ tố lặp lại nhiều lần
+  const LY = S('-ly', '–lɪ', 'c', 'adv', 'in the specified manner', 'theo cách…', ['the suffix {ly1}', 'chính là {ly1}']);
+  const UN = P('un-', 'ʌn–', 'not', 'không');
+  const RE = P('re-', 'ˌriː–', 'again', 'lại');
+  const MENT = S('-ment', '–mənt', 'c', 'n', 'result or means of', 'kết quả hoặc phương tiện của');
+  const TION = S('-tion', '–ʃn', 'c', 'n', 'action or condition of', 'hành động, tình trạng');
+  const ATION = S('-ation', '–ˈeɪʃn', 'c', 'n', 'action or condition of', 'hành động, tình trạng');
+  const FUL = S('-ful', '–fl', 'c', 'adj', 'full of', 'đầy');
+  const LESS = S('-less', '–ləs', 'c', 'adj', 'without any, lacking in, absence of', 'không có, thiếu');
+  const ED = I('-ed', '–d', 'D');
+  const R1 = 'Quy tắc ①: đuôi biến tố cắt trước.';
+
+  const IC = LX.store.ic = [
+    { n: '1', w: 'arrival', vi: 'sự đến nơi', t: ['arrival', 'danh từ', ['arriv(e)', 'b', 'đến nơi'], ['-al', 'd', 'sự, quá trình']],
+      m: [F('arrive', 'v', 'đến nơi'), S('-al', '–l', 'c', 'n', 'process or state of', 'quá trình, trạng thái')], why: ['Động từ + *–al* = danh từ ‘quá trình hoặc trạng thái đến nơi’.'], note: 'Cùng mẫu: *survival, recital, removal, approval, disapproval, proposal, refusal, acquittal*.' },
+    { n: '2', w: 'builds', vi: 'xây (ngôi ba số ít)', t: ['builds', 'động từ, ngôi ba số ít', ['build', 'b', 'xây'], ['-s', 'i', 'ngôi ba số ít']],
+      m: [F('build', 'v', 'xây dựng'), I('-s', '–z', 'S3')], why: [R1 + ' Còn lại một hình vị, dừng.'] },
+    { n: '3', w: 'wallflowers', vi: 'hoa quế trúc; người ngồi nép bên tường, không ai mời nhảy', t: ['wallflowers', 'danh từ, số nhiều', ['wallflower', 'danh từ ghép', ['wall', 'b', 'tường'], ['flower', 'b', 'hoa']], ['-s', 'i', 'số nhiều']],
+      m: [F('wall', 'n', 'tường'), F('flower', 'n', 'hoa'), I('-s', '–z', 'S1')], why: [R1, 'Hai căn tố tự do ghép thành danh từ ghép.'] },
+    { n: '4', w: 'sinful', vi: 'đầy tội lỗi', t: ['sinful', 'tính từ', ['sin', 'b', 'tội lỗi'], ['-ful', 'd', 'đầy']],
+      m: [F('sin', 'n', 'tội lỗi'), FUL], why: ['Danh từ + *–ful* = ‘đầy’ danh từ đó.'], note: 'Cùng mẫu: *powerful, meaningful, plentiful, hopeful, trustful, useful, helpful, scornful*.' },
+    { n: '5', w: 'sinless', vi: 'vô tội', t: ['sinless', 'tính từ', ['sin', 'b', 'tội lỗi'], ['-less', 'd', 'không có']],
+      m: [F('sin', 'n', 'tội lỗi'), LESS], why: ['Danh từ + *–less* = ‘không có’ danh từ đó.'], note: 'Cùng mẫu: *powerless, meaningless, penniless, hopeless, useless, helpless, lifeless*. So với số 4: cùng gốc, hai hậu tố trái nghĩa nhau.' },
+    { n: '6', w: 'hopefully', vi: 'một cách đầy hy vọng', t: ['hopefully', 'trạng từ', ['hopeful', 'tính từ', ['hope', 'b', 'hy vọng'], ['-ful', 'd', 'đầy']], ['-ly', 'd', 'một cách']],
+      m: [F('hope', 'n', 'niềm hy vọng'), FUL, LY], why: ['Tính từ + {ly1} = trạng từ: *hopeful* + {ly1} = *hopefully*.', 'Danh từ + *–ful* = tính từ.'] },
+    { n: '7', w: 'lifelessness', vi: 'sự thiếu sức sống', t: ['lifelessness', 'danh từ', ['lifeless', 'tính từ', ['life', 'b', 'sự sống'], ['-less', 'd', 'không có']], ['-ness', 'd', 'sự, tính']],
+      m: [F('life', 'n', 'sự sống'), LESS, S('-ness', '–nəs', 'c', 'n', 'quality, state or character of', 'tính chất, trạng thái')], why: ['Tính từ + *–ness* = danh từ.', 'Danh từ + *–less* = tính từ.'] },
+    { n: '8', w: 'ungracious', vi: 'khiếm nhã, thiếu lịch sự', t: ['ungracious', 'tính từ', ['un-', 'p', 'không'], ['gracious', 'tính từ', ['graci-', 'bb', 'vẻ nhã nhặn'], ['-ous', 'd', 'có tính chất']]],
+      m: [UN, G('graci-', 'ˈɡreɪʃ–', 'an allomorph of {grace} /ɡreɪs/, which is a noun', 'tha hình vị của danh từ *grace* ‘vẻ duyên dáng, nhã nhặn’'), S('-ous', '–əs', 'c', 'adj', 'having the qualities or character of', 'có tính chất của')], why: ['*Un–* + tính từ; *gracious* đứng được một mình (quy tắc ②).', '*Grace* + *–ous*: âm {/s/} đổi thành {/ʃ/}, nên gốc hiện ra ở dạng phụ thuộc *graci–*.'] },
+    { n: '9', w: 'untruly', vi: 'một cách sai sự thật', t: ['untruly', 'trạng từ', ['untrue', 'tính từ', ['un-', 'p', 'không'], ['true', 'b', 'đúng, thật']], ['-ly', 'd', 'một cách']],
+      m: [UN, F('true', 'adj', 'đúng, thật'), LY], why: ['Tính từ *untrue* + {ly1} = trạng từ.', '*Un–* + tính từ *true*.'] },
+    { n: '10', w: 'unlawful', vi: 'trái luật, bất hợp pháp', t: ['unlawful', 'tính từ', ['un-', 'p', 'không'], ['lawful', 'tính từ', ['law', 'b', 'luật'], ['-ful', 'd', 'đầy']]],
+      m: [UN, F('law', 'n', 'luật'), FUL], why: ['*Lawful* là từ có thật, *unlaw* thì không (quy tắc ②).', 'Danh từ + *–ful* = tính từ.'] },
+    { n: '11', w: 'uninspired', vi: 'tẻ nhạt, thiếu cảm hứng', t: ['uninspired', 'tính từ', ['un-', 'p', 'không'], ['inspired', 'tính từ', ['inspire', 'động từ', ['in-', 'p', 'vào'], ['-spire', 'bb', 'thở']], ['-ed', 'd', 'tạo tính từ']]],
+      m: [UN, P('in-', 'ɪn–', 'in, on', 'vào, trên'), G('-spire', '–ˈspaɪə', 'meaning ‘breathe’ as in *respire*, or ‘act’ as in *conspire*', 'nghĩa ‘thở’ như trong *respire*, hoặc ‘hành động’ như trong *conspire*'), '-ed|d|{/–d/} an allomorph of the derivational class-changing adjective-forming suffix {D3}|hậu tố phái sinh, đổi từ loại, tạo tính từ {D3}'],
+      why: ['*Un–* ‘không’ + tính từ *inspired*; không có động từ *uninspire*.', 'Đuôi {D3} biến động từ thành tính từ.', 'Tiền tố + căn tố phụ thuộc = động từ *inspire* ‘truyền cảm hứng’.'], note: 'Cả *inspire, respire* và *conspire* đều từ tiếng Latin *spirare* ‘thở’ ([A Way with Words: spirare](https://www.waywordradio.org/spirare)). Truyền cảm hứng là ‘thổi hơi vào’.' },
+    { n: '12', w: 'lived', vi: 'đã sống', t: ['lived', 'động từ, quá khứ', ['live', 'b', 'sống'], ['-ed', 'i', 'quá khứ']],
+      m: [F('live', 'v', 'sống'), ED], why: [R1], note: 'Không có câu thì không biết đây là {D1} (*she lived here*) hay {D2} (*she has lived here*).' },
+    { n: '13', w: 'unemployment', vi: 'nạn thất nghiệp', t: ['unemployment', 'danh từ', ['un-', 'p', 'thiếu, không có'], ['employment', 'danh từ', ['employ', 'b', 'thuê làm'], ['-ment', 'd', 'kết quả']]],
+      m: [P('un-', 'ʌn–', 'lack of, without', 'thiếu, không có'), F('employ', 'v', 'thuê, tuyển dụng'), MENT], why: ['*Un–* + danh từ = ‘không có’ danh từ đó: không có việc làm.', 'Động từ + *–ment* = danh từ.'], note: '*Unemploy* không phải là động từ thông dụng, nên nhát đầu không thể là *unemploy* | *–ment*.' },
+    { n: '14', w: 'unverbalized', vi: 'không được nói ra thành lời', t: ['unverbalized', 'phân từ phủ định', ['un-', 'p', 'không'], ['verbalized', 'quá khứ phân từ', ['verbalize', 'động từ', ['verbal', 'tính từ', ['verb', 'b', 'lời, từ'], ['-al', 'd', 'thuộc về']], ['-ize', 'd', 'làm theo lối']], ['-ed', 'i', 'quá khứ phân từ']]],
+      m: [UN, F('verb', 'n', 'động từ; nghĩa gốc: lời, từ'), S('-al', '–l', 'c', 'adj', 'of, concerning', 'thuộc về'), S('-ize', '–aɪz', 'c', 'v', 'act or treat with the qualities of', 'hành động hoặc xử lý theo lối'), I('-ed', '–d', 'D2')],
+      why: ['*Un–* + quá khứ phân từ = ‘không được…’.', 'Trong *verbalized*, đuôi biến tố cắt trước (quy tắc ①).', 'Tính từ + *–ize* = động từ.', 'Danh từ + *–al* = tính từ.'], note: 'Vì sao không cắt *–ed* ở nhát đầu? Vì không có động từ *unverbalize*. *Un–* chỉ gắn được sau khi từ đã thành phân từ *verbalized*, nên nó là lớp ngoài cùng.' },
+    { n: '15', w: 'falsify', vi: 'làm giả, xuyên tạc', t: ['falsify', 'động từ', ['fals(e)', 'b', 'sai, giả'], ['-ify', 'd', 'làm cho']],
+      m: [F('false', 'adj', 'sai, giả'), S('-ify', '–ɪfaɪ', 'c', 'v', 'make, become', 'làm cho, trở nên')], why: ['Tính từ + *–ify* = động từ ‘làm cho thành giả’.'] },
+    { n: '16', w: 'visibly', vi: 'một cách thấy rõ', t: ['visibly', 'trạng từ', ['visib-', 'tính từ', ['vis-', 'bb', 'thấy'], ['-ib', 'd', 'có thể']], ['-ly', 'd', 'một cách']],
+      m: [G('vis-', 'ˈvɪz–', 'an allomorph of {–vise} /–vaɪz/ ‘see’', 'tha hình vị của {–vise} ‘thấy’'), S('-ib', '–əb', 'c', 'adj', 'that may or must be', 'có thể, đáng được', ['the allomorph of {–ible} found only before {ly1}', 'dạng của {–ible} chỉ xuất hiện trước {ly1}']), LY],
+      why: ['Tính từ *visible* + {ly1} = trạng từ; trước *–ly*, *–ible* rút thành *–ib*.', 'Căn tố phụ thuộc + *–ible* = ‘có thể thấy được’.'] },
+    { n: '17', w: 'impenetrability', vi: 'tính không thể xuyên qua; sự khó hiểu', t: ['impenetrability', 'danh từ', ['impenetrabil-', 'tính từ', ['im-', 'p', 'không'], ['penetrabil-', 'tính từ', ['penetr-', 'bb', 'xuyên qua'], ['-abil', 'd', 'có thể']]], ['-ity', 'd', 'tính, sự']],
+      m: [P('im-', 'ɪm–', 'not', 'không', ['the allomorph of {in–} found only before bilabial sounds', 'dạng của {in–} chỉ đứng trước âm hai môi {/p b m/}']), G('penetr-', 'ˈpenətr–', 'found only with *–ate* (*penetrate*) or *–able* (*penetrable*)', 'chỉ đi với *–ate* (*penetrate* ‘xuyên qua’) hoặc *–able* (*penetrable* ‘xuyên qua được’)'), S('-abil', '–əˈbɪl', 'c', 'adj', 'that may or must be', 'có thể', ['the allomorph of {–able} found only before *–ity*', 'dạng của {–able} chỉ đứng trước *–ity*']), S('-ity', '–ətɪ', 'c', 'n', 'state or quality of', 'trạng thái, tính chất')],
+      why: ['Tính từ *impenetrable* + *–ity* = danh từ.', '*Im–* + tính từ *penetrable* = ‘không xuyên qua được’.', 'Căn tố phụ thuộc + *–able* = tính từ.'] },
+    { n: '18', w: 'irrecoverable', vi: 'không thể lấy lại, không cứu vãn được', t: ['irrecoverable', 'tính từ', ['ir-', 'p', 'không'], ['recoverable', 'tính từ', ['recover', 'động từ', ['re-', 'p', 'lại'], ['cover', 'b', 'che, phủ']], ['-able', 'd', 'có thể']]],
+      m: [P('ir-', 'ɪr–', 'not', 'không', ['the allomorph of {in–} found only before /r/', 'dạng của {in–} chỉ đứng trước {/r/}']), RE, F('cover', 'v', 'che, phủ'), S('-able', '–əbl', 'c', 'adj', 'that may or must be', 'có thể')],
+      why: ['*Ir–* + tính từ *recoverable*.', 'Động từ + *–able* = ‘có thể được…’.', '*Re–* + động từ.'], note: 'Đây là cách tách của sách. Xét từ nguyên, *recover* ‘lấy lại, hồi phục’ đến từ Latin *recuperare* ([Merriam-Webster: recover](https://www.merriam-webster.com/dictionary/Recover)), không liên quan đến *cover* ‘che’. Tách *re–* + *cover* chỉ khớp nghĩa với *re-cover* ‘bọc lại’.' },
+    { n: '19', w: 'fatalistic', vi: 'phó mặc cho số phận', t: ['fatalistic', 'tính từ', ['fatalist', 'danh từ', ['fatal', 'tính từ', ['fat(e)', 'b', 'số phận'], ['-al', 'd', 'thuộc về']], ['-ist', 'd', 'người tin vào']], ['-ic', 'd', 'thuộc về']],
+      m: ['fate|b|{/feɪt/} a free base, a noun|căn tố tự do, danh từ ‘số phận’', S('-al', '–əl', 'c', 'adj', 'of, concerning', 'thuộc về'), S('-ist', '–ɪst', 'c', 'n', 'person who believes in', 'người tin vào'), S('-ic', '–ɪk', 'c', 'adj', 'concerning', 'thuộc về')],
+      why: ['Danh từ *fatalist* + *–ic* = tính từ.', 'Tính từ + *–ist* = người theo một niềm tin.', 'Danh từ + *–al* = tính từ.'] },
+    { n: '20', w: 'boring', vi: 'nhàm chán', t: ['boring', 'tính từ', ['bor(e)', 'b', 'làm chán'], ['-ing', 'd', 'tạo tính từ']],
+      m: [F('bore', 'v', 'làm chán'), '-ing|d|{/–ɪŋ/} the derivational class-changing adjective-forming suffix {ing3}|hậu tố phái sinh, đổi từ loại, tạo tính từ {ing3}'], why: ['Động từ + {ing3} = tính từ: *a very boring film*. Đây không phải đuôi biến tố {ing1}.'] },
+    { n: '21', w: 'reinterpreting', vi: 'đang diễn giải lại', t: ['reinterpreting', 'động từ, dạng –ing', ['reinterpret', 'động từ', ['re-', 'p', 'lại'], ['interpret', 'b', 'diễn giải']], ['-ing', 'i', 'hiện tại phân từ']],
+      m: [RE, F('interpret', 'v', 'diễn giải'), I('-ing', '–ɪŋ', 'ing1')], why: [R1, '*Re–* + động từ = ‘làm lại’ hành động đó.'] },
+    { n: '22', w: 'reimbursements', vi: 'các khoản hoàn tiền', t: ['reimbursements', 'danh từ, số nhiều', ['reimbursement', 'danh từ', ['reimburse', 'động từ', ['re-', 'p', 'lại'], ['-imburse', 'gốc phụ thuộc', ['im-', 'p', 'vào'], ['-burse', 'bb', 'túi tiền']]], ['-ment', 'd', 'kết quả']], ['-s', 'i', 'số nhiều']],
+      m: [RE, 'im-|p|{/ɪm–/} the allomorph of the derivational class-changing prefix {in–} found only before bilabial sounds: ‘in, on’|tiền tố phái sinh, đổi từ loại, dạng của {in–} trước âm hai môi: ‘vào, trên’', G('-burse', '–ˈbɜːs', 'meaning ‘purse’ /pɜːs/', 'nghĩa ‘túi tiền’ (*purse*)'), MENT, I('-s', '–s', 'S1')],
+      why: [R1, 'Động từ + *–ment* = danh từ.', '*Re–* ‘lại’ + ‘bỏ vào túi’ = hoàn tiền.', '*Im–* ‘vào’ + *–burse* ‘túi tiền’.'], note: 'Nghĩa đen: ‘bỏ tiền trở lại vào túi’. Gốc *–imburse* là tiếng Latin trung cổ *imbursare* ‘cho vào túi tiền’.' },
+    { n: '23', w: 'refertilized', vi: 'đã bón phân lại, làm màu mỡ trở lại', t: ['refertilized', 'động từ, quá khứ', ['refertilize', 'động từ', ['re-', 'p', 'lại'], ['fertilize', 'động từ', ['fertil-', 'bb', 'màu mỡ'], ['-iz(e)', 'd', 'làm cho']]], ['-ed', 'i', 'quá khứ']],
+      m: [RE, G('fertil-', 'ˈfɜːtəl–', 'an allomorph of {fertile} /ˈfɜːtaɪl/, which is an adjective', 'tha hình vị của tính từ *fertile* ‘màu mỡ’'), S('-ize', '–aɪz', 'c', 'v', 'become, make like', 'trở nên, làm cho'), ED], why: [R1, '*Re–* + động từ = làm lại.', 'Tính từ + *–ize* = động từ.'] },
+    { n: '24', w: 'prehistoric', vi: 'thuộc thời tiền sử', t: ['prehistoric', 'tính từ', ['prehistor(y)', 'danh từ', ['pre-', 'p', 'trước'], ['histor(y)', 'bb', 'lịch sử']], ['-ic', 'd', 'thuộc về']],
+      m: [P('pre-', 'ˌpriː–', 'before', 'trước'), G('histor-', 'hɪˈstɒr–', 'an allomorph of {history} /ˈhɪstrɪ/, which is a noun', 'tha hình vị của danh từ *history* ‘lịch sử’'), S('-ic', '–ɪk', 'c', 'adj', 'concerning', 'thuộc về')], why: ['Danh từ *prehistory* ‘thời tiền sử’ + *–ic* = tính từ.', '*Pre–* + danh từ *history*.'] },
+    { n: '25', w: 'preschool', vi: 'trước tuổi đi học, mầm non', t: ['preschool', 'tính từ', ['pre-', 'p', 'trước'], ['school', 'b', 'trường học']],
+      m: ['pre-|p|{/ˌpriː–/} derivational class-changing prefix: ‘before’|tiền tố phái sinh, **đổi** từ loại: ‘trước’', F('school', 'n', 'trường học')], why: ['*Pre–* + danh từ = tính từ: *preschool children* ‘trẻ mầm non’.'], note: 'Tiền tố tiếng Anh thường giữ từ loại; đây là một trong số ít trường hợp làm đổi từ loại.' },
+    { n: '26', w: 'preclusion', vi: 'sự loại trừ, ngăn từ đầu', t: ['preclusion', 'danh từ', ['preclu-', 'động từ', ['pre-', 'p', 'trước'], ['-clu', 'bb', 'đóng']], ['-sion', 'd', 'sự']],
+      m: [P('pre-', 'prɪ–', 'beforehand, in advance', 'trước, từ trước'), G('-clu', '–kluː–', 'an allomorph of {–clude} ‘shut, close’', 'tha hình vị của {–clude} ‘đóng’'), S('-sion', '–ʒn', 'c', 'n', 'action or condition of', 'hành động, tình trạng')], why: ['Động từ *preclude* + *–sion* = danh từ; *–clude* rút thành *–clu*.', '*Pre–* ‘trước’ + *–clude* ‘đóng’: đóng cửa từ trước, tức ngăn chặn.'] },
+    { n: '27', w: 'disenthrone', vi: 'truất ngôi', t: ['disenthrone', 'động từ', ['dis-', 'p', 'làm ngược lại'], ['enthrone', 'động từ', ['en-', 'p', 'làm cho'], ['throne', 'b', 'ngai vàng']]],
+      m: [P('dis-', 'dɪs–', 'do the opposite of', 'làm ngược lại'), 'en-|p|{/ɪn–/}, also *em–* {/ɪm–/}: derivational class-changing verb-forming prefix: ‘make into, cause to be’|tiền tố phái sinh, đổi từ loại, tạo động từ từ tính từ hoặc danh từ: ‘làm cho thành’, như *enlarge, enrich, empower*', F('throne', 'n', 'ngai vàng')], why: ['*Dis–* + động từ = làm ngược lại hành động ‘đưa lên ngôi’.', '*En–* + danh từ = động từ *enthrone* ‘đưa lên ngôi’.'] },
+    { n: '28', w: 'anticlerical', vi: 'chống giới tăng lữ', t: ['anticlerical', 'tính từ', ['anti-', 'p', 'chống'], ['clerical', 'tính từ', ['cleric', 'danh từ', ['cler-', 'bb', 'giáo sĩ'], ['-ic', 'd', 'người']], ['-al', 'd', 'thuộc về']]],
+      m: [P('anti-', 'ˌæntɪ–', 'against', 'chống lại'), G('cler-', 'ˈkler–', 'an allomorph of {clerk} /klɑːk/ (US /klɜːrk/), which is a noun', 'tha hình vị của danh từ *clerk*'), S('-ic', '–ɪk', 'm', 'n', 'person who performs a specific action', 'người làm một việc nhất định', ['as in *critic, comic, cleric*', 'như trong *critic, comic, cleric*']), S('-al', '–l', 'c', 'adj', 'concerning', 'thuộc về')],
+      why: ['*Anti–* + tính từ *clerical*.', 'Danh từ *cleric* ‘giáo sĩ’ + *–al* = tính từ.', 'Căn tố phụ thuộc + *–ic* chỉ người.'], note: '*Clerk* và *cleric* là một cặp từ sinh đôi, cùng từ Latin muộn *clericus* ‘giáo sĩ’ ([Wiktionary: clerk](https://en.wiktionary.org/wiki/clerk)).' },
+    { n: '29', w: 'antiprovincialisms', vi: 'những biểu hiện chống thói tỉnh lẻ', t: ['antiprovincialisms', 'danh từ, số nhiều', ['antiprovincialism', 'danh từ', ['anti-', 'p', 'chống'], ['provincialism', 'danh từ', ['provincial', 'tính từ', ['provinci-', 'bb', 'tỉnh'], ['-al', 'd', 'thuộc về']], ['-ism', 'd', 'thói, lối']]], ['-s', 'i', 'số nhiều']],
+      m: [P('anti-', 'ˌæntɪ–', 'against', 'chống lại'), G('provinci-', 'prəˈvɪnʃ–', 'an allomorph of {province} /ˈprɒvɪns/, which is a noun', 'tha hình vị của danh từ *province* ‘tỉnh’'), S('-al', '–l', 'c', 'adj', 'of, concerning', 'thuộc về'), S('-ism', '–ɪz(ə)m', 'c', 'n', 'showing qualities typical of (provincials)', 'thể hiện nét đặc trưng của (người tỉnh lẻ)'), I('-s', '–z', 'S1')],
+      why: [R1, '*Anti–* + danh từ *provincialism*.', 'Tính từ + *–ism* = danh từ.', 'Danh từ + *–al* = tính từ.'] },
+    { n: '30a', w: 'counterdeclaration', vi: 'lời tuyên bố để đáp lại', t: ['counterdeclaration', 'danh từ', ['counter-', 'p', 'đáp lại, ngược'], ['declaration', 'danh từ', ['declar(e)', 'động từ', ['de-', 'p', 'hoàn toàn'], ['-clar(e)', 'bb', 'rõ']], ['-ation', 'd', 'hành động']]],
+      m: [P('counter-', 'ˌkaʊntə–', 'opposite in direction or effect; made in response to; opposed to', 'ngược chiều hoặc ngược tác dụng; để đáp lại; chống lại'), P('de-', 'dɪ–', 'completely', 'hoàn toàn'), G('-clar(e)', '–kleə(r)', 'an allomorph of {clear}, which is an adjective', 'tha hình vị của tính từ *clear* ‘rõ’'), ATION],
+      why: ['*Counter–* + danh từ *declaration*: một tuyên bố đáp trả.', 'Động từ *declare* + *–ation* = danh từ.', '*De–* ‘hoàn toàn’ + ‘rõ’: nói cho rõ hẳn ra.'], note: 'Cách thứ nhất trong hai cách sách chấp nhận.' },
+    { n: '30b', w: 'counterdeclaration', vi: 'việc tuyên bố đáp lại', t: ['counterdeclaration', 'danh từ', ['counterdeclar(e)', 'động từ', ['counter-', 'p', 'đáp lại, ngược'], ['declar(e)', 'động từ', ['de-', 'p', 'hoàn toàn'], ['-clar(e)', 'bb', 'rõ']]], ['-ation', 'd', 'hành động']],
+      m: [P('counter-', 'ˌkaʊntə–', 'opposite in direction or effect; made in response to; opposed to', 'ngược chiều hoặc ngược tác dụng; để đáp lại; chống lại'), P('de-', 'dɪ–', 'completely', 'hoàn toàn'), G('-clar(e)', '–kleə(r)', 'an allomorph of {clear}, which is an adjective', 'tha hình vị của tính từ *clear* ‘rõ’'), ATION],
+      why: ['Động từ *counterdeclare* + *–ation* = danh từ.', '*Counter–* + động từ *declare*.', '*De–* ‘hoàn toàn’ + ‘rõ’.'], note: 'Cả hai cách đều được, vì *counter–* gắn vào danh từ (*counter-attack*) lẫn động từ (*counteract*).' },
+    { n: '31a', w: 'reactionary', vi: 'phản động', t: ['reactionary', 'tính từ', ['reaction', 'danh từ', ['reac-', 'động từ', ['re-', 'p', 'ngược lại'], ['-ac', 'bb', 'hành động']], ['-tion', 'd', 'sự']], ['-ary', 'd', 'thuộc về']],
+      m: [P('re-', 'rɪ–', 'backwards, in response to', 'ngược lại, để đáp lại'), G('-ac', '–ˈæk', 'an allomorph of {act} /ækt/, which is a verb', 'tha hình vị của động từ *act* ‘hành động’'), TION, S('-ary', '–ərɪ', 'c', 'adj', 'of, concerned with', 'thuộc về, liên quan đến')], why: ['Danh từ *reaction* + *–ary* = tính từ.', 'Động từ *react* + *–tion* = danh từ.', '*Re–* + *act* = phản ứng lại.'] },
+    { n: '31b', w: 'contradictory', vi: 'mâu thuẫn, trái ngược', t: ['contradictory', 'tính từ', ['contradiction', 'danh từ', ['contradic-', 'động từ', ['contra-', 'p', 'chống, trái với'], ['-dic', 'bb', 'nói']], ['-tion', 'd', 'sự']], ['-ory', 'd', 'thuộc về']],
+      m: [P('contra-', 'ˌkɒntrə–', 'against, opposite to', 'chống lại, trái với'), G('-dic', '–ˈdɪk', 'an allomorph of {–dict} /–ˈdɪkt/ ‘say’', 'tha hình vị của {–dict} ‘nói’'), TION, S('-ory', '–ərɪ', 'c', 'adj', 'of, concerned with', 'thuộc về, liên quan đến')], why: ['Danh từ *contradiction* + *–ory* = tính từ (theo sách).', 'Động từ *contradict* + *–tion* = danh từ.', '*Contra–* ‘trái với’ + *–dict* ‘nói’ = nói ngược lại.'], note: 'Trên mặt chữ, *contradictory* không có *–ion*. [Dictionary.com: contradictory](https://www.dictionary.com/browse/contradictory) tách gọn hơn: *contradict* + *–ory*. Theo cách đó chỉ cần hai nhát: *contradict* | *–ory*, rồi *contra–* | *–dict*.' },
+    { n: '32a', w: 'misjudgement', vi: 'việc đánh giá sai', t: ['misjudgement', 'danh từ', ['misjudge', 'động từ', ['mis-', 'p', 'sai'], ['judge', 'b', 'đánh giá']], ['-ment', 'd', 'kết quả']],
+      m: [P('mis-', 'ˌmɪs–', 'wrong, wrongly', 'sai'), F('judge', 'v', 'đánh giá, xét đoán'), MENT], why: ['Động từ *misjudge* + *–ment* = danh từ.', '*Mis–* + động từ = làm **một cách sai**: *judge wrongly*.'], note: 'Cách thứ nhất. Cùng mẫu: *misapply* ‘áp dụng sai’.' },
+    { n: '32b', w: 'misjudgement', vi: 'sự đánh giá sai lầm', t: ['misjudgement', 'danh từ', ['mis-', 'p', 'sai'], ['judgement', 'danh từ', ['judge', 'b', 'đánh giá'], ['-ment', 'd', 'kết quả']]],
+      m: [P('mis-', 'ˌmɪs–', 'wrong, wrongly', 'sai'), F('judge', 'v', 'đánh giá, xét đoán'), MENT], why: ['*Mis–* + danh từ = danh từ **sai**, hoặc thiếu danh từ đó: *wrong judgement*.', 'Động từ + *–ment* = danh từ.'], note: 'Cách thứ hai. Cả hai cách đều được vì *mis–* gắn vào động từ lẫn danh từ. Cùng mẫu: *misfortune* ‘thiếu may mắn, vận rủi’.' },
+    { n: '33', w: 'malconstructions', vi: 'những kết cấu sai hỏng', t: ['malconstructions', 'danh từ, số nhiều', ['malconstruction', 'danh từ', ['mal-', 'p', 'tồi, sai'], ['construction', 'danh từ', ['construc-', 'động từ', ['con-', 'p', 'cùng, với'], ['-struc', 'bb', 'xây']], ['-tion', 'd', 'sự']]], ['-s', 'i', 'số nhiều']],
+      m: [P('mal-', 'ˌmæl–', 'bad, wrong', 'tồi, sai'), P('con-', 'kən–', 'with', 'cùng, với'), G('-struc', '–ˈstrʌk', 'an allomorph of {–struct} /–strʌkt/ ‘build’', 'tha hình vị của {–struct} ‘xây’'), TION, I('-s', '–z', 'S1')], why: [R1, '*Mal–* + danh từ *construction* = cách dựng tồi.', 'Động từ *construct* + *–tion* = danh từ.', '*Con–* ‘cùng’ + *–struct* ‘xây’.'] },
+    { n: '34', w: 'deepened', vi: 'đã làm sâu thêm', t: ['deepened', 'động từ, quá khứ', ['deepen', 'động từ', ['deep', 'b', 'sâu'], ['-en', 'd', 'làm cho']], ['-ed', 'i', 'quá khứ']],
+      m: [F('deep', 'adj', 'sâu'), S('-en', '–n', 'c', 'v', 'make', 'làm cho'), ED], why: [R1, 'Tính từ + *–en* = làm cho sâu hoặc sâu hơn.'] },
+    { n: '35', w: 'embodiment', vi: 'hiện thân', t: ['embodiment', 'danh từ', ['embodi-', 'động từ', ['em-', 'p', 'đưa vào'], ['bodi', 'b', 'thân thể']], ['-ment', 'd', 'kết quả']],
+      m: ['em-|p|{/ɪm–/} an allomorph of the derivational class-changing verb-forming prefix {en–} /ɪn–/, used only before bilabial sounds: ‘put into or on’|tiền tố phái sinh, đổi từ loại, tạo động từ, dạng của {en–} trước âm hai môi: ‘đưa vào, đặt lên’', F('body', 'n', 'thân thể'), MENT], why: ['Động từ *embody* + *–ment* = danh từ; *y* đổi thành *i*.', '*Em–* + danh từ = động từ ‘đưa vào một thân thể’, tức thể hiện cụ thể.'], note: 'Cùng mẫu *em–*: *empanel, embark, embed, embrace, embroil*.' },
+    { n: '36', w: 'newspaperdom', vi: 'giới báo chí', t: ['newspaperdom', 'danh từ', ['newspaper', 'danh từ ghép', ['news', 'b', 'tin tức'], ['paper', 'b', 'giấy']], ['-dom', 'd', 'giới, nhóm']],
+      m: [F('news', 'n', 'tin tức'), F('paper', 'n', 'giấy'), S('-dom', '–dəm', 'm', 'n', 'group of', 'nhóm, giới', ['as in *officialdom, gangsterdom*', 'như trong *officialdom* ‘giới quan chức’, *gangsterdom* ‘giới găng-xtơ’'])], why: ['Danh từ ghép *newspaper* + *–dom*.', 'Hai căn tố tự do ghép lại.'] },
+    { n: '37', w: 'favouritism', vi: 'thói thiên vị', t: ['favouritism', 'danh từ', ['favourit(e)', 'danh từ', ['favour', 'b', 'sự ưu ái'], ['-it(e)', 'd', 'người thuộc nhóm']], ['-ism', 'd', 'thói, lối']],
+      m: [F('favour', 'n', 'sự ưu ái, thiện cảm'), S('-ite', '–ɪt', 'm', 'n', 'a person who is a member of a group or who follows someone', 'thành viên của một nhóm hoặc người theo ai đó', ['often derogatory: *socialite* /–aɪt/, *Labourite, Thatcherite, Trotskyite*', 'thường có ý chê: *socialite, Labourite, Thatcherite, Trotskyite*']), S('-ism', '–ɪz(ə)m', 'm', 'n', 'showing qualities typical of', 'thể hiện nét đặc trưng của')], why: ['Danh từ *favourite* + *–ism* = thói dành ưu ái cho người mình thích.', 'Danh từ *favour* + *–ite* (theo sách).'], note: 'Thực ra *favourite* là từ vay mượn, gốc tiếng Ý *favorito* ‘được ưu ái’ ([Dictionary.com: favourite](https://www.dictionary.com/browse/favourite)), nên *–ite* ở đây chỉ trùng dạng với *–ite* trong *Labourite*.' },
+    { n: '38', w: 'Buddhist', vi: 'tín đồ đạo Phật', t: ['Buddhist', 'danh từ', ['Buddh-', 'bb', 'Đức Phật'], ['-ist', 'd', 'người tin theo']],
+      m: [G('Buddh-', 'bʊd', 'an allomorph of {Buddha} /ˈbʊdə/, a proper name', 'tha hình vị của tên riêng *Buddha* ‘Đức Phật’'), S('-ist', '–ɪst', 'm', 'n', 'person who has a strong belief in', 'người có niềm tin mạnh mẽ vào', ['as in *Marxist, Communist, socialist, capitalist*', 'như trong *Marxist, Communist, socialist, capitalist*'])], why: ['Tên riêng + *–ist* = người tin theo.'] },
+    { n: '39a', w: 'violinist', vi: 'nghệ sĩ vĩ cầm', t: ['violinist', 'danh từ', ['violin', 'b', 'đàn vĩ cầm'], ['-ist', 'd', 'người chuyên về']],
+      m: ['violin|b|{/ˌvaɪəˈlɪn/} a free base, a noun|căn tố tự do, danh từ ‘đàn vĩ cầm’', S('-ist', '–ɪst', 'm', 'n', 'person who is concerned with', 'người chuyên về', ['as in *dentist, artist, sexist, physicist*', 'như trong *dentist, artist, sexist, physicist*'])], why: ['Danh từ chỉ vật + *–ist* = người chuyên về vật đó.'] },
+    { n: '39b', w: 'philosopher', vi: 'nhà triết học', t: ['philosopher', 'danh từ', ['philosoph-', 'bb', 'triết học'], ['-er', 'd', 'người chuyên về']],
+      m: [G('philosoph-', 'fɪˈlɒsəf–', 'an allomorph of {philosophy} /fɪˈlɒsəfɪ/, which is a noun', 'tha hình vị của danh từ *philosophy* ‘triết học’'), S('-er', '–ə', 'm', 'n', 'person who is concerned with', 'người chuyên về', ['as in *astronomer, geographer, photographer*', 'như trong *astronomer, geographer, photographer*'])], why: ['Tên ngành học + *–er* = người theo ngành đó.'] },
+    { n: '40a', w: 'learner', vi: 'người học', t: ['learner', 'danh từ', ['learn', 'b', 'học'], ['-er', 'd', 'người làm việc đó']],
+      m: [F('learn', 'v', 'học'), S('-er', '–ə', 'c', 'n', 'person or thing that does', 'người hoặc vật làm việc đó', ['as in *teacher, examiner, painter, computer*', 'như trong *teacher, examiner, painter, computer*'])], why: ['Động từ + *–er* = người hoặc vật làm hành động đó.'], note: 'Tr. 84 in *–er* này là “class-maintaining”. Động từ *learn* thành danh từ *learner* thì từ loại **đã đổi**, nên ở đây ghi *class-changing*.' },
+    { n: '40b', w: 'villager', vi: 'dân làng', t: ['villager', 'danh từ', ['villag(e)', 'b', 'làng'], ['-er', 'd', 'người thuộc về']],
+      m: [F('village', 'n', 'làng'), S('-er', '–ə', 'm', 'n', 'person belonging to', 'người thuộc về một nơi', ['as in *New Yorker, sixth-former*', 'như trong *New Yorker, sixth-former*'])], why: ['Danh từ chỉ nơi + *–er* = người thuộc nơi đó. So với 40a: cùng hình thức *–er*, khác nghĩa, khác loại căn tố.'] },
+    { n: '41', w: 'inflammations', vi: 'các chứng viêm', t: ['inflammations', 'danh từ, số nhiều', ['inflammation', 'danh từ', ['inflam(m)-', 'động từ', ['in-', 'p', 'vào, trên'], ['-flam(m)', 'bb', 'lửa, cháy']], ['-ation', 'd', 'tình trạng']], ['-s', 'i', 'số nhiều']],
+      m: [P('in-', 'ɪn–', 'in, on', 'vào, trên'), G('-flam(m)', '–fləm', 'an allomorph of {flame} /fleɪm/, which is a verb', 'tha hình vị của động từ *flame* ‘bốc cháy’'), ATION, I('-s', '–z', 'S1')], why: [R1, 'Động từ *inflame* + *–ation* = danh từ.', '*In–* + *flame*: làm bốc cháy; nghĩa bóng: gây sưng, nóng, đỏ.'] },
+    { n: '42', w: 'confidential', vi: 'bí mật, kín', t: ['confidential', 'tính từ', ['confidenti-', 'tính từ', ['confid-', 'động từ', ['con-', 'p', 'cùng, với'], ['-fid', 'bb', 'tin']], ['-enti', 'd', 'tạo tính từ']], ['-al', 'd', 'thuộc về']],
+      m: [P('con-', 'ˌkɒn–', 'with', 'cùng, với', ['an allomorph of *con–* /kən–/', 'dạng khác của *con–* {/kən–/}']), G('-fid', '–fɪd', 'an allomorph of {–fide} /–ˈfaɪd/ ‘trust’, as in *confide, confidant, fidelity*', 'tha hình vị của {–fide} ‘tin’, như trong *confide* ‘tâm sự’, *confidant* ‘bạn tâm giao’, *fidelity* ‘lòng trung thành’'), '-enti|d|{/–ˈenʃ/} the derivational class-changing adjective-forming suffix {–ent} /–(ə)nt/|hậu tố phái sinh, đổi từ loại, tạo tính từ {–ent}', S('-al', '–l', 'm', 'adj', 'of, concerning', 'thuộc về')],
+      why: ['*–al* thêm vào sau *confident(i)–*.', 'Động từ *confide* + *–ent*.', '*Con–* + *–fide* ‘tin’.'], note: 'Ở dòng cắt, tr. 85 in liền *confid–*, nhưng ngay dưới lại giải nghĩa *con–* và *–fid* thành hai hình vị. Sơ đồ ở đây cắt thêm nhát thứ ba cho khớp với phần giải nghĩa.' },
+    { n: '43', w: 'loganberries', vi: 'quả mâm xôi lai', t: ['loganberries', 'danh từ, số nhiều', ['loganberry', 'danh từ', ['logan-', 'bb', 'tên giống'], ['berri', 'b', 'quả mọng']], ['-es', 'i', 'số nhiều']],
+      m: ['logan-|bb|a special kind of bound morpheme: no meaning in isolation, but attached to {berry} it names a certain kind of berry|hình vị phụ thuộc loại đặc biệt: đứng riêng không có nghĩa, gắn với *berry* thì chỉ một loại quả mọng', F('berry', 'n', 'quả mọng'), I('-es', '–z', 'S1')], why: [R1, '*Logan–* cho biết loại quả, *berry* là phần chính.'], note: 'Thêm: quả này mang tên thẩm phán James Harvey Logan, người lai tạo ra nó khoảng 1880–1881 ([Wikipedia: loganberry](https://en.wikipedia.org/wiki/Loganberry)).' },
+    { n: '44', w: 'ironmongery', vi: 'đồ ngũ kim; nghề bán đồ sắt', t: ['ironmongery', 'danh từ', ['ironmonger', 'danh từ', ['iron', 'b', 'sắt'], ['monger-', 'bb', 'người buôn']], ['-y', 'd', 'hoạt động']],
+      m: [F('iron', 'n', 'sắt'), G('monger-', '', 'meaning ‘trader’ or ‘dealer’', 'nghĩa ‘người buôn bán’'), S('-y', '', 'm', 'n', 'action or process of', 'hoạt động, quá trình')], why: ['Danh từ *ironmonger* ‘người bán đồ sắt’ + *–y*.', '*Iron* + *monger–* ‘người buôn’.'], note: 'Cùng gốc: *fishmonger* ‘người bán cá’, *warmonger* ‘kẻ hiếu chiến’.' },
+    { n: '45', w: 'festival', vi: 'lễ hội', t: ['festival', 'danh từ', ['festiv(e)', 'tính từ', ['fest-', 'bb', 'ngày lễ'], ['-iv(e)', 'd', 'có tính chất']], ['-al', 'd', 'sự, hoạt động']],
+      m: [G('fest-', 'fest–', 'an allomorph of {feast} /fiːst/, which is a noun', 'tha hình vị của danh từ *feast* ‘ngày lễ, bữa tiệc’'), S('-ive', '–ɪv', 'c', 'adj', 'having the tendency to or the quality of', 'có xu hướng, có tính chất'), S('-al', '–l', 'c', 'n', 'process or state of', 'quá trình, trạng thái')], why: ['Tính từ *festive* + *–al* = danh từ.', 'Căn tố phụ thuộc + *–ive* = tính từ.'], note: 'Hai hậu tố *–al* trùng dạng: tạo danh từ (*arrival, festival*) và tạo tính từ (*verbal, clerical*).' },
+    { n: '46', w: 'Icelandic', vi: 'thuộc Iceland; tiếng Iceland', t: ['Icelandic', 'tính từ', ['Iceland', 'tên nước', ['Ice', 'b', 'băng'], ['land', 'b', 'đất']], ['-ic', 'd', 'thuộc về']],
+      m: [F('Ice', 'n', 'băng'), F('land', 'n', 'đất, xứ'), S('-ic', '–ɪk', 'c', 'adj', 'of, concerning', 'thuộc về')], why: ['Tên nước + *–ic* = tính từ.', 'Hai căn tố tự do ghép lại.'] },
+    { n: '47', w: 'midafternoon', vi: 'giữa buổi chiều', t: ['midafternoon', 'danh từ', ['mid-', 'p', 'giữa'], ['afternoon', 'danh từ ghép', ['after', 'b', 'sau'], ['noon', 'b', 'trưa']]],
+      m: [P('mid-', 'mɪd–', 'in the middle of', 'ở giữa'), F('after', 'prep', 'sau'), F('noon', 'n', 'buổi trưa')], why: ['*Mid–* + *afternoon* ‘buổi chiều’.', 'Giới từ + danh từ = danh từ ghép: *after noon* ‘sau buổi trưa’.'] },
+    { n: '48', w: 'supernatural', vi: 'siêu nhiên', t: ['supernatural', 'tính từ', ['super-', 'p', 'vượt trên'], ['natural', 'tính từ', ['natur(e)', 'b', 'tự nhiên'], ['-al', 'd', 'thuộc về']]],
+      m: [P('super-', 'ˌsjuːpə–', 'beyond the norm', 'vượt mức thường'), F('nature', 'n', 'tự nhiên'), S('-al', '–l', 'c', 'adj', 'of, concerning', 'thuộc về')], why: ['*Super–* + tính từ *natural*: vượt ra ngoài cái tự nhiên.', 'Danh từ + *–al* = tính từ.'] },
+    { n: '49', w: 'obstructionists', vi: 'những người chủ trương cản trở', t: ['obstructionists', 'danh từ, số nhiều', ['obstructionist', 'danh từ', ['obstruction', 'danh từ', ['obstruc-', 'động từ', ['ob-', 'p', 'chống lại'], ['-struc', 'bb', 'xây']], ['-tion', 'd', 'sự']], ['-ist', 'd', 'người chuyên về']], ['-s', 'i', 'số nhiều']],
+      m: [P('ob-', 'əb–', 'against', 'chống lại'), G('-struct', '–strʌkt', 'meaning ‘build’', 'nghĩa ‘xây’'), TION, S('-ist', '–ɪst', 'm', 'n', 'person who is concerned with', 'người chuyên về'), I('-s', '–s', 'S1')], why: [R1, 'Danh từ *obstruction* + *–ist* = người.', 'Động từ *obstruct* + *–tion* = danh từ.', '*Ob–* ‘chống’ + *–struct* ‘xây’: dựng vật chắn đường.'] },
+    { n: '50', w: 'opposition', vi: 'sự chống đối; phe đối lập', t: ['opposition', 'danh từ', ['oppos(e)', 'động từ', ['op-', 'p', 'chống lại'], ['-pos(e)', 'bb', 'đặt, để']], ['-ition', 'd', 'sự']],
+      m: [P('op-', 'əp–', 'against', 'chống lại', ['the allomorph of {ob–} found only before /p/', 'dạng của {ob–} chỉ đứng trước {/p/}']), G('-pos(e)', '–pəʊz', 'meaning ‘put, place’', 'nghĩa ‘đặt, để’'), S('-ition', '–ˈɪʃn', 'c', 'n', 'action or condition of', 'hành động, tình trạng')], why: ['Động từ *oppose* + *–ition* = danh từ.', '*Op–* ‘chống’ + *–pose* ‘đặt’: đặt mình ở phía đối lập.'] },
+  ];
+
+  /* =============== Exercise 1–2 =============== */
+  page({
+    id: 'u3-ex1', nav: 'Bài tập 1–2: cắt 50 từ', short: 'Unit 3, bài tập 1–2', en: 'IC cuts and tree diagrams', vi: 'Bài tập 1–2: cắt 50 từ và vẽ sơ đồ cây', pg: '67–88',
+    meta: 'Tự cắt trước, rồi so với lời giải từng bước',
+    blocks: [
+      h('1', 'Exercise 1. IC cuts and morphemes', 'Cắt thành tố trực tiếp và nhận diện hình vị', '67–88'),
+      p('Give the IC cuts of each of the following words. Identify all the possible morphemes in each word.', 'Hãy cắt mỗi từ dưới đây thành các thành tố trực tiếp và nhận diện mọi hình vị trong từ. Bấm vào chiếc kéo giữa hai mảnh; mỗi lần cắt một nhát, từ ngoài vào trong.'),
+      w('ic', {}),
+      p('Five numbers in the book (30, 31, 32, 39 and 40) come in an *a* and a *b* version. In 30 and 32 the two versions are **two possible analyses** of the same word; in 31, 39 and 40 they are two different words.', 'Các số 30, 31, 32, 39 và 40 trong sách có hai phần a, b. Ở số 30 và 32, đó là **hai cách phân tích** cùng được chấp nhận cho một từ. Ở số 31, 39 và 40, đó là hai từ khác nhau.'),
+      tip('Cắt từ **ngoài vào trong**. Bí thì hỏi: “Bỏ mảnh ngoài cùng này đi, phần còn lại có phải là một từ không?”'),
+      h('2', 'Exercise 2. Tree diagrams', 'Sơ đồ cây', 88),
+      p('Analyse all the words given in Exercise 1 again, using tree diagrams.', 'Phân tích lại mọi từ của Exercise 1 bằng sơ đồ cây. Mở từng dòng để xem vạch cắt, lý do của mỗi nhát, nghĩa từng hình vị và sơ đồ.'),
+      w('iclist', {}),
+      fix('Những chỗ in sai trong tr. 71–87 đã được sửa ở trên: *false* phải là {/fɔːls/} (in thiếu {/l/}); *–ly* trong *visibly* tạo **trạng từ**, không phải tính từ; *fertile* là {/ˈfɜːtaɪl/} (in {/fəˈtaɪl/}); *violin* nhấn âm cuối {/ˌvaɪəˈlɪn/} (in {/ˈvaɪəlɪn/}); *imbursarge* là *imbursare*; *–er* trong *learner* làm **đổi** từ loại; mục 42 thiếu chữ *con* trước {/ˌkɒn–/}.', '71–85'),
+    ],
+  });
+
+  /* =============== Mẫu cấu tạo + từ vựng =============== */
+  page({
+    id: 'u3-pat', nav: 'Mẫu cấu tạo và từ vựng', short: 'Unit 3, mẫu cấu tạo', en: 'Patterns and vocabulary from Exercise 1', vi: 'Mẫu cấu tạo và từ vựng trong Exercise 1', pg: '67–87',
+    blocks: [
+      lead('A cut is convincing when other words are built on the same pattern. The answers in the book contain many such lists; here they are in one place.', 'Một nhát cắt đáng tin khi có nhiều từ khác cùng mẫu. Phần giải của sách có rất nhiều danh sách như vậy; ở đây chúng được gom lại một chỗ.'),
+      h('', 'Patterns with suffixes', 'Các mẫu có hậu tố', '67–86'),
+      tb({ cls: 'pat pw', head: ['Mẫu', 'Nghĩa', 'Từ cùng mẫu'], rows: [
+        [nm('Verb + [[-al:d]] = noun', 'động từ → danh từ'), '*process or state of V-ing*<br>quá trình, trạng thái', '*survival* sự sống sót · *recital* buổi độc tấu, độc xướng · *removal* sự dời đi · *approval* sự tán thành · *disapproval* sự không tán thành · *proposal* lời đề nghị · *refusal* sự từ chối · *acquittal* sự tha bổng'],
+        [nm('Noun + [[-ful:d]] = adjective', 'danh từ → tính từ'), '*full of N*<br>đầy', '*powerful* hùng mạnh · *meaningful* đầy ý nghĩa · *plentiful* dồi dào · *hopeful* đầy hy vọng · *trustful* hay tin người · *useful* hữu ích · *helpful* hay giúp đỡ · *scornful* khinh bỉ'],
+        [nm('Noun + [[-less:d]] = adjective', 'danh từ → tính từ'), '*without any N*<br>không có', '*powerless* bất lực · *meaningless* vô nghĩa · *penniless* không một xu dính túi · *hopeless* vô vọng · *useless* vô dụng · *helpless* bơ vơ, không tự lo được · *lifeless* không sức sống'],
+        [nm('Adjective + [[-ize:d]] = verb', 'tính từ → động từ'), '*act with the qualities of*<br>làm theo lối, khiến cho', '*socialize* giao lưu, xã hội hoá · *regionalize* chia theo vùng · *internationalize* quốc tế hoá · *nationalize* quốc hữu hoá · *denationalize* tư nhân hoá trở lại · *fertilize* bón phân · *refertilize* bón lại · *humanize* làm cho nhân đạo hơn · *dehumanize* tước mất tính người'],
+        [nm('Verb + [[-able:d]] / [[-ible:d]] = adjective', 'động từ → tính từ'), '*able to be V-ed*<br>có thể được', '*desirable* đáng mong muốn · *drinkable, undrinkable* uống được, không uống được · *changeable* hay thay đổi · *acceptable, unacceptable* chấp nhận được, không chấp nhận được · *blamable* đáng trách · *avoidable, unavoidable* tránh được, không tránh được · *resistible, irresistible* cưỡng lại được, không cưỡng nổi · *edible* ăn được · *visible, invisible* thấy được, vô hình · *corruptible, incorruptible* dễ mua chuộc, không thể mua chuộc · *reducible, irreducible* rút gọn được, không rút gọn được'],
+        [nm('Adjective + [[-ity:d]] = noun', 'tính từ → danh từ'), '*state or quality of*<br>tính, sự', '*immaturity* sự non nớt · *immobility* sự bất động · *immensity* sự mênh mông · *immorality* sự vô đạo đức · *impartiality* sự không thiên vị · *imbecility* sự đần độn'],
+        [nm('Adjective + [[-en:d]] = verb', 'tính từ → động từ'), '*make (more) Adj*<br>làm cho (hơn)', '*shorten* rút ngắn · *deafen* làm điếc tai · *soften* làm mềm · *harden* làm cứng · *blacken* bôi đen · *whiten* làm trắng · *widen* mở rộng · *lengthen* làm dài ra · *strengthen* củng cố · *redden* làm đỏ · *lighten* làm nhẹ, làm sáng · *brighten* làm sáng lên · *darken* làm tối đi · *broaden* mở rộng · *stiffen* làm cứng lại · *cheapen* hạ giá trị'],
+        [nm('Verb in *–ize* → [[-ism:d]]', 'động từ đuôi *–ize*'), '*act or result of V-ing*<br>hành động, kết quả', '*baptism* lễ rửa tội (*baptize*) · *criticism* sự phê bình (*criticize*)'],
+        [nm('Common noun or adjective + [[-ism:d]]', 'danh từ chung, tính từ'), '*showing qualities typical of*<br>nét đặc trưng', '*heroism* chủ nghĩa anh hùng · *favouritism* thói thiên vị · *socialism* chủ nghĩa xã hội · *capitalism* chủ nghĩa tư bản'],
+        [nm('Proper name + [[-ism:d]]', 'tên riêng'), '*doctrine, system or movement*<br>học thuyết, phong trào', '*Buddhism* đạo Phật · *Marxism* chủ nghĩa Mác · *Leninism* chủ nghĩa Lênin · *Americanism* từ ngữ hoặc nét riêng của Mỹ'],
+        ['[[-ist:d]]', '*person who believes in*<br>*person who is concerned with*', 'tin theo: *Marxist* người theo chủ nghĩa Mác · *Communist* người cộng sản · *socialist* người theo chủ nghĩa xã hội · *capitalist* nhà tư bản<br>chuyên về: *dentist* nha sĩ · *artist* hoạ sĩ, nghệ sĩ · *sexist* người phân biệt giới tính · *physicist* nhà vật lý'],
+        ['[[-er:d]]', 'ba nghĩa', 'chuyên về: *astronomer* nhà thiên văn · *geographer* nhà địa lý · *photographer* nhiếp ảnh gia<br>làm việc đó: *teacher* giáo viên · *examiner* giám khảo · *painter* hoạ sĩ, thợ sơn · *computer* máy tính<br>thuộc về: *New Yorker* dân New York · *sixth-former* học sinh lớp sixth form (hai năm cuối trung học ở Anh)'],
+      ] }),
+      h('', 'Patterns with prefixes', 'Các mẫu có tiền tố', '69–82'),
+      tb({ cls: 'pat pw', head: ['Mẫu', 'Nghĩa', 'Từ cùng mẫu'], rows: [
+        [nm('[[un-:p]] + base adjective', 'tính từ gốc'), '*not Adj*<br>không', '*untrue* không đúng · *unjust* bất công · *unkind* không tử tế · *unfair* không công bằng · *uncertain* không chắc · *unreal* không thật · *unfit* không phù hợp · *unhappy* không vui · *uncommon* không phổ biến · *undue* quá mức · *uneven* không bằng phẳng · *unclean* bẩn, không trong sạch · *unwise* dại dột'],
+        [nm('[[un-:p]] + derived adjective', 'tính từ phái sinh'), '*not Adj*<br>không', '*unavoidable* không tránh được · *unbelievable* khó tin · *undeclared* không khai báo · *unequal* không bằng nhau · *unfriendly* không thân thiện · *ungrateful* vô ơn · *unhealthy* không lành mạnh · *unintelligible* không thể hiểu · *unlawful* trái luật · *unscientific* phản khoa học · *unmanly* không ra dáng đàn ông · *unnatural* không tự nhiên · *unofficial* không chính thức · *unpleasant* khó chịu · *unusual* khác thường · *unwilling* không sẵn lòng · *unwanted* không ai cần'],
+        [nm('[[un-:p]] + noun', 'danh từ'), '*without any N, lack of N*<br>không có', '*unemployment* nạn thất nghiệp'],
+        [nm('[[im-:p]] / [[ir-:p]] + adjective', 'tính từ'), '*not Adj*<br>không', '*impersonal* không mang tính cá nhân · *improbable* khó xảy ra · *impassive* thản nhiên · *immature* non nớt · *immeasurable* không đo được · *immemorial* từ ngàn xưa<br>*irrational* phi lý · *irreplaceable* không thay thế được · *irreducible* không rút gọn được · *irrespective* bất kể · *irrelevant* không liên quan · *irreligious* không theo tôn giáo'],
+        [nm('[[re-:p]] + verb', 'động từ'), '*V again*<br>lại', '*rewrite* viết lại · *retype* gõ lại · *retell* kể lại · *rebuild* xây lại · *redecorate* trang trí lại · *reintroduce* giới thiệu lại, đưa trở lại · *reinterpret* diễn giải lại · *repay* trả lại · *refertilize* bón lại · *refund* hoàn tiền · *return* trở lại · *reimburse* bồi hoàn'],
+        [nm('[[pre-:p]] + verb', 'động từ'), '*V beforehand, in advance*<br>trước', '*preheat* làm nóng trước · *prearrange* sắp đặt trước · *pre-exist* tồn tại từ trước · *predetermine* định trước · *prejudge* phán xét vội · *preoccupy* choán hết tâm trí · *prepay* trả trước · *pre-record* ghi âm, ghi hình trước · *precede* đi trước · *preclude* loại trừ, ngăn · *predict* tiên đoán'],
+        [nm('[[dis-:p]] + verb', 'động từ'), '*do the opposite of V-ing*<br>làm ngược lại', '*disestablish* tước bỏ địa vị chính thức · *disappear* biến mất · *disarm* tước vũ khí · *discount* giảm giá; coi nhẹ · *disarrange* làm lộn xộn · *disenthrone* truất ngôi · *displease* làm phật ý'],
+        [nm('[[en-:p]] / [[em-:p]] + noun or adjective', 'danh từ, tính từ'), '*make into, put into or on*<br>làm cho; đưa vào', '*enlarge* phóng to · *enrich* làm giàu thêm · *empower* trao quyền<br>*empanel* chọn vào bồi thẩm đoàn · *embark* lên tàu · *embed* gắn chặt vào · *embrace* ôm · *embroil* lôi vào chuyện rắc rối'],
+        ['[[mis-:p]]', '+ động từ: *wrongly*<br>+ danh từ: *wrong, lack of*', '*misjudge* xét đoán sai · *misapply* áp dụng sai<br>*misjudgement* sự xét đoán sai · *misfortune* vận rủi'],
+        [nm('[[mal-:p]] + noun', 'danh từ'), '*bad, wrong*<br>tồi, sai', '*malfunction* sự trục trặc · *maladjustment* sự không thích nghi · *maladministration* sự quản lý tồi · *malcontent* kẻ bất mãn · *malformation* dị tật · *maladroitness* sự vụng về · *malnutrition* sự suy dinh dưỡng'],
+        [nm('[[mal-:p]] + adjective, adverb or verb', 'tính từ, trạng từ, động từ'), '*badly, wrongly*<br>một cách tồi, sai', 'tính từ: *maladjusted* không thích nghi · *malformed* dị dạng · *maladroit* vụng về · *malnourished* suy dinh dưỡng<br>trạng từ: *maladroitly* vụng về · *malevolently, maliciously* một cách ác ý · *malignantly* một cách hiểm độc; (y học) ác tính<br>động từ: *malfunction* trục trặc · *maltreat* ngược đãi · *malign* nói xấu'],
+      ] }),
+      more('Trong *malevolent, malicious, malign*, phần *mal–* gắn với gốc Latin chứ không gắn với một từ tiếng Anh có sẵn; còn trong *maltreat, malfunction* thì gắn với từ có thật. Khi cắt IC, hãy để ý sự khác nhau này: *mal–* | *treat* có một vế tự do, *mal–* | *–ign* thì không.'),
+      fix('Tr. 69 xếp *unequal* vào nhóm *un–* + tính từ **phái sinh**; *equal* không có phụ tố nên thuộc nhóm tính từ gốc. Tr. 72–73 in *(ir)resistable*, chính tả đúng là *(ir)resistible*. Tr. 82 in *solften, adverds*, đúng là *soften, adverbs*. Hai từ *lengthen, strengthen* ở cùng danh sách được tạo từ **danh từ** *length, strength*, không phải từ tính từ.', '69–82'),
+
+      h('', 'Vocabulary notes', 'Chú giải từ vựng', '70–86'),
+      voc('*inspired, verbal, reimburse*: từ gốc phụ thuộc', [
+        'inspired|ɪnˈspaɪəd|adj|1. full of creative power; 2. filled with a spirit that leads to great results; 3. produced with the help of inspiration|1. đầy sức sáng tạo; 2. tràn đầy khí thế; 3. xuất thần|*an inspired choice* một lựa chọn xuất sắc',
+        'uninspired|ˌʌnɪnˈspaɪəd|adj|without imagination or excitement|tẻ nhạt, thiếu cảm hứng|*an uninspired speech* một bài nói tẻ nhạt',
+        'verbal|ˈvɜːbl|adj|1. relating to words; 2. spoken, not written; 3. word for word|1. thuộc về từ ngữ; 2. bằng miệng; 3. từng chữ một|*a verbal agreement* một thoả thuận miệng',
+        'verbalize|ˈvɜːbəlaɪz|v|to express ideas or feelings in words|diễn đạt thành lời|*hard to verbalize* khó nói thành lời',
+        'reimburse|ˌriːɪmˈbɜːs|v|to pay back money that someone has spent or lost|hoàn lại tiền|*reimburse the travel costs* hoàn tiền đi lại',
+      ], true),
+      voc('*anti–* ‘against; not genuine; preventing’ chống; giả; ngăn', [
+        'anti-aircraft|ˌænti ˈeəkrɑːft|adj|(against) used to destroy enemy aircraft|phòng không|*anti-aircraft guns* pháo phòng không',
+        'anti-personnel|ˌænti ˌpɜːsəˈnel|adj|(against) made to injure or kill people, not to damage buildings or vehicles|sát thương người|*anti-personnel mines* mìn sát thương',
+        'anti-hero|ˈænti hɪərəʊ|n|(not genuine) a main character without the usual qualities of a hero|nhân vật phản anh hùng',
+        'Antichrist|ˈæntikraɪst|n|(not genuine) the great enemy of Christ in Christian belief|kẻ phản Chúa Ki-tô',
+        'anti-freeze|ˈænti friːz|n|(preventing) a liquid added to water to stop it from freezing easily|chất chống đông',
+        'antacid|æntˈæsɪd|n|(preventing) medicine that reduces acid in the stomach|thuốc kháng axit dạ dày',
+      ]),
+      voc('*clerk, cleric, provincial*: từ cùng gốc', [
+        'clerk|klɑːk ; US klɜːrk|n|1. a person who keeps records or accounts in an office or bank; 2. (old use) a cleric|1. nhân viên văn phòng, thư ký; 2. (cũ) giáo sĩ|*a bank clerk* nhân viên ngân hàng',
+        'cleric|ˈklerɪk|n|a religious leader, for example a priest|giáo sĩ',
+        'clergyman|ˈklɜːdʒimən|n|a priest or minister of the Christian Church|mục sư, giáo sĩ',
+        'clergy|ˈklɜːdʒi|n|all the ordained priests and ministers|giới tăng lữ',
+        'clerical|ˈklerɪkl|adj|1. relating to office work; 2. relating to the clergy|1. thuộc công việc văn phòng; 2. thuộc giới tăng lữ|*a clerical error* lỗi sổ sách, lỗi đánh máy',
+        'provincial|prəˈvɪnʃl|adj|1. of a province; 2. narrow-minded|1. thuộc tỉnh; 2. tỉnh lẻ, hẹp hòi|*provincial attitudes* lối nghĩ tỉnh lẻ',
+        'provincial|prəˈvɪnʃl|n|a person who lives in or comes from the provinces|người tỉnh lẻ',
+        'provincialism|prəˈvɪnʃəlɪzəm|n|1. (uncountable) a narrow-minded way of thinking; 2. (countable) an example of it in behaviour or speech|1. đầu óc tỉnh lẻ; 2. một biểu hiện của lối nghĩ đó',
+      ]),
+      voc('*counter–* ‘opposed to; corresponding’, *contra–* ‘against’', [
+        'counteract|ˌkaʊntərˈækt|v|to act against something and reduce its effect|chống lại, làm giảm tác dụng|*counteract the effects of a poison* làm giảm tác dụng của chất độc',
+        'counter-attack|ˈkaʊntər ətæk|n|an attack made in reply to an enemy’s attack|cuộc phản công',
+        'counter-intuitive|ˌkaʊntər ɪnˈtjuːɪtɪv|adj|the opposite of what you would naturally expect|trái với trực giác',
+        'counter-clockwise|ˌkaʊntə ˈklɒkwaɪz|adv|in the opposite direction to the hands of a clock|ngược chiều kim đồng hồ|*turn it counter-clockwise* xoay ngược chiều kim đồng hồ',
+        'counterpart|ˈkaʊntəpɑːt|n|(corresponding) a person or thing with the same position or function somewhere else|người, vật tương ứng|*met her French counterpart* gặp người đồng cấp Pháp',
+        'counterfoil|ˈkaʊntəfɔɪl|n|(corresponding) the part of a cheque or ticket that you keep as a record|cuống séc, cuống vé',
+        'countersign|ˈkaʊntəsaɪn|n|(corresponding) a secret word you must say before a guard lets you pass|mật khẩu đáp lại',
+        'contraflow|ˈkɒntrəfləʊ|n|traffic sent to the other side of the road, sharing it with traffic that comes the opposite way|sự phân luồng cho xe đi sang phần đường ngược chiều',
+        'contravene|ˌkɒntrəˈviːn|v|to break a law or rule|vi phạm|*contravene the regulations* vi phạm quy định',
+      ]),
+      voc('*favourite, flame, feast*: họ từ của ba căn tố', [
+        'favourite|ˈfeɪvərɪt|n|a person or thing liked more than others|người, vật được ưa thích nhất',
+        'favouritism|ˈfeɪvərɪtɪzəm|n|unfair support for the people you like best|thói thiên vị|*accused of favouritism* bị cho là thiên vị',
+        'flame|fleɪm|n|the hot, bright gas of something that is burning|ngọn lửa|*burst into flames* bốc cháy',
+        'flame|fleɪm|v|to burn with a brighter flame|cháy bùng lên',
+        'inflame|ɪnˈfleɪm|v|to make someone very angry or excited|kích động, làm bùng lên|*words that inflamed the crowd* những lời kích động đám đông',
+        'inflammation|ˌɪnfləˈmeɪʃn|n|a condition in which part of the body is red, sore and swollen|chứng viêm|*inflammation of the lungs* viêm phổi',
+        'feast|fiːst|n|1. a very large meal; 2. a religious festival|1. bữa tiệc lớn; 2. ngày lễ tôn giáo',
+        'festive|ˈfestɪv|adj|joyful, suitable for a festival|có không khí lễ hội|*the festive season* mùa lễ hội',
+        'festival|ˈfestɪvl|n|a day or period of celebration, often religious|lễ hội|*a harvest festival* lễ hội mùa màng',
+      ]),
+    ],
+  });
+
+  /* =============== Exercise 3 =============== */
+  page({
+    id: 'u3-ex3', nav: 'Bài tập 3: chọn và bảo vệ cách cắt', short: 'Unit 3, bài tập 3', en: 'Defending a division', vi: 'Bài tập 3: chọn và bảo vệ cách cắt', pg: '88, 131–132',
+    blocks: [
+      ex({ id: 'ex3', no: 3, pg: 88, key: 'tr. 131–132', type: 'choice',
+        en: 'Give the IC divisions of each of the following words. Support the division you think is correct: (a) *unlovable* and (b) *reappearance*.', vi: 'Hãy cắt IC hai từ dưới đây và bảo vệ cách cắt bạn cho là đúng: (a) *unlovable* và (b) *reappearance*.',
+        items: [
+          { n: 'a', q: '**unlovable** ‘không đáng yêu’', say: 'unlovable', o: ['*un–* | *lovable*', '*unlov(e)* | *–able*'], a: 0, t: ['unlovable', 'tính từ', ['un-', 'p', 'không'], ['lovable', 'tính từ', ['lov(e)', 'b', 'yêu'], ['-able', 'd', 'có thể được']]],
+            w: '<p>Ba hình vị: [[un-:p]] tiền tố phủ định, giữ từ loại; [[love:b]] căn tố tự do, động từ; [[-able:d]] hậu tố đổi từ loại, tạo tính từ.</p><ul class="in"><li>**Đúng:** *un–* | *lovable*. Bỏ *un–* ra, phần còn lại *lovable* là tính từ có thật, nghĩa ‘có thể được yêu, đáng yêu’. Sau đó cắt tiếp *lov(e)* | *–able*.</li><li>**Sai:** *unlov(e)* | *–able*, vì tiếng Anh không có dạng tự do *unlove*.</li></ul><p>Cũng có thể lập luận bằng nghĩa: *unlovable* là ‘không đáng yêu’ (*un–* ‘không’ + tính từ), chứ không phải ‘có thể làm ngược lại việc yêu’ (*un–* ‘đảo ngược’ + động từ).</p>' },
+          { n: 'b', q: '**reappearance** ‘sự xuất hiện trở lại’', say: 'reappearance', o: ['*re–* | *appearance*', '*reappear* | *–ance*'], a: 1, t: ['reappearance', 'danh từ', ['reappear', 'động từ', ['re-', 'p', 'lại'], ['appear', 'b', 'xuất hiện']], ['-ance', 'd', 'sự']],
+            w: '<p>Ba hình vị: [[re-:p]] tiền tố ‘lại’, giữ từ loại; [[appear:b]] căn tố tự do, động từ; [[-ance:d]] hậu tố đổi từ loại, tạo danh từ.</p><ul class="in"><li>**Đúng:** *reappear* | *–ance*. Theo quy tắc hình thái *re–* + động từ = ‘làm lại’, ta có động từ *reappear* trước, rồi mới thêm *–ance* thành danh từ ‘hành động xuất hiện lại’.</li><li>**Sai:** *re–* | *appearance*, vì *re–* gắn vào **động từ**, không gắn vào danh từ.</li></ul><p>Ở đây quy tắc ② không đủ để quyết định: cả *reappear* lẫn *appearance* đều đứng được một mình. Phải dựa vào **mẫu cấu tạo** của *re–*.</p>' },
+        ] }),
+      fix('Phần đáp án tr. 131 đánh số bài này là “Exercise 2”; trong Unit 3 nó là Exercise 3. Tr. 132 in *Reappearrance*, chính tả đúng là *reappearance*.', '131–132'),
+      ex({ id: 'q1', title: 'Luyện thêm', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Dùng cùng lối lập luận: chọn cách cắt đúng và tự nêu lý do trước khi xem lời giải.',
+        items: [
+          { q: '*unreadable* ‘không đọc được’', o: ['*un–* | *readable*', '*unread* | *–able*'], a: 0, t: ['unreadable', 'tính từ', ['un-', 'p', 'không'], ['readable', 'tính từ', ['read', 'b', 'đọc'], ['-able', 'd', 'có thể được']]], w: '*Unread* có thật nhưng là tính từ ‘chưa đọc’ (từ phân từ *read* {/red/}), không phải động từ, trong khi *–able* gắn vào động từ.' },
+          { q: '*replacement* ‘sự thay thế’', o: ['*re–* | *placement*', '*replace* | *–ment*'], a: 1, t: ['replacement', 'danh từ', ['replace', 'động từ', ['re-', 'p', 'lại'], ['place', 'b', 'đặt']], ['-ment', 'd', 'sự']], w: 'Giống *reappearance*: *re–* đi với động từ. Nghĩa cũng khớp: ‘việc thay thế’, không phải ‘sự sắp đặt lần nữa’.' },
+          { q: '*dishonesty* ‘sự không trung thực’', o: ['*dishonest* | *–y*', '*dis–* | *honesty*'], a: 0, t: ['dishonesty', 'danh từ', ['dishonest', 'tính từ', ['dis-', 'p', 'không'], ['honest', 'b', 'trung thực']], ['-y', 'd', 'sự']], w: '*Dishonest* là tính từ ‘không trung thực’, thêm *–y* thành danh từ, song song với *honest* → *honesty*. Cách *dis–* | *honesty* cũng có hai vế tự do nên có người chấp nhận; điều quan trọng là bạn nêu được lý do.' },
+          { q: '*mistreatments* ‘những sự ngược đãi’', o: ['*mis–* | *treatments*', '*mistreatment* | *–s*'], a: 1, t: ['mistreatments', 'danh từ, số nhiều', ['mistreatment', 'danh từ', ['mistreat', 'động từ', ['mis-', 'p', 'sai, tệ'], ['treat', 'b', 'đối xử']], ['-ment', 'd', 'sự']], ['-s', 'i', 'số nhiều']], w: 'Quy tắc ①: đuôi số nhiều cắt trước. Sau đó *mistreat* | *–ment*, rồi *mis–* | *treat*.' },
+        ] }),
+      sum(
+        ['A division is defended with three kinds of evidence: free forms, morphological rules, and meaning.', 'Bảo vệ một cách cắt bằng ba loại bằng chứng: dạng tự do, quy tắc hình thái, và nghĩa.'],
+        ['Some words allow two analyses when a prefix attaches to more than one word class (*mis–, counter–*).', 'Có từ chấp nhận hai cách cắt, khi tiền tố gắn được vào nhiều từ loại (*mis–, counter–*).'],
+      ),
+    ],
+  });
+})();
