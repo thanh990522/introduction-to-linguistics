@@ -11,6 +11,7 @@
  *    rows: [[số, 'từ|từ|từ', nghĩa], …]  những câu khác dùng chung cây (mỗi | là một lá)
  * 2) Dải chức năng   B.fs([số, 'S Tom | V:intens was | sC an auctioneer', nghĩa], …)
  *      mỗi đoạn: MÃ[:ghi_chú] từ ngữ. Mã xem LX.FN bên dưới.
+ *      B.fsx({ key, cap, cls }, …): key = false là bỏ chú giải, key = 'S V dO' là chỉ giải các mã ấy
  * 3) Nhát cắt IC     B.cut({ t:'[she < [smiles < happily]]', n, vi }, …)
  *      <  vế phải bổ nghĩa cho vế trái   >  vế trái bổ nghĩa cho vế phải   |  không có trung tâm   +  đẳng lập
  */
@@ -243,7 +244,7 @@
   const legend = (keys) => `<p class="fnk">${keys.filter((k) => FN[k][0]).map((k) => `<span><i class="fk f-${FN[k][3]}${k === 'opA' ? ' may' : ''}">${FN[k][0]}</i> <span class="en" lang="en">${FN[k][1]}</span> <span class="vi">${md(FN[k][2])}</span></span>`).join('')}</p>`;
   R.fs = (b) => {
     const keys = [...new Set(b.rows.flatMap((r) => segs(r[1]).map((x) => x.k)))];
-    return `<figure class="fnc${b.cls ? ' ' + b.cls : ''}">${b.cap ? `<figcaption>${md(b.cap)}</figcaption>` : ''}${b.key === false ? '' : legend(keys)}<div class="fnb">${b.rows.map((r) => `<div class="fnr">${b.rows.some((y) => y[0]) ? `<span class="fnn">${r[0]}</span>` : ''}<div>${fsLine(r[1])}${r[2] ? `<span class="vi">${md(r[2])}</span>` : ''}</div></div>`).join('')}</div></figure>`;
+    return `<figure class="fnc${b.cls ? ' ' + b.cls : ''}">${b.cap ? `<figcaption>${md(b.cap)}</figcaption>` : ''}${b.key === false ? '' : legend(b.key ? b.key.split(' ') : keys)}<div class="fnb">${b.rows.map((r) => `<div class="fnr">${b.rows.some((y) => y[0]) ? `<span class="fnn">${r[0]}</span>` : ''}<div>${fsLine(r[1])}${r[2] ? `<span class="vi">${md(r[2])}</span>` : ''}</div></div>`).join('')}</div></figure>`;
   };
   B.fs = (...rows) => ({ k: 'fs', rows });
   B.fsx = (o, ...rows) => ({ k: 'fs', rows, ...o });

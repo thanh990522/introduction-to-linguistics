@@ -84,7 +84,7 @@ html[data-book='morph'] { --c-s: #0f4034; }
 .f-a.may b, i.f-a.may { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--c-d); }
 
 /* ---------- nhát cắt IC trong câu: chữ T ngược ---------- */
-.cuts { display: grid; gap: 1.4rem 2rem; }
+.cuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.4rem 2rem; }
 .cuti { display: grid; gap: .5rem; }
 .tct { display: inline-block; font: 400 1.35rem/1.3 var(--serif); padding: .2rem .1rem; white-space: nowrap; }
 .tcn { display: inline-flex; align-items: stretch; }
@@ -137,6 +137,8 @@ html[data-book='morph'] { --c-s: #0f4034; }
 .fle > b { font: 700 1.05em/1.3 var(--sans); background: var(--t-b); color: var(--t-ink); padding: .15em .6em; border-radius: .35em; }
 .fle .en { font-size: 1.15em; }
 .flx { margin-top: .6rem; font-size: 1.08rem; }
+tbody td > .en:has(+ .vi), tbody td > .en + .vi { display: block; }
+tbody td > .en + .vi { color: var(--ink-2); }
 .iq[lang='en'] { font-size: 1.22rem; line-height: 1.5; }
 .exf { display: grid; gap: .5rem; margin-top: .6rem; }
 .it .sts, .it .tct { margin-top: .7rem; }
