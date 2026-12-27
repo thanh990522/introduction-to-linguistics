@@ -432,6 +432,126 @@
     draw();
   };
   LX.W.flow.text = (o) => (Object.values(o.nodes).map((n) => `${n.en || ''} ${n.q}`).join(' ') + ' ' + Object.values(o.ends).map((x) => x.join(' ')).join(' ')).replace(/[*]/g, '');
+  /* ---------- phòng tập gắn nhãn: cây trống, chọn nhãn cho từng nút ---------- */
+  /* o: { title, sub, groups: [{ en, vi, items: [{ id, nav, en, vi, t, why, see }] }] }; nav: chữ ngắn trên nút chọn cây
+     Nút nào cũng hỏi “nhãn gì”; nút có ghi chú [ ] thì hỏi thêm “lớp nào / việc gì”. */
+  const PHR = ['S', "S'", 'NP', "N'", 'VP', 'AP', 'AdvP', 'PP'];
+  const WRD = ['PRE-DET', 'DET', 'ART', 'DEM', 'PossA', 'PossNP', 'PossMarker', 'Q', 'QA', 'NUM', 'RESTRIC', 'DEG', 'A', 'headA', 'V-Part', 'V-Ger', 'ModNP', 'ModN', 'N', 'headN', 'ComN', 'headComN', 'PropN', 'PRO', 'Vgrp', 'V', 'Prt', 'P', 'Adv', 'headAdv', 'Comp', 'Conj'];
+  const NEAR = { ART: 'DEM PossA', DEM: 'ART Q', PossA: 'PRO', Q: 'ART QA', 'PRE-DET': 'RESTRIC', A: 'V-Part ModN', headA: 'Adv', 'V-Part': 'V-Ger A', ModN: 'A', headN: 'ModN PropN', N: 'PropN A', ComN: 'ModN', headComN: 'ModN', PropN: 'PRO headN', PRO: 'PropN', Vgrp: 'Prt', V: 'Vgrp P', Prt: 'P', P: 'Prt Comp', Comp: 'P Conj', Conj: 'Comp P', Adv: 'A DEG', DEG: 'Adv', NUM: 'Q QA', QA: 'Q NUM', RESTRIC: 'PRE-DET DEG', PossNP: 'PossA', PossMarker: 'Prt', ModNP: 'ModN' };
+  const TWIN = [['A', 'headA'], ['N', 'headN'], ['ComN', 'headComN'], ['Adv', 'headAdv']];   // hai cách ghi của cùng một thứ: chỉ đưa ra cách cây đang dùng
+  const FAM = [
+    ['Nhóm động từ này thuộc lớp nào?', ['intens', 'complex', 'ditrans', 'monotrans', 'monotrans-prep', 'intrans', 'monotransVAC', 'intransVAC']],
+    ['Cụm này làm việc gì trong câu?', ['sP/sC', 'oP/oC', 'dO', 'iO', 'prepO', 'nC', 'obA', 'opA']],
+    ['Mệnh đề này có thì hay không?', ['finite clause', 'non-finite clause']],
+    ['Số từ này thuộc loại nào?', ['cardinal', 'ordinal']],
+  ];
+  const norm = (a) => /^(opA|optional Adjunct)/.test(a) ? 'opA' : /^obA/.test(a) ? 'obA' : /non-finite/.test(a) ? 'non-finite clause' : /finite/.test(a) ? 'finite clause' : a;
+  const NAME = { opA: ['optional adverbial adjunct', 'trạng ngữ tuỳ ý'], obA: ['obligatory adverbial adjunct', 'trạng ngữ bắt buộc'] };
+  const CLUE = {
+    S: 'Nhóm này có cả chủ ngữ lẫn cụm động từ.', "S'": 'Nhóm này gồm một từ dẫn (có khi chỉ là φ) và một câu.', NP: 'Thử thay cả nhóm bằng một đại từ: *it, him, they*…', "N'": 'Đây là phần còn lại của cụm danh từ sau khi tách phần đứng trước.', VP: 'Nhóm này xoay quanh một động từ.', AP: 'Nhóm này cho biết danh từ ấy thế nào, hoặc là cái nào.', AdvP: 'Nhóm này trả lời câu hỏi khi nào, ở đâu, thế nào, vì sao.', PP: 'Từ đầu tiên của nhóm là một giới từ.',
+    DET: 'Chiếc ghế đầu tiên của cụm danh từ, dù có người ngồi hay để trống.', 'PRE-DET': 'Từ này đứng trước cả ghế DET.', ART: 'Từ này là *a, an* hoặc *the*.', DEM: 'Nhóm *this, that, these, those*.', PossA: 'Nhóm *my, your, his, her*…', PossNP: 'Cả một cụm danh từ mang *’s*, ngồi ở ghế DET.', PossMarker: 'Chỉ riêng dấu *’s*.', Q: 'Từ chỉ lượng ngồi ở ghế DET.', QA: 'Từ chỉ lượng nằm **trong** N’: *many, much, few, little*.', NUM: 'Đây là một con số.', RESTRIC: 'Từ giới hạn phủ lên cả cụm: *just, only, even*…', DEG: 'Từ này cho biết mức độ: *very, so, too, more*…',
+    A: 'Từ này nêu một đặc điểm của danh từ.', headA: 'Tính từ mà cả cụm xoay quanh.', 'V-Part': 'Động từ đuôi *–ing* hoặc *–ed*, nghĩa là ‘đang’ hoặc ‘đã’.', 'V-Ger': 'Động từ đuôi *–ing*, nghĩa là ‘để làm gì’.', ModNP: 'Cả một cụm danh từ nhỏ làm việc của tính từ.', ModN: 'Một danh từ đứng trước để nói rõ cho danh từ sau.', N: 'Danh từ mà cả cụm xoay quanh.', headN: 'Danh từ mà cả cụm xoay quanh.', ComN: 'Hai danh từ đứng sát nhau làm thành **một** danh từ.', headComN: 'Hai danh từ đứng sát nhau làm thành **một** danh từ.', PropN: 'Tên riêng, viết hoa.', PRO: 'Từ này đứng thay cho một danh từ.',
+    Vgrp: 'Động từ chính cùng các trợ động từ của nó.', V: 'Phần động từ của một động từ cụm.', Prt: 'Chữ nhỏ này nắm tay động từ, dời ra sau tân ngữ được.', P: 'Chữ nhỏ này nắm tay danh từ đứng sau nó.', Adv: 'Từ này nói khi nào, ở đâu, thế nào.', headAdv: 'Trạng từ mà cả cụm xoay quanh.', Comp: 'Từ dẫn mở đầu mệnh đề, có khi là φ.', Conj: 'Từ nối hai vế ngang hàng.',
+    intens: 'Đặt thử dấu bằng: chủ ngữ = phần sau động từ.', complex: 'Sau động từ có hai phần, và phần sau nói về tân ngữ.', ditrans: 'Sau động từ có hai phần: ai nhận, và nhận gì.', monotrans: 'Sau động từ chỉ cần đúng một tân ngữ.', 'monotrans-prep': 'Động từ này luôn kéo theo một giới từ nhất định.', intrans: 'Động từ này không có tân ngữ, cũng không có bổ ngữ.', monotransVAC: 'Động từ + tiểu từ thành một nghĩa mới, và có tân ngữ.', intransVAC: 'Động từ + tiểu từ thành một nghĩa mới, không có tân ngữ.',
+    'sP/sC': 'Chủ ngữ = cụm này.', 'oP/oC': 'Tân ngữ = cụm này.', dO: 'Cụm này trả lời câu hỏi *what?* hoặc *who?* ngay sau động từ.', iO: 'Có ai đưa tay ra nhận không?', prepO: 'Cụm này đi theo một động từ giới từ.', nC: 'Cụm này cho biết **nội dung** của danh từ đứng trước.', obA: 'Cụm này nói về nơi chốn, và bỏ đi thì câu hỏng.', opA: 'Bỏ cụm này đi, câu vẫn đứng vững.',
+    'finite clause': 'Đổi thử sang “hôm qua”: động từ có đổi dạng không?', 'non-finite clause': 'Đổi thử sang “hôm qua”: động từ có đổi dạng không?', cardinal: 'Bao nhiêu, hay thứ mấy?', ordinal: 'Bao nhiêu, hay thứ mấy?',
+  };
+  LX.W.lab = (el, o) => {
+    const all = o.groups.flatMap((g) => g.items); let g = 0, it = o.groups[0].items[0], d, asks, at, miss, msg;
+    el.innerHTML = `<p class="wt">${md(o.title)}</p>${o.sub ? `<p class="ws">${md(o.sub)}</p>` : ''}<div class="lbn"></div><div class="lbp"><div class="lbh"></div><div class="stv scroll"></div></div><p class="tmsg" aria-live="polite"></p><div class="lbq"></div>`;
+    const q = (c) => el.querySelector(c), svg = () => q('.stv').firstElementChild;
+    const pr = (l) => esc(l.replace(/'/g, '’'));
+    const words = (z) => sentence(d.lfs.slice(z.from, z.to + 1).map((x) => x.text)) || 'φ';
+    const nav = () => {
+      const best = LX.load('synlab', {});
+      q('.lbn').innerHTML = `<div class="row" role="group" aria-label="Chọn nhóm bài">${o.groups.map((x, i) => `<button type="button" class="bt" data-g="${i}" aria-pressed="${i === g}">${i + 1}. ${x.vi}</button>`).join('')}</div>
+        <div class="row lbi" role="group" aria-label="Chọn cây">${o.groups[g].items.map((x) => { const b = best[x.id]; return `<button type="button" class="bt" data-t="${x.id}" aria-pressed="${x === it}">${b ? ic(b[0] === b[1] ? 'star' : 'check') : ''}<span${x.nav && !/^[A-Z]/.test(x.nav) ? '' : ' lang="en"'}>${esc(x.nav || LX.plain(md(x.en)))}</span>${b ? `<small>${b[0]}/${b[1]}</small>` : ''}</button>`; }).join('')}</div>`;
+    };
+    const paint = () => {
+      const s = svg();
+      d.all.forEach((z) => {
+        const n = s.querySelector(`.sn[data-i="${z.id}"]`); if (!n) return;
+        const mine = asks.map((a, i) => [a, i]).filter((x) => x[0].z === z), lab = mine.find((x) => x[0].k === 'lab'), ann = mine.find((x) => x[0].k === 'ann');
+        n.classList.toggle('blk', !!lab && lab[1] >= at); n.classList.toggle('bla', !!ann && ann[1] >= at);
+        n.classList.toggle('now', at < asks.length && asks[at].z === z); n.classList.toggle('mis', mine.some((x) => x[1] < at && x[0].bad));
+      });
+      const c = asks[at]; s.querySelectorAll('.sw2').forEach((x) => { const i = +x.dataset.w; x.classList.toggle('hl', !!c && i >= c.z.from && i <= c.z.to); });
+      if (c) { const box = q('.stv'), a = s.querySelector(`.sn[data-i="${c.z.id}"]`).getBoundingClientRect(), b = box.getBoundingClientRect(); if (a.left < b.left || a.right > b.right) box.scrollLeft += (a.left + a.right) / 2 - (b.left + b.right) / 2; }
+    };
+    const chip = (l) => `<button type="button" class="bt lbk${CAT(l) ? ' c' + CAT(l) : ''}" data-l="${esc(l)}">${pr(l)}</button>`;
+    const ask = () => {
+      const c = asks[at], box = q('.lbq');
+      if (!c) {
+        const ok = asks.filter((a) => !a.bad).length, best = LX.load('synlab', {}), was = best[it.id];
+        if (!was || ok > was[0]) { best[it.id] = [ok, asks.length]; LX.save('synlab', best); nav(); }
+        const i = all.indexOf(it), nx = all[(i + 1) % all.length];
+        box.innerHTML = `<p class="lbr">${ic(ok === asks.length ? 'trophy' : 'flag')}<span><b>Đúng ngay lần đầu ${ok}/${asks.length} nhãn.</b> ${ok === asks.length ? 'Không sai nhãn nào.' : 'Nút viền đỏ là nút đã phải sửa.'} ${it.why ? md(it.why) : ''}</span></p>
+          <div class="row"><button type="button" class="bt" data-a="new">${ic('rotate-ccw')}Làm lại cây này</button><button type="button" class="bt pri" data-t="${nx.id}">Cây tiếp theo${ic('arrow-right')}</button>${it.see ? `<a class="bt" href="#${it.see[1]}">${ic('book-open')}${it.see[0]}</a>` : ''}</div>`;
+        return;
+      }
+      const has = [...new Set(d.all.map((z) => z.n.lab).filter((l) => L[l]))];
+      const pick = c.k === 'lab' ? [PHR, WRD.filter((l) => !PHR.includes(l) && (has.includes(l) || has.some((h) => (NEAR[h] || '').split(' ').includes(l)))).filter((l) => has.includes(l) || !TWIN.some((t) => t.includes(l) && t.some((y) => has.includes(y))))] : [c.set];
+      box.innerHTML = `<p class="lbt"><b>${at + 1}/${asks.length}</b> ${c.k === 'lab' ? `<em lang="en">${esc(words(c.z))}</em> mang nhãn gì?` : `${labHTML(c.z.n)} <em lang="en">${esc(words(c.z))}</em>: ${c.ask}`}</p>
+        ${pick.map((r, i) => `<div class="row lbs" role="group" aria-label="${c.k !== 'lab' ? 'Chức năng' : i ? 'Nhãn của từ' : 'Nhãn của câu và cụm'}">${r.map(chip).join('')}</div>`).join('')}
+        <div class="row lbe"><button type="button" class="bt" data-a="tell">${ic('eye')}Cho xem nhãn này</button></div>`;
+    };
+    const load = (x) => {
+      it = x; g = o.groups.findIndex((k) => k.items.includes(x)); at = 0; msg = '';
+      const root = parse(x.t); d = draw(root);
+      q('.lbh').innerHTML = `<p class="en" lang="en">${md(x.en)}</p><p class="vi">${md(x.vi)}</p>`;
+      q('.stv').innerHTML = d.svg;
+      asks = d.all.filter((z) => L[z.n.lab]).sort((a, b) => a.d - b.d || a.px - b.px).flatMap((z) => {
+        const r = [{ z, k: 'lab', key: z.n.lab }];
+        if (z.n.ann) { const key = norm(z.n.ann), f = FAM.find((y) => y[1].includes(key)); if (f) r.push({ z, k: 'ann', key, ask: f[0], set: f[1] }); }
+        return r;
+      });
+      const s = svg();
+      d.all.forEach((z) => {
+        const n = s.querySelector(`.sn[data-i="${z.id}"]`); if (!n) return;
+        const t = n.querySelector('.sl'), X = +t.getAttribute('x'), Y = +t.getAttribute('y');
+        n.insertAdjacentHTML('beforeend', `<g class="bq" aria-hidden="true"><rect x="${X - 17}" y="${Y - 18}" width="34" height="26" rx="7"/><text x="${X}" y="${Y}">?</text></g>${asks.some((c) => c.z === z && c.k === 'ann') ? `<text class="bqa" x="${X}" y="${Y + 20}" aria-hidden="true">[ ? ]</text>` : ''}`);
+      });
+      s.setAttribute('aria-label', 'Sơ đồ cây chưa có nhãn');
+      nav(); info(); ask(); paint();
+    };
+    const info = () => { q('.tmsg').innerHTML = msg || 'Chọn nhãn cho nút đang sáng. Các từ thuộc nút ấy được gạch chân.'; };
+    const say = (c) => { const nm = c.k === 'lab' ? L[c.key] : NAME[c.key] || ['', A[c.key] || '']; const full = c.k === 'ann' && c.z.n.ann !== c.key ? annVi(c.z.n.ann) : ''; return `<b>${pr(c.k === 'ann' ? c.z.n.ann : c.key)}</b> ${full || nm[1]}`; };
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const to = (sel) => { const f = q(sel); if (f) f.focus({ preventScroll: true }); };
+      if (b.dataset.g) { g = +b.dataset.g; load(o.groups[g].items[0]); to(`[data-g="${g}"]`); return; }
+      if (b.dataset.t) { const below = b.closest('.lbq'); load(all.find((x) => x.id === b.dataset.t)); if (below) { el.scrollIntoView({ block: 'start' }); to('.lbk'); } else to(`.lbi [data-t="${it.id}"]`); return; }
+      if (b.dataset.a === 'new') { load(it); to('.lbk'); return; }
+      const c = asks[at]; if (!c) return;
+      if (b.dataset.a === 'tell') { c.bad = true; msg = `Đáp án: ${say(c)}. ${md(CLUE[c.key] || '')}`; at++; }
+      else if (b.dataset.l) {
+        const l = b.dataset.l;
+        if (l !== c.key) {
+          c.bad = true; const nm = c.k === 'lab' ? L[l] : NAME[l] || ['', A[l] || ''];
+          msg = `<b class="no">${ic('circle-x')}Chưa đúng.</b> <b>${pr(l)}</b> là ${nm[1]}. Gợi ý: ${md(CLUE[c.key] || '')}`; b.classList.add('bad'); b.disabled = true; info(); const f = b.nextElementSibling || b.previousElementSibling; if (f) f.focus({ preventScroll: true }); return;
+        }
+        msg = `<b class="yes">${ic('circle-check')}Đúng.</b> <em lang="en">${esc(words(c.z))}</em>: ${say(c)}.`; at++;
+      } else return;
+      const old = b.dataset.l; info(); ask(); paint();
+      const f = (old && [...el.querySelectorAll('.lbk')].find((x) => x.dataset.l === old)) || q('.lbk') || q('.lbq .pri'); if (f) f.focus({ preventScroll: true });
+    });
+    const go = () => load(it);
+    if (document.fonts && document.fonts.load) Promise.all(Object.values(F).map((f) => document.fonts.load(f, 'aà'))).then(go, go); else go();
+  };
+  LX.W.lab.text = (o) => o.groups.map((x) => x.vi + ' ' + x.items.map((y) => `${y.en} ${y.vi}`).join(' ')).join(' ').replace(/[*]/g, '');
+
+  /* ---------- danh sách đánh dấu đã ôn ---------- */
+  /* o: { id, title, groups: [{ en, vi, items: [[khoá, en, vi, đường dẫn (md)], …] }] } */
+  LX.W.todo = (el, o) => {
+    const key = 'todo.' + o.id, on = LX.load(key, {}), n = o.groups.reduce((a, x) => a + x.items.length, 0);
+    el.className = 'tdo';
+    el.innerHTML = `<div class="tdp"><p class="tdn" aria-live="polite"></p><div class="tdb" role="progressbar" aria-label="Phần đã ôn" aria-valuemin="0" aria-valuemax="${n}"><i></i></div></div>${o.groups.map((x) => `<section><h4><span class="en" lang="en">${md(x.en)}</span><span class="vi">${md(x.vi)}</span></h4><ul>${x.items.map((y) => `<li><label><input type="checkbox" data-k="${y[0]}"${on[y[0]] ? ' checked' : ''}><span><span class="en" lang="en">${md(y[1])}</span><span class="vi">${md(y[2])}</span></span></label><span class="tdl">${md(y[3])}</span></li>`).join('')}</ul></section>`).join('')}`;
+    const show = () => { const k = el.querySelectorAll('input:checked').length; el.querySelector('.tdn').innerHTML = `Đã ôn <b>${k}/${n}</b> mục`; const b = el.querySelector('.tdb'); b.setAttribute('aria-valuenow', k); b.firstElementChild.style.transform = `scaleX(${k / n})`; };
+    el.addEventListener('change', (e) => { const k = e.target.dataset.k; if (!k) return; if (e.target.checked) on[k] = 1; else delete on[k]; LX.save(key, on); show(); });
+    show();
+  };
+  LX.W.todo.text = (o) => o.groups.map((x) => `${x.en} ${x.vi} ` + x.items.map((y) => `${y[1]} ${y[2]}`).join(' ')).join(' ').replace(/[*]/g, '');
+
   /* ---------- tập cắt thành tố: tìm đúng chỗ cắt ở từng tầng ---------- */
   /* o: { title, sub, items: [{ t: '[[Max < [sat < here]] …]', vi, why: ['lời giải cho nhát 1', …] }, …] }, các nhát đi theo từng tầng, từ trên xuống */
   LX.W.icut = (el, o) => {
@@ -448,29 +568,29 @@
       const w = wordsOf(n);
       if (n !== cur) return `<span class="tcl">${w.map(esc).join(' ').replace(/ ’/g, '’')}</span>`;
       const ok = n.kids.slice(0, -1).reduce((a, k) => [...a, (a[a.length - 1] || 0) + wordsOf(k).length], []);
-      return `<span class="tcl icu">${w.map((x, i) => (i ? `<button type="button" class="icg${hint && ok.includes(i) ? ' hint' : ''}" data-g="${i}" aria-label="Cắt giữa ${esc(w[i - 1])} và ${esc(x)}">${ic('scissors')}</button>` : '') + `<span>${esc(x)}</span>`).join('')}</span>`;
+      return `<span class="tcl icu">${w.map((x, i) => (i ? `<button type="button" class="tcg${hint && ok.includes(i) ? ' hint' : ''}" data-g="${i}" aria-label="Cắt giữa ${esc(w[i - 1])} và ${esc(x)}">${ic('scissors')}</button>` : '') + `<span>${esc(x)}</span>`).join('')}</span>`;
     };
     const draw = (focus) => {
       const cur = list[done], x = o.items[at];
       el.innerHTML = `<p class="wt">${md(o.title)}</p>${o.sub ? `<p class="ws">${md(o.sub)}</p>` : ''}
         ${o.items.length > 1 ? `<div class="row icc" role="group" aria-label="Chọn câu">${o.items.map((y, k) => `<button type="button" class="bt" data-i="${k}" aria-pressed="${k === at}" lang="en">${esc(join(wordsOf(cutParse(y.t))))}</button>`).join('')}</div>` : ''}
         <div class="icp"><div class="scroll"><span class="tct" lang="en">${show(list[0], cur)}</span></div>${x.vi ? `<p class="vi">${md(x.vi)}</p>` : ''}</div>
-        <p class="icm" aria-live="polite">${msg || `Nhát 1 trong ${list.length}: bấm vào chỗ chia cụm này thành hai phần lớn nhất.`}</p>
+        <p class="tmsg" aria-live="polite">${msg || `Nhát 1 trong ${list.length}: bấm vào chỗ chia cụm này thành hai phần lớn nhất.`}</p>
         <div class="row">${cur ? `<button type="button" class="bt" data-a="hint">${ic('lightbulb')}Gợi ý</button>` : ''}<button type="button" class="bt" data-a="new">${ic('rotate-ccw')}Làm lại</button></div>`;
       const t = el.querySelector('.icu'); if (t) { const s = el.querySelector('.icp .scroll'), a = t.getBoundingClientRect(), b = s.getBoundingClientRect(); if (a.left < b.left || a.right > b.right) s.scrollLeft += a.left - b.left - 12; }
-      if (focus) { const f = el.querySelector(focus) || el.querySelector('.icg') || el.querySelector('[data-a="new"]'); if (f) f.focus({ preventScroll: true }); }
+      if (focus) { const f = el.querySelector(focus) || el.querySelector('.tcg') || el.querySelector('[data-a="new"]'); if (f) f.focus({ preventScroll: true }); }
     };
     el.addEventListener('click', (e) => {
       const b = e.target.closest('[data-g], [data-a], [data-i]'); if (!b) return;
       if (b.dataset.i) { at = +b.dataset.i; start(); draw(`[data-i="${at}"]`); return; }
-      if (b.dataset.a === 'new') { start(); draw('.icg'); return; }
-      if (b.dataset.a === 'hint') { hint = true; miss++; msg = 'Chỗ cắt đúng đang sáng lên.'; draw('.icg.hint'); return; }
+      if (b.dataset.a === 'new') { start(); draw('.tcg'); return; }
+      if (b.dataset.a === 'hint') { hint = true; miss++; msg = 'Chỗ cắt đúng đang sáng lên.'; draw('.tcg.hint'); return; }
       const n = list[done], g = +b.dataset.g, w = wordsOf(n);
       const cuts = n.kids.slice(0, -1).reduce((a, k) => [...a, (a[a.length - 1] || 0) + wordsOf(k).length], []);
       if (!cuts.includes(g)) { miss++; msg = `<b class="no">${ic('circle-x')}Chưa đúng.</b> <span lang="en">“${esc(join(w.slice(0, g)))}”</span> và <span lang="en">“${esc(join(w.slice(g)))}”</span> không phải hai phần trực tiếp của cụm này. Thử thay từng phần bằng một từ xem.`; draw(`[data-g="${g}"]`); return; }
       const why = (o.items[at].why || [])[done]; n.split = true; done++; hint = false;
       msg = `<b class="yes">${ic('circle-check')}Đúng.</b> ${n.kids.map((k) => `<span lang="en">${esc(join(wordsOf(k)))}</span>`).join(' | ')}${why ? `. ${md(why)}` : ''}${done === list.length ? `<br><b class="yes">Xong!</b> ${list.length} nhát cắt, ${miss ? miss + ' lần cần sửa hoặc gợi ý' : 'không sai lần nào'}.` : `<br>Nhát ${done + 1} trong ${list.length}.`}`;
-      draw('.icg');
+      draw('.tcg');
     });
     start(); draw();
   };

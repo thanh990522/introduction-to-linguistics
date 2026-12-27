@@ -94,7 +94,7 @@
         { q: '*The film lasted two hours.*', a: 2, w: 'Bộ phim dài hai tiếng. Theo cách gọi của sách: ngoại động từ đơn + predC.' },
         { q: '*She found her son a job.*', a: 3, w: 'Bà ấy tìm việc cho con trai. *a job for her son* ✓' },
       ] }),
-      fix('Trang 149–150: câu (3) ở đề là *Max **took***, lời giải lại viết *Max **bring***; câu (4) đề là *Max **lent***, lời giải viết “iO of *bring*”. Ở đây dùng *took* và *lent*. Trang 149: *complemented the dO* → *complemented **by** the dO*. Trang 150: *the iO the ditransitive verb* → *the iO **of** the ditransitive verb*.<br>Trang 151: *each another* → *each other*. Trang 152: *I’ll **mae**, I’ll **ma*** → *make*. Trang 153, cây (5)b: *AR* → *ART*. Trang 155, (4)b: *NP/Do* → *NP/dO*. Trang 156, (12)b: *the ticket she asked* → *asked **for***.', '149–156'),
+      fix('Trang 149–150: câu (3) ở đề là *Max **took***, lời giải lại viết *Max **bring***; câu (4) đề là *Max **lent***, lời giải viết “iO of *bring*”. Ở đây dùng *took* và *lent*. Trang 149: *complemented the dO* → *complemented **by** the dO*. Trang 150: *the iO the ditransitive verb* → *the iO **of** the ditransitive verb*.<br>Trang 151: *each another* → *each other*. Trang 152: *I’ll **mae**, I’ll **ma*** → *make*. Trang 153, cây (5)b: *AR* → *ART*. Trang 155, (4)b: *NP/Do* → *NP/dO*. Trang 157, (12)b: *the ticket she asked* → *asked **for***.', '149–156'),
       sum(
         ['A PP can be a prepositional object, a subject complement, an adjunct or an indirect object.', 'PP có thể là tân ngữ giới từ, bổ ngữ của chủ ngữ, trạng ngữ hoặc tân ngữ gián tiếp.'],
         ['PP = indirect object only if “verb + receiver + thing” also works.', 'PP là tân ngữ gián tiếp chỉ khi nói được “động từ + người nhận + vật”.'],

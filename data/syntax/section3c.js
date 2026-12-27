@@ -155,7 +155,7 @@
         { n: '(7)a', en: 'an implement with bristles used to brush, scrub, clean or tidy a camel’s hair', vi: '**cái bàn chải** dùng để chải lông lạc đà', t: "(NP (DET (ART a)) (N'1 (AP (PossCommN camel's)) (N'2 (headComN (ModN hair) (headN brush)))))" },
         { n: '(7)b', en: 'an act of brushing, scrubbing, cleaning or tidying the hair of a camel', vi: '**một lần chải** bộ lông của con lạc đà', t: "(NP (DET1 (ART a)) (N'1 (AP (ModNP (DET2 φ) (N'3 (PossCommN camel's) (headN2 hair)))) (N'2 (headN1 brush))))" },
       ),
-      more('Ngoài đời, *a camel-hair brush* (cũng gọi *camel’s hair brush*) thường là **cọ vẽ lông mềm**, và thường làm bằng lông **sóc**, không phải lông lạc đà. Đó là cách hiểu thứ ba, không có trong sách.', { title: 'Cọ “lông lạc đà” làm bằng lông gì?', src: 'Wikipedia, “Camel-hair brush”; Dictionary.com, mục *camel hair*' }),
+      more('Ngoài đời, *a camel-hair brush* (cũng gọi *camel’s hair brush*) thường là **cọ vẽ lông mềm**, và thường làm bằng lông **sóc**, không phải lông lạc đà. Đó là cách hiểu thứ ba, không có trong sách.', { title: 'Cọ “lông lạc đà” làm bằng lông gì?', src: '[Wikipedia, “Camel-hair brush”](https://en.wikipedia.org/wiki/Camel-hair_brush); [Dictionary.com, mục *camel hair*](https://www.dictionary.com/browse/camel-hair)' }),
       h3('33.2.8', '*That greasy kid stuff*', 'Đồ nhờn, hay lũ trẻ lem nhem?', '132'),
       st(
         { n: '(8)a', en: 'that kid stuff which is greasy', vi: 'cái thứ đồ trẻ con **nhờn dầu** ấy', t: adjComp(['DEM', 'that'], 'greasy', 'kid', 'stuff') },
