@@ -92,8 +92,8 @@
       ] }),
       ex({ id: 'q1', title: 'Tự kiểm tra: phần gạch chân có phải cụm từ không?', own: extra, type: 'choice', cols: 2, qen: true, opts: ['là cụm từ', 'không phải'], items: [
         { q: '*The boy <u>in the red hat</u> smiled.*', a: 0, w: 'Cậu bé đội mũ đỏ mỉm cười. Chỉ được: *the boy **there***.' },
-        { q: '*The boy <u>in the red</u> hat smiled.*', a: 1, w: 'Thiếu *hat* thì không thay, không dời được.' },
-        { q: '*She bought <u>the book on the shelf</u>.*', a: 0, w: 'Cô ấy mua cuốn sách trên kệ. *She bought **it*** ✓' },
+        { q: '*The boy <u>in the red</u> hat smiled.*', a: 1, w: 'Cắt thiếu *hat* nên cụm bị gãy: không từ nào thay được *in the red*, cũng không dời nó đi đâu được.' },
+        { q: '*She bought <u>the book on the shelf</u>.*', a: 0, w: 'Cô ấy mua cuốn sách trên kệ. Thay cả khối bằng một từ được: *She bought **it*** ✓' },
         { q: '*She put <u>the book on the shelf</u>.*', a: 1, w: 'Cô ấy đặt cuốn sách lên kệ. {*}*She put it.* Đây là **hai** cụm: *She put **it there*** ✓' },
         { q: '*He <u>ran up the hill</u> yesterday.*', a: 0, w: 'Hôm qua anh ấy chạy lên đồi. *… and I **did so** today* ✓' },
         { q: '*<u>My old</u> car broke down.*', a: 1, w: 'Bẫy giống *a white*: thay bằng *the* thì được, nhưng dời hay chỉ đều không được. Đúng ra là *my | old car*.' },
@@ -239,11 +239,11 @@
       more('Lewis Carroll mở đầu bài thơ *Jabberwocky* (1871) bằng những từ bịa: *’Twas brillig, and the **slithy toves** / Did **gyre** and **gimble** in the **wabe***. Không ai biết *tove* là gì, vậy mà ai cũng thấy: có nhiều *tove* (**the … –s**), chúng thế nào đó (***slith–y***), chúng đã làm hai việc (**did** *gyre* **and** *gimble*), ở một nơi nào đó (**in the** *wabe*). Từ vựng thì bịa, năm tín hiệu thì thật. Vì sao *slithy* là từ hoà trộn, xem [mục 4](#morph-u4-4) tab Hình thái học.', { title: 'Hiểu cấu trúc mà không hiểu từ nào', src: 'Lewis Carroll, *Through the Looking-Glass*, 1871' }),
       ex({ id: 'q1', title: 'Tự kiểm tra: tín hiệu nào làm hai bên khác nhau?', own: extra, type: 'choice', cols: 2, qen: true, opts: ['trật tự từ', 'hư từ', 'biến tố', 'phái sinh', 'ngôn điệu'], items: [
         { q: '*The dog bit the man.* ≠ *The man bit the dog.*', a: 0, w: 'Chó cắn người, hay người cắn chó: cùng các từ ấy, đổi chỗ.' },
-        { q: '*He looked at her.* ≠ *He looked for her.*', a: 1, w: 'Nhìn cô ấy, hay tìm cô ấy: khác giới từ.' },
-        { q: '*They walk home.* ≠ *They walked home.*', a: 2, w: 'Đuôi *–ed* báo thì quá khứ, từ loại không đổi.' },
-        { q: '*a danger* ≠ *dangerous*', a: 3, w: 'Đuôi *–ous* biến danh từ thành tính từ.' },
+        { q: '*He looked at her.* ≠ *He looked for her.*', a: 1, w: 'Nhìn cô ấy, hay tìm cô ấy: hai câu chỉ khác nhau ở giới từ, mà giới từ là hư từ.' },
+        { q: '*They walk home.* ≠ *They walked home.*', a: 2, w: 'Đuôi *–ed* báo thì quá khứ. Từ loại không đổi, vẫn là động từ, nên đây là biến tố.' },
+        { q: '*a danger* ≠ *dangerous*', a: 3, w: 'Đuôi *–ous* biến danh từ thành tính từ. Đổi từ loại là việc của phái sinh.' },
         { q: '*a GREENhouse* ≠ *a green HOUSE*', a: 4, w: 'Nhà kính trồng cây, hay ngôi nhà màu xanh: khác trọng âm.' },
-        { q: '*She is ready.* ≠ *Is she ready?*', a: 0, w: 'Đảo *is* lên trước là thành câu hỏi.' },
+        { q: '*She is ready.* ≠ *Is she ready?*', a: 0, w: 'Vẫn ba từ ấy, đảo *is* lên trước là thành câu hỏi.' },
       ] }),
 
       h('41', 'What is syntax?', 'Cú pháp là gì?', 177),

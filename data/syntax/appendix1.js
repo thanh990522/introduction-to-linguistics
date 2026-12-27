@@ -290,7 +290,7 @@
       ex({ id: 'q1', title: 'Hai mươi lăm câu ôn cả sách', own, type: 'choice', cols: 2, en: 'All sections, mixed. When you miss one, follow the link in the explanation to reread the right section.', vi: 'Trộn cả ba phần lý thuyết. Sai câu nào, bấm đường dẫn trong lời giải để đọc lại đúng mục đó.',
         items: [
           { q: 'Trong *the **Monday** washing*, *Monday* là', o: ['nominal', 'adjectival', 'adverbial'], a: 1, w: 'Nó ngồi ghế của tính từ, trước danh từ *washing*. Về hình thức nó vẫn là danh từ. ' + at('u1-1', 'mục 2.2') },
-          { q: 'Động từ tiếng Anh có mấy đuôi biến tố?', o: ['hai', 'ba', 'bốn'], a: 2, w: '{S3}, {ing1}, {D1}, {D2}. ' + at('u1-2', 'mục 2.2.1') },
+          { q: 'Động từ tiếng Anh có mấy đuôi biến tố?', o: ['hai', 'ba', 'bốn'], a: 2, w: '{S3} *writes*, {ing1} *writing*, {D1} *wrote*, {D2} *written*. ' + at('u1-2', 'mục 2.2.1') },
           { q: 'Từ loại nào là lớp **đóng**?', o: ['trạng từ', 'giới từ', 'tính từ'], a: 1, w: 'Hầu như không ai đặt thêm giới từ mới. ' + at('u1-4', 'mục 2.3') },
           { q: 'Trong *the lonely man*, chuỗi *lonely man* mang nhãn', o: ['NP', 'N’', 'AP'], a: 1, w: 'Phần còn lại sau khi tách từ hạn định *the*. ' + at('u2-2', 'mục 7') },
           { q: 'Vẽ cây cho *essays* trong *Essays are due today*, ghế DET ghi gì?', o: ['không vẽ ghế DET', 'φ', '[E]'], a: 1, w: 'Danh từ đếm được số nhiều dùng không có mạo từ: ghế vẫn vẽ, ghi φ. ' + at('u2-3', 'mục 8.1.4') },

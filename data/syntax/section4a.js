@@ -52,13 +52,13 @@
       h('II', 'Semantics', 'Ngữ nghĩa', '179'),
       ex({ id: 'm1', title: 'Câu 1a. Nét nghĩa', short: 'Semantics, câu 1a', pg: 179, own: ownSem, type: 'open', qen: true, en: 'What are primitive elements? Identify the semantic properties of the following words.', vi: 'Nét nghĩa gốc là gì? Xác định các nét nghĩa của những từ sau.', items: [
         { q: 'What are primitive elements?', a: '**Nét nghĩa gốc** (*primitive semantic features*): những đơn vị nghĩa nhỏ nhất của một từ.', w: 'Định nghĩa của Richards và cộng sự: *“the smallest units of meaning in a word”* (dẫn trong Tô Minh Thanh 2007: 12). Dấu + là có, − là không, ± là cả hai. Ví dụ *boy* và *man* chỉ khác nhau một nét: [±adult].' },
-        { q: '*democracy*', a: F('+abstract notion', '+system of government', '+power held by the people'), w: 'nền dân chủ' },
-        { q: '*maid*', a: F('+human', '+mature', '+female', '+servant'), w: 'người giúp việc nữ (đáp án của tác giả, 2007: 180)' },
+        { q: '*democracy*', a: F('+abstract notion', '+system of government', '+power held by the people'), w: 'Nền dân chủ. Nét đầu cho biết đây là khái niệm trừu tượng; hai nét sau thu hẹp dần: một chế độ chính trị, trong đó quyền lực thuộc về nhân dân.' },
+        { q: '*maid*', a: F('+human', '+mature', '+female', '+servant'), w: 'Người giúp việc nữ (đáp án của tác giả, 2007: 180). Ba nét đầu cũng tả được *woman*; nét [+servant] là phần riêng của *maid*.' },
         { q: '*ruler*', a: `(1) ${F('+human', '+governing a country')} (2) ${F('+thing', '+straight', '+for measuring or drawing lines')}`, w: 'Hai nghĩa: (1) người cai trị, (2) cây thước. Từ có nhiều nghĩa thì tách ra từng nghĩa, như tác giả làm với *palm* và *fly*.' },
-        { q: '*plod*', a: F('+motion', '+walk', '+slowly and laboriously'), w: 'lê bước nặng nhọc (đáp án của tác giả, 2007: 179)' },
-        { q: '*water-lily*', a: F('+plant', '+flowering plant', '+growing in water', '+floating leaves'), w: 'cây hoa súng' },
-        { q: '*gull*', a: F('+animate', '+bird', '+living near the sea', '+long wings'), w: 'chim mòng biển' },
-        { q: '*ewe*', a: F('+animate', '+sheep', '+fully grown', '+female', '+producing wool and meat'), w: 'cừu cái (đáp án của tác giả, 2007: 179)' },
+        { q: '*plod*', a: F('+motion', '+walk', '+slowly and laboriously'), w: 'Lê bước nặng nhọc (đáp án của tác giả, 2007: 179). Hai nét đầu giống *walk*; nét cuối nói rõ đi **thế nào**.' },
+        { q: '*water-lily*', a: F('+plant', '+flowering plant', '+growing in water', '+floating leaves'), w: 'Cây hoa súng. Đi từ rộng tới hẹp: là cây, cây có hoa, mọc dưới nước, lá nổi trên mặt nước.' },
+        { q: '*gull*', a: F('+animate', '+bird', '+living near the sea', '+long wings'), w: 'Chim mòng biển. Cũng đi từ rộng tới hẹp: là sinh vật, là chim, sống gần biển, cánh dài.' },
+        { q: '*ewe*', a: F('+animate', '+sheep', '+fully grown', '+female', '+producing wool and meat'), w: 'Cừu cái (đáp án của tác giả, 2007: 179). Nét [+female] tách *ewe* khỏi *ram* ‘cừu đực’, nét [+fully grown] tách nó khỏi *lamb* ‘cừu con’.' },
         { q: '*soul*', a: F('+abstract notion', '+spiritual part of a person'), w: 'linh hồn. Trong *a village of more than one hundred **souls***, từ này lại chỉ người: phép cải dung (2007: 43).' },
       ] }),
       ex({ id: 'm1b', title: 'Câu 1b. Tiền giả định', short: 'Semantics, câu 1b', pg: 179, own: ownSem, type: 'open', qen: true, en: 'Give the presuppositions of the following sentences.', vi: 'Nêu tiền giả định của các câu sau.', items: [
@@ -149,9 +149,9 @@
         ]) + 'Ba câu với *anxious* là đủ ba ví dụ đề yêu cầu. Ôn lại ở [mục 26–29](#syntax-u3-3). (10 điểm)' },
       ] }),
       ex({ id: 's3', title: 'Câu 3. Giống mà khác', short: 'Syntax, câu 3', pg: 181, key: 'trang 184', type: 'open', qen: true, en: 'How do the sentences in each pair differ from each other?', vi: 'Hai câu trong mỗi cặp khác nhau thế nào?', note: 'Sách vẽ mũi tên từ từng phần về động từ trung tâm, và ghi rõ: vẽ sơ đồ cây cũng được chấm như nhau. (8 điểm, mỗi câu 2 điểm)', items: [
-        { n: '3a', q: 'I will see you the day before you go.', a: '*See* có **một** tân ngữ. *The day before you go* là **một cụm danh từ** làm trạng ngữ chỉ thời gian.', w: 'Tôi sẽ gặp bạn vào hôm trước ngày bạn đi.', fs: 'S I | V:monotrans will see | dO you | opA:of_Time the day before you go.' },
+        { n: '3a', q: 'I will see you the day before you go.', a: '*See* có **một** tân ngữ. *The day before you go* là **một cụm danh từ** làm trạng ngữ chỉ thời gian.', w: 'Tôi sẽ gặp bạn vào hôm trước ngày bạn đi. Hỏi *When will I see you?* thì câu trả lời là cả cụm *the day before you go*. Phép thử để so sánh nằm ở câu (3b) ngay dưới.', fs: 'S I | V:monotrans will see | dO you | opA:of_Time the day before you go.' },
         { n: '3b', q: 'I will give you the information before you go.', a: '*Give* có **hai** tân ngữ. *Before you go* là **mệnh đề phụ thuộc** làm trạng ngữ chỉ thời gian.', w: 'Tôi sẽ đưa bạn thông tin trước khi bạn đi.<br>**Phép thử:** *Before you go, I will give you the information* ✓, nhưng {*}*Before you go, I will see you the day*. Ở (3a), *before you go* là một phần của NP, bổ nghĩa cho *the day*, nên không dời riêng được.', fs: 'S I | V:ditrans will give | iO you | dO the information | opA:of_Time before you go.' },
-        { n: '3c', q: 'Several women moved to help her.', a: '*Move* là **nội động từ**. *To help her* là **trạng ngữ chỉ mục đích**.', w: 'Mấy người phụ nữ bước tới để giúp cô ấy.', fs: 'S Several women | V:intrans moved | opA:of_Purpose to help her.' },
+        { n: '3c', q: 'Several women moved to help her.', a: '*Move* là **nội động từ**. *To help her* là **trạng ngữ chỉ mục đích**.', w: 'Mấy người phụ nữ bước tới để giúp cô ấy. Bỏ *to help her* câu vẫn đủ: *Several women moved* ✓. Phép thử để so sánh nằm ở câu ngay dưới.', fs: 'S Several women | V:intrans moved | opA:of_Purpose to help her.' },
         { n: '3d', q: 'Several women offered to help her.', a: '*Offer* là **ngoại động từ đơn**. *To help her* là **tân ngữ trực tiếp**.', w: 'Mấy người phụ nữ ngỏ ý giúp cô ấy.<br>**Phép thử:** thêm *in order*: *moved **in order to** help her* ✓, {*}*offered **in order to** help her*. Đặt câu hỏi: ***Why** did they move?* nhưng ***What** did they offer?*', fs: 'S Several women | V:monotrans offered | dO to help her.' },
       ] }),
       ex({ id: 's4', title: 'Câu 4. Một chuỗi từ, hai cái cây', short: 'Syntax, câu 4', pg: 181, key: 'trang 184 (phần cây do trang web vẽ)', type: 'open', qen: true, en: 'Explain the structural ambiguity of the phrase and the sentence given below, using tree diagrams.', vi: 'Dùng sơ đồ cây giải thích sự mơ hồ cấu trúc của cụm từ và câu sau.', note: 'Đáp án ghi: bài giải thích mà không có sơ đồ cây thì **không được chấp nhận**. (6 điểm, mỗi câu 3 điểm)', items: [
@@ -168,11 +168,11 @@
       h('II', 'Semantics', 'Ngữ nghĩa', '181–182, 185–186'),
       ex({ id: 'm1', title: 'Câu 1. Nét nghĩa của *sibling, brother*, anh, huynh …', short: 'Semantics, câu 1', pg: 181, key: 'trang 185', type: 'open', qen: true, en: 'What are semantic features? Give the semantic features of each word: English *sibling, brother, sister*; Vietnamese ~anh, em, chị~; Chinese ~huynh, đệ, muội, tỷ~.', vi: 'Nét nghĩa là gì? Nêu nét nghĩa của từng từ trong ba thứ tiếng.', items: [
         { q: 'What are semantic features?', a: '*the smallest units of meaning in a word*', w: 'Nét nghĩa là những đơn vị nghĩa nhỏ nhất của từ. Nghĩa của một từ là **tổ hợp** các nét nghĩa của nó.' },
-        { q: '*sibling*', a: F('+born by the same parents'), w: 'Một nét: cùng cha mẹ.' },
-        { q: '*brother, sister*', a: F('+born by the same parents', '±male'), w: 'Hai nét. *Brother* [+male], *sister* [−male].' },
+        { q: '*sibling*', a: F('+born by the same parents'), w: 'Một nét: cùng cha mẹ. *Sibling* không cho biết trai hay gái, cũng không cho biết lớn hay nhỏ hơn.' },
+        { q: '*brother, sister*', a: F('+born by the same parents', '±male'), w: 'Hai nét. *Brother* [+male], *sister* [−male]. Cả hai vẫn chưa cho biết ai lớn hơn.' },
         { q: '<b class="vq" lang="vi">anh, chị</b>', a: F('+born by the same parents', '±male', '+older'), w: 'Ba nét. ~Anh~ [+male], ~chị~ [−male], cả hai đều [+older].' },
         { q: '<b class="vq" lang="vi">em</b>', a: F('+born by the same parents', '+younger'), w: 'Chỉ **hai** nét: người Việt phân biệt trai gái ở người lớn hơn mình, còn người nhỏ hơn thì gọi chung là ~em~.' },
-        { q: '<b class="vq" lang="vi">huynh, đệ, muội, tỷ</b>', a: F('+born by the same parents', '±male', '±older'), w: 'Ba nét, và phân biệt đủ cả bốn người.' },
+        { q: '<b class="vq" lang="vi">huynh, đệ, muội, tỷ</b>', a: F('+born by the same parents', '±male', '±older'), w: 'Ba nét, và phân biệt đủ cả bốn người: ~huynh~ là anh, ~đệ~ là em trai, ~muội~ là em gái, ~tỷ~ là chị.' },
       ] }),
       w('kin', { title: 'Một người, ba thứ tiếng gọi', sub: 'Chọn một người để xem mỗi thứ tiếng dùng từ nào. Bảng xếp như trong đề; bốn từ tiếng Hán ghi theo âm Hán Việt.' }),
       ex({ id: 'm2', title: 'Câu 2. Hai kiểu đồng nghĩa', short: 'Semantics, câu 2', pg: 182, key: 'trang 185', type: 'open', qen: true, items: [

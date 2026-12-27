@@ -250,8 +250,10 @@ html[data-book='syntax'] .lbw { white-space: nowrap; }
 .tdo label .vi { color: var(--ink-2); }
 .tdo input { flex: none; width: 1.45rem; height: 1.45rem; margin: .15rem 0 0; accent-color: var(--ok); }
 .tdo input:checked + span { opacity: .72; }
+span.scroll { display: block; }
 .tdl { flex: 0 1 auto; padding: .4rem 0; line-height: 1.7; }
 @container main (max-width: 40rem) {
+  html[data-book='syntax'] .tbw figcaption .pg { white-space: normal; line-height: 1.35; }
   .tdo label { padding-bottom: .35rem; } .tdl { padding: 0 0 .7rem 2.35rem; }
   /* bảng ký hiệu trên điện thoại: ký hiệu bên trái, nghĩa rồi ví dụ bên phải */
   .sytb, .sytb tbody { display: block; } .sytb thead { display: none; }

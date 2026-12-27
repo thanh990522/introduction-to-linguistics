@@ -50,7 +50,7 @@
       ),
       ex({ id: 'mis', title: 'Hai cây này sai ở đâu?', short: 'Câu hỏi mục 32', pg: 125, key: 'trang 125', type: 'open', qen: true, items: [
         { q: 'What’s wrong with the diagram of *a few men*?', a: 'Mạo từ *a* chỉ xác định được danh từ đếm được **số ít**. Tách *a* khỏi *few* thì được {*}*a men*.', w: '*A few* phải là **một khối**, một từ hạn định dạng cụm (phrasal determiner), nghĩa là *some* (Burton-Roberts 1997: 180).', st: { t: "(NP (DET (Q a few)) (N' (headN men)))" } },
-        { q: 'What’s wrong with the diagram of *a little butter*?', a: 'Mạo từ *a* không đi với danh từ **không đếm được**: {*}*a butter*.', w: '*A little* cũng là một khối, nghĩa là *some*.', st: { t: "(NP (DET (Q a little)) (N' (headN butter)))" } },
+        { q: 'What’s wrong with the diagram of *a little butter*?', a: 'Mạo từ *a* không đi với danh từ **không đếm được**: {*}*a butter*.', w: '*A little* cũng là một khối, một từ hạn định dạng cụm nghĩa là *some* ‘một ít’. Cả khối ngồi chung ghế DET, không tách *a* ra riêng được.', st: { t: "(NP (DET (Q a little)) (N' (headN butter)))" } },
       ] }),
       more('Phép thử nhanh: bỏ từ ở giữa rồi đọc phần còn lại. *a **few** men* → {*}*a men*: vậy *a few* là một khối. *a **small** man* → *a man* ✓: vậy *a* là mạo từ thật, *small* là tính từ. Coi chừng *a little boy* (cậu bé nhỏ) và *a little butter* (một ít bơ): cùng chữ *a little*, hai cây khác hẳn.', { title: '*A little boy* không giống *a little butter*' }),
       stx({ cap: 'Cùng chữ *little* (cây vẽ thêm)' },
@@ -58,9 +58,9 @@
         { vi: 'một ít bơ: *a little* là **từ chỉ lượng**', t: "(NP (DET (Q a little)) (N' (headN butter)))" },
       ),
       ex({ id: 'q1', title: 'Tự kiểm tra: đo lượng hay đo độ?', own: extra, type: 'choice', cols: 2, en: 'Is the underlined word a quantifying adjective (QA) or a degree adverb (DEG)?', vi: 'Từ gạch chân là tính từ chỉ lượng (QA) hay trạng từ mức độ (DEG)?', opts: ['QA: lượng', 'DEG: mức độ'], items: [
-        { q: '*too <u>much</u> noise* quá nhiều tiếng ồn', a: 0, w: 'Sau nó là danh từ không đếm được.' },
-        { q: '*a <u>much</u> older house* một ngôi nhà cổ hơn nhiều', a: 1, w: 'Sau nó là tính từ so sánh hơn.' },
-        { q: '*<u>more</u> sugar* thêm đường', a: 0, w: 'So sánh hơn của *much*, đo lượng đường.' },
+        { q: '*too <u>much</u> noise* quá nhiều tiếng ồn', a: 0, w: 'Sau nó là danh từ không đếm được *noise*: đo **lượng** tiếng ồn.' },
+        { q: '*a <u>much</u> older house* một ngôi nhà cổ hơn nhiều', a: 1, w: 'Sau nó là tính từ so sánh hơn *older*: cho biết cổ hơn **bao nhiêu**.' },
+        { q: '*<u>more</u> sugar* thêm đường', a: 0, w: 'Đứng ngay trước danh từ *sugar*. Đây là dạng so sánh hơn của *much*, đo **lượng** đường.' },
         { q: '*a <u>more</u> careful driver* một tài xế cẩn thận hơn', a: 1, w: 'Đo độ cẩn thận. Có *a* + số ít nên không thể là “nhiều tài xế hơn”.' },
         { q: '*<u>much</u> less money* ít tiền hơn nhiều', a: 1, w: '*Much* bổ nghĩa cho *less*; *less* mới là từ đo lượng tiền.' },
         { q: '*<u>many</u> old books* nhiều sách cũ', a: 0, w: '*Many* là bạn cùng nghề của *much*, đi với danh từ đếm được.' },
@@ -184,12 +184,12 @@
       tip('Muốn hết mơ hồ, viết lại bằng **giới từ** hoặc **mệnh đề**: *a teacher **of** a foreign language*, *a language teacher **who is** foreign*. Đó cũng chính là câu trả lời mẫu cho dạng đề “Explain the ambiguity”: hai lời diễn giải cộng hai cây.', 'Cách trả lời đề thi'),
 
       ex({ id: 'q1', title: 'Tự kiểm tra: tính từ móc vào đâu?', own: extra, type: 'choice', cols: 2, en: 'In the reading given, what does the first adjective modify?', vi: 'Theo cách hiểu cho sẵn, tính từ đầu tiên bổ nghĩa cho cái gì?', opts: ['danh từ thứ nhất', 'danh từ thứ hai (cả khối)'], items: [
-        { q: '*an old car enthusiast* = người mê xe cổ', a: 0, w: '*[old car] enthusiast*: *old* tả *car*.' },
-        { q: '*a large woman’s garment* = món đồ nữ cỡ rộng', a: 1, w: '*large [woman’s garment]*: *large* tả *garment*.' },
-        { q: '*the basic book service* = dịch vụ về sách cơ bản', a: 0, w: '*[basic book] service*: *basic* tả *book*.' },
-        { q: '*a nice man’s fur coat* = áo lông của người đàn ông tử tế', a: 0, w: '*[a nice man]’s fur coat*: *nice* tả *man*.' },
-        { q: '*a small arms factory* = nhà máy vũ khí quy mô nhỏ', a: 1, w: '*small [arms factory]*: *small* tả cả khối.' },
-        { q: '*some Japanese print collectors* = nhà sưu tập tranh in người Nhật', a: 1, w: '*Japanese [print collectors]*.' },
+        { q: '*an old car enthusiast* = người mê xe cổ', a: 0, w: '*[old car] enthusiast*: *old* tả *car*, xe thì cổ. Người mê xe có thể còn rất trẻ.' },
+        { q: '*a large woman’s garment* = món đồ nữ cỡ rộng', a: 1, w: '*large [woman’s garment]*: *large* tả *garment*. Món đồ rộng, không phải người phụ nữ to.' },
+        { q: '*the basic book service* = dịch vụ về sách cơ bản', a: 0, w: '*[basic book] service*: *basic* tả *book*. Sách ở mức cơ bản; dịch vụ thì không nhất thiết.' },
+        { q: '*a nice man’s fur coat* = áo lông của người đàn ông tử tế', a: 0, w: '*[a nice man]’s fur coat*: *nice* tả *man*. Người thì tử tế, còn áo đẹp hay không thì chưa biết.' },
+        { q: '*a small arms factory* = nhà máy vũ khí quy mô nhỏ', a: 1, w: '*small [arms factory]*: nhà máy thì nhỏ. Ghép kiểu *[small arms] factory* lại ra nhà máy làm vũ khí hạng nhẹ.' },
+        { q: '*some Japanese print collectors* = nhà sưu tập tranh in người Nhật', a: 1, w: '*Japanese [print collectors]*: người sưu tập là người Nhật. Ghép kiểu *[Japanese print] collectors* lại ra người sưu tập tranh in Nhật.' },
       ] }),
       ex({ id: 'q2', title: 'Tự kiểm tra: giải thích bốn cụm mới', own: extra, type: 'open', cols: 2, qen: true, en: 'Give two paraphrases for each phrase.', vi: 'Diễn giải mỗi cụm theo hai cách. Mũi tên trong đáp án chỉ về trung tâm.', items: [
         { q: '*a French literature student*', a: '*a literature student who is French* · *a student of French literature*', w: `Sinh viên văn học, người Pháp: ${C('[a > [French > [literature > student]]]')}<br>Sinh viên ngành văn học Pháp: ${C('[a > [[French > literature] > student]]')}` },
@@ -251,9 +251,9 @@
       tip('Nhớ năm tín hiệu bằng một câu: **Giống – Người – Số – Chỗ – Nối**. Ba cái đầu là **giấy tờ tuỳ thân** (nam hay nữ, người hay vật, một hay nhiều): phần bổ nghĩa phải khớp giấy tờ với danh từ của nó. Hai cái sau là **chỗ ngồi**: ngồi sát ai, nắm tay ai.', 'Kiểm tra giấy tờ, xem chỗ ngồi'),
       ex({ id: 'q1', title: 'Tự kiểm tra: phần cuối là của ai?', own: extra, type: 'choice', cols: 2, en: 'Which noun does the last part belong to, and which signal tells you?', vi: 'Phần gạch chân thuộc về danh từ nào? Tín hiệu nào cho biết?', items: [
         { q: '*the owner of the dog <u>which was barking</u>*', o: ['người chủ', 'con chó'], a: 1, w: '*Which* chỉ vật: con chó đang sủa. Đổi thành *who* thì người chủ sủa!' },
-        { q: '*the roof of the houses <u>that was damaged</u>*', o: ['mái nhà', 'những ngôi nhà'], a: 0, w: '*Was* số ít, khớp với *roof*.' },
-        { q: '*the daughter of the king <u>with her crown</u>*', o: ['công chúa', 'nhà vua'], a: 0, w: '*Her* chỉ nữ: tín hiệu giống.' },
-        { q: '*the box of chocolates <u>that were melting</u>*', o: ['cái hộp', 'những viên sô-cô-la'], a: 1, w: '*Were* số nhiều, khớp với *chocolates*.' },
+        { q: '*the roof of the houses <u>that was damaged</u>*', o: ['mái nhà', 'những ngôi nhà'], a: 0, w: '*Was* số ít, khớp với *the roof*. Nếu những ngôi nhà bị hư thì phải là *were*.' },
+        { q: '*the daughter of the king <u>with her crown</u>*', o: ['công chúa', 'nhà vua'], a: 0, w: '*Her* chỉ nữ, khớp với *the daughter*. Nếu là vương miện của nhà vua thì phải là *his*. Đây là tín hiệu **giống**.' },
+        { q: '*the box of chocolates <u>that were melting</u>*', o: ['cái hộp', 'những viên sô-cô-la'], a: 1, w: '*Were* số nhiều, khớp với *chocolates*. Nếu cái hộp bị chảy thì phải là *was*.' },
         { q: '*a letter that I wrote to a friend <u>and that I never sent</u>*', o: ['lá thư', 'người bạn'], a: 0, w: '*And that* nối với *that I wrote*: cả hai cùng thuộc *a letter*.' },
         { q: '*a talk in the library <u>on noise</u>*', o: ['buổi nói chuyện', 'thư viện'], a: 0, w: '*A talk on noise*. Đảo lại thành *a talk on noise in the library* thì mơ hồ: nói chuyện ở thư viện, hay tiếng ồn ở thư viện?' },
       ] }),
@@ -267,7 +267,7 @@
       ] }),
       ex({ id: 'q2', title: 'Tự kiểm tra: mơ hồ hay không?', own: extra, type: 'choice', cols: 2, opts: ['Mơ hồ', 'Không mơ hồ'], en: 'Ambiguous or not?', vi: 'Cụm này có mơ hồ về cấu trúc không?', items: [
         { q: '*tired bus drivers*', a: 1, w: 'Người mệt được, xe buýt thì không: *tired [bus drivers]*.' },
-        { q: '*an Italian art dealer*', a: 0, w: 'Người Ý buôn tranh, hoặc người buôn tranh Ý.' },
+        { q: '*an Italian art dealer*', a: 0, w: 'Người Ý buôn tranh, *Italian [art dealer]*, hoặc người buôn tranh Ý, *[Italian art] dealer*. Cả hai đều hợp lý.' },
         { q: '*a fresh fruit seller*', a: 1, w: 'Trái cây tươi, không phải người bán tươi: *[fresh fruit] seller*.' },
         { q: '*a cheap hotel guide*', a: 0, w: 'Sách hướng dẫn khách sạn giá rẻ, hoặc sách hướng dẫn về khách sạn rẻ.' },
       ] }),
