@@ -119,7 +119,7 @@
       ] }),
       fix('Hai lời giải thích in trong sách là **nghĩa được gán về sau**. *SOS* được chọn làm tín hiệu Morse vì dễ gửi và dễ nhận (· · · – – – · · ·), không viết tắt của *Save Our Souls*. *G.I.* ban đầu là viết tắt của *galvanized iron* ‘sắt mạ kẽm’ trên danh mục đồ quân dụng Mỹ, rồi mới bị hiểu thành *government issue*. Nguồn: [Snopes: SOS](https://www.snopes.com/history/titanic/sos.asp), [Merriam-Webster: G.I.](https://www.merriam-webster.com/dictionary/G.I.)', 96),
       more('Nhiều người ngày nay phân biệt hai loại: *acronym* chỉ dùng cho từ đọc liền (*NATO, laser*), còn từ đọc rời từng chữ (*WHO, P.M.*) gọi là *initialism*. Sách gọi chung cả hai là *acronym*, và Merriam-Webster cũng ghi nhận cách dùng rộng này. *Radar* còn được giải là *radio detection and ranging*.', { title: '*Acronym* hay *initialism*?', src: '[Merriam-Webster: What’s an acronym?](https://www.merriam-webster.com/grammar/whats-an-acronym)' }),
-      ex({ id: 'q1', title: 'Đoán quy trình', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Mỗi từ được tạo ra bằng cách nào? Các ví dụ đều nằm trong bài vừa học.',
+      ex({ id: 'q1', title: 'Đoán quy trình', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, en: 'How was each word formed? All the examples come from the lesson above.', vi: 'Mỗi từ được tạo ra bằng cách nào? Các ví dụ đều nằm trong bài vừa học.',
         items: [
           { q: '*brunch*', ...four(2, 1, 3, 4), w: '*br(eakfast)* + *(l)unch*: hai từ bị cắt rồi nhập làm một.' },
           { q: '*flu*', ...four(3, 1, 2, 4), w: 'Chỉ có một từ gốc, *influenza*, bị cắt hai đầu.' },
@@ -249,7 +249,7 @@
         ['*record*', '{/ˈrekɔːd/}', 'hồ sơ; kỷ lục; đĩa hát', '{/rɪˈkɔːd/}', 'ghi lại'],
       ] }),
       tip('**D**anh từ nhấn **đ**ầu, **động** từ nhấn **đuôi**. Đọc to: *a REcord* / *to reCORD*, *a PREsent* / *to preSENT*.', 'Danh đầu, động đuôi'),
-      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Từ in đậm đã chuyển loại theo hướng nào?', opts: ['động từ → danh từ', 'danh từ → động từ', 'tính từ → động từ', 'trợ động từ → danh từ', 'giới từ → động từ'],
+      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, en: 'In which direction has the word in bold been converted?', vi: 'Từ in đậm đã chuyển loại theo hướng nào?', opts: ['động từ → danh từ', 'danh từ → động từ', 'tính từ → động từ', 'trợ động từ → danh từ', 'giới từ → động từ'],
         items: [
           { q: '*Please **butter** the toast.*', a: 1, w: 'Có tân ngữ *the toast* nên *butter* ở đây là động từ ‘phết bơ lên’. Mẫu *give N to*, giống *coat, carpet*.' },
           { q: '*Have a **look** at this.*', a: 0, w: 'Đứng sau mạo từ *a* nên *look* ở đây là danh từ ‘cái nhìn’. Nhóm sự kiện, hoạt động, giống *a walk, a laugh*.' },

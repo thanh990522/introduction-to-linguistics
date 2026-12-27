@@ -93,7 +93,7 @@
         },
       }),
 
-      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', opts: ['đổi từ loại', 'giữ từ loại'], cols: 2, vi: 'Phụ tố trong mỗi từ làm đổi hay giữ nguyên từ loại?',
+      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', opts: ['đổi từ loại', 'giữ từ loại'], cols: 2, en: 'Does the affix in each word change the word class or keep it?', vi: 'Phụ tố trong mỗi từ làm đổi hay giữ nguyên từ loại?',
         items: [
           { q: '*teach* → *teacher*', a: 0, w: 'Động từ ‘dạy’ → danh từ ‘giáo viên’. Hậu tố *–er* đã đổi từ loại.' },
           { q: '*king* → *kingdom*', a: 1, w: 'Danh từ ‘vua’ → danh từ ‘vương quốc’. Nghĩa đổi, từ loại thì không.' },
@@ -206,7 +206,7 @@
       p('So the dictionary must list words as well as morphemes. The rules belong to the grammar: they show how words are related and how new ones can be formed.', 'Vì thế từ điển phải ghi cả từ lẫn hình vị. Còn quy tắc hình thái học thuộc về ngữ pháp: chúng cho thấy các từ liên quan với nhau ra sao và từ mới được tạo thế nào.'),
       more('Từ điển Merriam-Webster giải thích *un–* trong *unloose, unloosen* không đảo ngược mà nhấn mạnh thêm nghĩa ‘nới lỏng’ đã có sẵn trong gốc từ. Cách dùng này có từ tiếng Anh cổ.', { title: 'un– để nhấn mạnh', src: '[Merriam-Webster: When un– isn’t negative](https://www.merriam-webster.com/grammar/when-un-isnt-negative)' }),
 
-      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', opts: ['‘không’', '‘làm ngược lại’', '‘bỏ ra khỏi’'], cols: 2, vi: '*un–* trong mỗi từ có nghĩa nào?',
+      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', opts: ['‘không’', '‘làm ngược lại’', '‘bỏ ra khỏi’'], cols: 2, en: 'Which meaning does *un–* have in each word?', vi: '*un–* trong mỗi từ có nghĩa nào?',
         items: [
           { q: '*uncertain*', say: 'uncertain', a: 0, w: '*certain* ‘chắc chắn’ là tính từ: ‘không chắc chắn’.' },
           { q: '*unwrap* (a present)', say: 'unwrap', a: [1, 2], w: '*wrap* ‘gói’ là động từ: ‘mở gói’. Hiểu là ‘đảo ngược việc gói’ hay ‘bỏ giấy gói ra’ đều được; hai nghĩa này rất gần nhau.' },
@@ -362,7 +362,7 @@
       ] }),
       tip('**Phái sinh là sinh con**: ra một người khác, có tên riêng trong hộ khẩu (từ điển). **Biến tố là thay áo**: vẫn người đó, đổi đồ cho hợp hoàn cảnh (ngữ pháp). Áo khoác ngoài nên biến tố luôn ở ngoài cùng.', 'Sinh con hay thay áo?'),
 
-      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', opts: ['từ mới (phái sinh)', 'dạng của cùng một từ (biến tố)'], cols: 2, vi: 'Từ thứ hai là từ mới hay chỉ là dạng khác của từ thứ nhất?',
+      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', opts: ['từ mới (phái sinh)', 'dạng của cùng một từ (biến tố)'], cols: 2, en: 'Is the second word a new word, or only another form of the first one?', vi: 'Từ thứ hai là từ mới hay chỉ là dạng khác của từ thứ nhất?',
         items: [
           { q: '*sing* → *singer*', a: 0, w: '*singer* ‘ca sĩ’ là một danh từ mới, có mục riêng trong từ điển.' },
           { q: '*sing* → *sang*', a: 1, w: '*sang* ‘đã hát’ là quá khứ đơn của *sing*. Vẫn là động từ ấy, chỉ khác thời gian.' },
@@ -373,7 +373,7 @@
           { q: '*teacher* → *teachers*', a: 1, w: '*teachers* chỉ là số nhiều {S1} của *teacher*. Phần phái sinh đã xảy ra trước đó, ở bước *teach → teacher*.' },
           { q: '*slow* → *slowly*', a: 0, w: '*–ly* không nằm trong tám hậu tố biến tố; nó đổi tính từ thành trạng từ.' },
         ] }),
-      ex({ id: 'q2', title: 'Căn tố hay thân từ?', own: 'câu hỏi thêm, ngoài sách', type: 'text', cols: 2, vi: 'Viết **thân từ** (*stem*) của mỗi từ: chỉ bỏ hậu tố biến tố, giữ nguyên hậu tố phái sinh, viết đúng chính tả của từ gốc.',
+      ex({ id: 'q2', title: 'Căn tố hay thân từ?', own: 'câu hỏi thêm, ngoài sách', type: 'text', cols: 2, en: 'Write the **stem** of each word: remove the inflectional suffix only, keep every derivational suffix, and restore the original spelling.', vi: 'Viết **thân từ** (*stem*) của mỗi từ: chỉ bỏ hậu tố biến tố, giữ nguyên hậu tố phái sinh, viết đúng chính tả của từ gốc.',
         items: [
           { q: '*singers*', a: 'singer', w: 'Bỏ đuôi biến tố số nhiều {S1}, phần còn lại *singer* là thân từ. Căn tố là *sing*, mảnh nhỏ hơn nữa.' },
           { q: '*friendliest*', a: 'friendly', w: 'Bỏ đuôi biến tố so sánh nhất {est1}, phần còn lại *friendly* là thân từ (viết lại *i* thành *y*). Căn tố là *friend*.' },

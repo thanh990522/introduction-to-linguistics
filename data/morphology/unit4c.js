@@ -215,7 +215,7 @@
         ['Từ của **ngôn ngữ khác**?', '② vay mượn', '*opera*'],
         ['Không cách nào ở trên, **tự nghĩ ra** hoặc lấy tên riêng?', '① đặt từ mới', '*nylon, sandwich*'],
       ] }),
-      ex({ id: 'q1', title: 'Đoán đủ chín quy trình', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Mỗi từ được tạo ra bằng cách nào? Các ví dụ đều có trong bài học.',
+      ex({ id: 'q1', title: 'Đoán đủ chín quy trình', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, en: 'How was each word formed? All the examples come from the lessons.', vi: 'Mỗi từ được tạo ra bằng cách nào? Các ví dụ đều có trong bài học.',
         items: [
           { q: '*burgle* (v)', ...four(7, 3, 5, 6), w: '*burglar* có trước, bỏ *–ar* thành động từ.' },
           { q: '*turncoat* ‘kẻ phản bội’', ...four(8, 2, 5, 6), w: '*turn* ‘lật’ + *coat* ‘áo’: hai căn tố tự do, cả hai còn nguyên vẹn. Nghĩa đen là lật áo, nghĩa bóng là đổi phe.' },

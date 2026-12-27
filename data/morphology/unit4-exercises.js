@@ -237,7 +237,7 @@
         ['⑤ ở đâu, khi nào', '*B in / at / on A*', '*sleepwalking, sunbather, homework, doorknob*'],
         ['⑥ khác', 'bộ phận, chất liệu, ẩn dụ', '*handshake* (bắt bằng tay), *soap-flake* (mảnh của xà phòng), *butterfingers* (ẩn dụ)'],
       ] }),
-      p('', 'Bảng phân nhóm này do trang web thêm vào để dễ nhớ; sách chỉ yêu cầu diễn giải từng từ.'),
+      p('This grouping was added by the website to help you remember. The book only asks for a paraphrase of each word.', 'Bảng phân nhóm này do trang web thêm vào để dễ nhớ; sách chỉ yêu cầu diễn giải từng từ.'),
 
       ex({ id: 'ex10', no: 10, pg: 117, key: 'tr. 138', type: 'choice',
         en: 'Match each expression under A with the one statement under B that characterizes it.', vi: 'Ghép mỗi cách nói ở cột A với một lời mô tả ở cột B. Có một lời mô tả thừa.',
@@ -340,7 +340,7 @@
           { q: '*ESL*', ...four(4, 0, 2, 3), w: '**Acronymy.** *English as a Second Language*, đọc rời từng chữ {/ˌiː es ˈel/}.' },
           { q: '*televise*', say: 'televise', ...four(7, 3, 5, 6), w: '**Back-formation.** Danh từ *television* có trước; bỏ *–ion*, thêm *e* thì ra động từ *televise*. Từ loại đã đổi nên đây không phải *clipping* như *telly* ở câu 2.' },
         ] }),
-      p('', 'Chưa chắc ở câu nào? Xem lại [bảng tự hỏi](#morph-u4-6-h6) ở mục 6.'),
+      p('Not sure about an item? Go back to the [checklist](#morph-u4-6-h6) in lesson 6.', 'Chưa chắc ở câu nào? Xem lại [bảng tự hỏi](#morph-u4-6-h6) ở mục 6.'),
     ],
   });
 
@@ -389,7 +389,7 @@
       p('Dr. Seuss has fun with these rules in *Fox in Socks* (1965), where beetles that fight with paddles in a puddle are having a ‘tweetle beetle puddle paddle battle’.', 'Dr. Seuss đùa với quy tắc ghép từ trong truyện *Fox in Socks* (1965): lũ bọ *tweetle* đánh nhau bằng mái chèo trong vũng nước, thế là thành một *tweetle beetle puddle paddle battle*.'),
       tip('Gặp từ ghép dài, hãy đọc **từ phải sang trái**: *battle* trận đánh ← *paddle* bằng mái chèo ← *puddle* trong vũng nước ← *tweetle beetle* của lũ bọ tweetle.', 'Đọc ngược từ ghép dài'),
       fix('Chú thích cuối trang in tên truyện là *Fox in Sox*; tên đúng là *Fox in **Socks***.', 122),
-      ex({ id: 'q1', title: 'Vế nào cầm lái?', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Mỗi từ ghép sau thuộc từ loại nào?', opts: ['danh từ', 'động từ', 'tính từ'],
+      ex({ id: 'q1', title: 'Vế nào cầm lái?', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, en: 'Which word class does each compound belong to?', vi: 'Mỗi từ ghép sau thuộc từ loại nào?', opts: ['danh từ', 'động từ', 'tính từ'],
         items: [
           { q: '*seasick* ‘say sóng’', a: 2, w: 'Vế cuối quyết định. *sea* là danh từ, *sick* là **tính từ**, nên cả từ là tính từ.' },
           { q: '*scarecrow* ‘bù nhìn’', a: 0, w: 'Vế cuối quyết định. *scare* là động từ, *crow* là **danh từ**, nên cả từ là danh từ.' },

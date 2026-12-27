@@ -45,7 +45,7 @@
       ], 'two'),
 
       ex({ id: 'q', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', opts: YN, cols: 2,
-        vi: 'Phần gạch chân có phải là một hình vị không? Hãy dùng ba tiêu chí ở trên.',
+        en: 'Is the underlined part a morpheme? Use the three criteria above.', vi: 'Phần gạch chân có phải là một hình vị không? Hãy dùng ba tiêu chí ở trên.',
         items: [
           { q: '*teach<u>er</u>*', a: 0, w: '*–er* nghĩa là ‘người làm việc gì’, gặp lại ở *singer, writer, worker*. Cắt ra, phần còn lại *teach* vẫn có nghĩa.' },
           { q: '*butt<u>er</u>*', a: 1, w: '*butter* ‘bơ’ không phải là ‘người hay vật *butt*’. Cắt ra thì nghĩa ‘bơ’ mất hẳn. Cả từ là một hình vị.' },
@@ -116,7 +116,7 @@
       ].map(([n, ts, ws]) => `<div class="ldr"><span class="ldn">${n}<small>hình vị</small></span><div>${ts.map((t, i) => `<div class="tlr">${LX.say(ws[i])}${LX.tiles(t, true)}</div>`).join('')}</div></div>`).join('')}</div>`),
       p('Spelling often shifts at the seams: *desire* loses its *e* before *–able*, *–able* becomes *–abil–* before *–ity*, and *–ly* becomes *–li–* before *–ness*. The morphemes are the same.', 'Ở chỗ ghép nối, chính tả hay thay đổi: *desire* rụng *e* trước *–able*, *–able* thành *–abil–* trước *–ity*, *–ly* thành *–li–* trước *–ness*. Hình vị thì vẫn là hình vị đó.'),
 
-      ex({ id: 'q', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', opts: ['1', '2', '3'], cols: 2, vi: 'Mỗi từ sau có mấy **hình vị**? Đừng đếm âm tiết.',
+      ex({ id: 'q', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', opts: ['1', '2', '3'], cols: 2, en: 'How many **morphemes** does each word have? Do not count syllables.', vi: 'Mỗi từ sau có mấy **hình vị**? Đừng đếm âm tiết.',
         items: [
           { q: '*elephant*', say: 'elephant', a: 0, w: '3 âm tiết nhưng chỉ 1 hình vị: *ele–* hay *–phant* đều không có nghĩa riêng.' },
           { q: '*cats*', say: 'cats', a: 1, w: '1 âm tiết nhưng 2 hình vị: [[cat:b -s:i]]. Đuôi *–s* chỉ là một phụ âm nên không thêm âm tiết nào, nhưng vẫn mang nghĩa ‘số nhiều’.' },
@@ -281,14 +281,14 @@
       tip('**Thêm – Thay – Bớt – Đổi hẳn – Đứng yên.** Hãy tưởng tượng đang sửa một cái áo: may thêm túi, thay cúc, cắt bớt tay, mua hẳn áo mới, hoặc để nguyên mà mặc.', 'Mẹo nhớ năm kiểu'),
       fix('**Trang 14 và 15**: sách in “*box* → *box* {/ˈbɒksɪz/}”; đúng ra là *box* → *boxes*. **Trang 14**: câu nói tầm quan trọng của khái niệm này “can hardly be *underestimated*” phải hiểu là “hardly be *overestimated*” (đánh giá cao mấy cũng không quá). **Trang 16**: ví dụ tiếng Nga in là “*zopa*”, nhiều khả năng do đọc nhầm chữ Kirin гора (*gora* ‘núi’), số nhiều sở hữu cách là гор (*gor*); trang này dùng từ đó. Nhiều sách ngày nay phân tích trường hợp tiếng Nga này là **đuôi zero**, vì *–a* vốn là đuôi biến cách của số ít.', '14–16'),
 
-      ex({ id: 'q', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', opts: TYPES, cols: 2, vi: 'Dạng in đậm chứa kiểu tha hình vị nào?',
+      ex({ id: 'q', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', opts: TYPES, cols: 2, en: 'Which type of allomorph does the second form contain?', vi: 'Dạng thứ hai chứa kiểu tha hình vị nào?',
         items: [
-          { q: 'foot → **feet**', a: 1, w: 'Thay nguyên âm: {/fʊt/} → {/fiːt/}, {/ʊ → iː/}.' },
-          { q: 'wash → **washed**', a: 0, w: 'Thêm {/–t/}: {/wɒʃ/} + {/–t/} = {/wɒʃt/}.' },
-          { q: 'sheep → **sheep** (số nhiều)', a: 3, w: 'Hình thức không đổi mà nghĩa đã là số nhiều: tha hình vị zero của {S1}.' },
-          { q: 'good → **better**', a: 2, w: '*better* không có chút hình dạng nào của *good*: đổi hẳn (suppletive).' },
-          { q: 'sing → **sang**', a: 1, w: 'Thay {/ɪ/} bằng {/æ/}, giống *drink – drank*.' },
-          { q: 'cut → **cut** (quá khứ)', a: 3, w: 'Giống *hurt*: tha hình vị zero của {D1}.' },
+          { q: '*foot* → *feet*', a: 1, w: 'Thay nguyên âm: {/fʊt/} → {/fiːt/}, {/ʊ → iː/}.' },
+          { q: '*wash* → *washed*', a: 0, w: 'Thêm {/–t/}: {/wɒʃ/} + {/–t/} = {/wɒʃt/}.' },
+          { q: '*sheep* → *sheep* (số nhiều)', a: 3, w: 'Hình thức không đổi mà nghĩa đã là số nhiều: tha hình vị zero của {S1}.' },
+          { q: '*good* → *better*', a: 2, w: '*better* không có chút hình dạng nào của *good*: đổi hẳn (suppletive).' },
+          { q: '*sing* → *sang*', a: 1, w: 'Thay {/ɪ/} bằng {/æ/}, giống *drink – drank*.' },
+          { q: '*cut* → *cut* (quá khứ)', a: 3, w: 'Giống *hurt*: tha hình vị zero của {D1}.' },
         ] }),
       sum(
         ['Allomorphs are the different forms of one morpheme: same meaning, complementary distribution.', 'Tha hình vị là các dạng khác nhau của một hình vị: cùng nghĩa, phân bố bổ sung.'],

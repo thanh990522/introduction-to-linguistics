@@ -144,13 +144,15 @@
 
   /* ---------- tìm kiếm ---------- */
   let index = null;
+  const flat = (t) => LX.fold(t).replace(/[–—‑−]/g, '-');   // bỏ dấu, coi mọi loại gạch là một
   const buildIndex = () => {
     index = [];
     LX.pages.forEach((p) => {
       let seg = { p, at: p.id, title: LX.plain(LX.md(p.vi || p.nav)) + (p.en ? ' · ' + LX.plain(LX.md(p.en)) : ''), text: '' };
-      const push = () => { seg.text = seg.text.normalize('NFC').replace(/\s+/g, ' '); seg.fold = LX.fold(seg.title.normalize('NFC') + ' ' + seg.text); index.push(seg); };
+      const push = () => { const tidy = (t) => t.normalize('NFC').replace(/\s+/g, ' ').trim(); seg.text = tidy(seg.text); seg.show = seg.show === undefined ? seg.text : tidy(seg.show); seg.tf = flat(tidy(seg.title)); seg.fold = seg.tf + ' ' + flat(seg.text); seg.low = (tidy(seg.title) + ' ' + seg.text).toLowerCase(); index.push(seg); };
       (p.blocks || []).forEach((b, i) => {
-        if (b.k === 'h' || b.k === 'ex') { push(); seg = { p, at: b.k === 'h' ? b.id : p.id + '-' + b.id, title: b.k === 'h' ? LX.plain(LX.md(b.vi)) + ' · ' + LX.plain(LX.md(b.en)) : LX.plain(b.title || 'Exercise ' + b.no) + ' · ' + LX.plain(LX.md(p.vi)), text: '' }; }
+        if (b.k === 'h' || b.k === 'ex') { push(); seg = { p, at: b.k === 'h' ? b.id : p.id + '-' + b.id, title: b.k === 'h' ? LX.plain(LX.md(b.vi)) + ' · ' + LX.plain(LX.md(b.en)) : LX.plain(b.title || 'Exercise ' + b.no) + ' · ' + LX.plain(LX.md(p.vi)), text: '' };
+          if (b.k === 'ex') { seg.ex = true; seg.show = LX.plain(LX.md(b.vi || '')) + ' ' + LX.plain(LX.md(b.en || '')); } }   // kết quả tìm kiếm không để lộ đáp án
         if (b.k !== 'w' && b.k !== 'h') seg.text += ' ' + LX.plain(LX.R[b.k](b, p, i));
         if (b.k === 'w' && LX.W[b.name].text) seg.text += ' ' + LX.W[b.name].text(b.o);
       });
@@ -163,22 +165,33 @@
   document.body.append(dlg);
   const fi = $('input', dlg), fr = $('.fr', dlg);
   const openFind = () => { if (!index) buildIndex(); dlg.showModal(); fi.select(); runFind(); };
+  // vị trí w đứng ở đầu một từ trong f, không có thì -1 ("hinh" không khớp với "chinh")
+  const at = (f, w) => { let k = f.indexOf(w); while (k > 0 && /[a-z0-9]/.test(f[k - 1])) k = f.indexOf(w, k + 1); return k; };
   const runFind = () => {
-    const q = LX.fold(fi.value.normalize('NFC').trim()), ws = q.split(/\s+/).filter(Boolean);
+    const raw = fi.value.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase(), q = flat(raw), ws = q.split(' ').filter(Boolean);
     if (q.length < 2) { fr.innerHTML = '<p>Gõ ít nhất 2 ký tự. Ví dụ: <em lang="en">allomorph</em>, tha hinh vi, <em lang="en">smog</em>, chuyen loai.</p>'; return; }
+    // 1. thuật ngữ khớp: đưa định nghĩa lên đầu
+    const defs = (LX.store.terms || []).map((x) => { const e = flat(x[0]), v = flat(x[1].normalize('NFC')); return { x, r: e === q || v === q ? 3 : !at(e, q) || !at(v, q) ? 2 : at(e, q) > 0 || at(v, q) > 0 ? 1 : 0 }; })
+      .filter((d) => d.r).sort((a, b) => b.r - a.r).slice(0, 3);
+    // 2. bài giảng trước, bài tập sau; tên mục khớp thì xếp trên
     const hits = index.map((s) => {
       if (!ws.every((w) => s.fold.includes(w))) return null;
-      const t = LX.fold(s.title); let score = 0;
-      if (t.includes(q)) score += 60; if (s.fold.includes(q)) score += 25;
-      score += Math.min(12, s.fold.split(ws[0]).length - 1);
-      return { s, score };
+      let score = s.ex ? -45 : /-(errata|refs)$/.test(s.p.id) ? -40 : /-ex\w*$/.test(s.p.id) ? -30 : s.at === s.p.id && /-u\d-\d$/.test(s.p.id) ? 6 : 0;
+      if (s.tf.split(' · ').includes(q)) score += 95; else if (at(s.tf, q) >= 0) score += at(s.tf, q) ? 60 : 75; else if (ws.every((w) => at(s.tf, w) >= 0)) score += 30;
+      if (at(s.fold, q) >= 0) score += 25; else if (ws.every((w) => at(s.fold, w) >= 0)) score += 10;
+      if (raw !== q && s.low.includes(raw)) score += 12;   // gõ có dấu: ưu tiên chỗ khớp cả dấu
+      return { s, score: score + Math.min(6, s.fold.split(q).length - 1) };
     }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 40);
-    fr.innerHTML = hits.length ? hits.map(({ s }) => {
-      const f = LX.fold(s.text); let k = f.indexOf(q); if (k < 0) k = f.indexOf(ws[0]);
-      const len = f.indexOf(q) >= 0 ? q.length : ws[0].length, a = Math.max(0, k - 60);
-      const snip = k < 0 ? esc(s.text.slice(0, 140)) : (a ? '… ' : '') + esc(s.text.slice(a, k)) + '<mark>' + esc(s.text.slice(k, k + len)) + '</mark>' + esc(s.text.slice(k + len, k + len + 110)) + ' …';
-      return `<a href="#${s.at}"><b>${esc(s.title)}</b><small>${snip}</small></a>`;
-    }).join('') : '<p>Không thấy kết quả. Hãy thử từ ngắn hơn hoặc thuật ngữ tiếng Anh.</p>';
+    const snip = (s) => {
+      const f = flat(s.show); let w = q, k = raw === q ? -1 : at(s.show.toLowerCase(), raw); if (k < 0) k = at(f, w); if (k < 0) k = f.indexOf(w);
+      if (k < 0) { w = ws.find((x) => at(f, x) >= 0); k = w ? at(f, w) : -1; }
+      if (k < 0) return esc(s.show.slice(0, 150)) + (s.show.length > 150 ? ' …' : '');
+      const a = k > 60 ? s.show.indexOf(' ', k - 60) + 1 : 0, z = k + w.length + 110;
+      return (a ? '… ' : '') + esc(s.show.slice(a, k)) + '<mark>' + esc(s.show.slice(k, k + w.length)) + '</mark>' + esc(s.show.slice(k + w.length, z).replace(s.show.length > z ? /\s\S*$/ : /$/, '')) + (s.show.length > z ? ' …' : '');
+    };
+    fr.innerHTML = defs.map(({ x }) => `<a class="df" href="#${x[4]}"><b><span lang="en">${x[0]}</span> · ${x[1]}</b><small>${LX.md(x[2])}. Ví dụ: ${LX.md(x[3])}</small></a>`).join('')
+      + hits.map(({ s }) => `<a href="#${s.at}"><b>${esc(s.title)}</b><small>${snip(s)}</small></a>`).join('')
+      || '<p>Không thấy kết quả. Hãy thử từ ngắn hơn hoặc thuật ngữ tiếng Anh.</p>';
   };
   fi.addEventListener('input', runFind);
   fi.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const a = $('a', fr); if (a) a.click(); } if (e.key === 'ArrowDown') { const a = $('a', fr); if (a) { e.preventDefault(); a.focus(); } } });

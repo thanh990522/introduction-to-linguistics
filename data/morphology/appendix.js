@@ -83,7 +83,7 @@
         { ic: 'arrow-right', vi: 'Từ loại của từ ghép', body: '**Vế cuối cầm lái**, trừ khi vế cuối là giới từ.' },
       ], { min: 260 }),
 
-      ex({ id: 'q1', title: 'Hai mươi câu ôn cả sách', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Trộn cả bốn bài. Sai câu nào, bấm đường dẫn trong lời giải để đọc lại đúng mục đó.',
+      ex({ id: 'q1', title: 'Hai mươi câu ôn cả sách', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, en: 'All four units, mixed. When you miss one, follow the link in the explanation to reread the right section.', vi: 'Trộn cả bốn bài. Sai câu nào, bấm đường dẫn trong lời giải để đọc lại đúng mục đó.',
         items: [
           { q: '*unbreakable* có mấy hình vị?', o: ['2', '3', '4'], a: 1, w: '*un–* + *break* + *–able*. ' + at('u1-3', 'Unit 1, mục 3') },
           { q: 'Phần nào **không** phải là hình vị?', o: ['*–er* trong *singer*', '*–er* trong *butter*', '*–s* trong *cups*'], a: 1, w: '*butter* ‘bơ’ là một hình vị; tách *–er* ra thì mất nghĩa. ' + at('u1-1', 'Unit 1, mục 1') },

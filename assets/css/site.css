@@ -390,7 +390,7 @@ table .in { display: grid; gap: .4rem; }
 .iq em[lang]:has(strong) { font-weight: 400; }   /* câu có từ in đậm: chỉ đậm đúng từ được hỏi */
 .iq .en { font-size: 1.1em; }
 .ops { display: flex; flex-wrap: wrap; gap: .45rem; }
-.op { min-height: 2.75rem; min-width: 2.75rem; max-width: 100%; overflow-wrap: anywhere; padding: .35rem .85rem; border-radius: 8px; background: var(--page); border: 1.5px solid var(--line-2); text-align: left; line-height: 1.35; transition: background .15s, border-color .15s; }
+.op { min-height: 2.75rem; min-width: 2.75rem; max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; padding: .35rem .85rem; border-radius: 8px; background: var(--page); border: 1.5px solid var(--line-2); text-align: left; line-height: 1.35; transition: background .15s, border-color .15s; }
 .op:not(:disabled):hover { background: var(--panel-2); border-color: var(--accent); }
 .op:disabled { cursor: default; color: var(--ink-2); }
 .op.good { background: var(--t-d); border-color: var(--ok); color: #0c241a; font-weight: 600; opacity: 1; }
@@ -466,6 +466,9 @@ dialog.finder::backdrop { background: rgb(0 0 0 / .55); }
 .fr a { display: block; padding: .7rem .9rem; border-radius: 8px; color: var(--ink); text-decoration: none; }
 .fr a:hover, .fr a:focus-visible { background: var(--panel); }
 .fr b { font-weight: 600; }
+.fr .df { background: var(--t-f, var(--panel)); margin-bottom: .35rem; border: 1px solid var(--line); }
+.fr .df b [lang='en'] { font: 700 1.15em/1.2 var(--serif); }
+.fi input::-webkit-search-cancel-button { display: none; }
 .fr small { display: block; color: var(--ink-2); font-size: .92rem; }
 .fr mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .fr p { padding: 1rem; color: var(--ink-2); }

@@ -45,7 +45,7 @@
         ['*adjectival* · định ngữ', '*a **sleeping** child*<br>một đứa bé đang ngủ', 'Đứng trước danh từ, bổ nghĩa cho *child*.'],
       ] }),
       tip('Muốn miêu tả trọn vẹn một từ, hãy đi đủ bốn chặng: **Âm – Ghép – Dạng – Dùng**. Từ kêu thế nào, ghép từ mấy hình vị, có những dạng nào, dùng làm gì trong câu.', 'Bốn chặng để tả một từ'),
-      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Chọn câu trả lời đúng.',
+      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, en: 'Choose the correct answer.', vi: 'Chọn câu trả lời đúng.',
         items: [
           { q: 'Định nghĩa nào coi khả năng **đứng một mình** là tiêu chí của từ?', o: ['Arnold (1986: 27)', 'Richards, Platt & Weber (1987: 311)'], a: 1, w: 'Arnold nói về cấu tạo: từ gồm hình vị, hình vị gồm âm. Richards và cộng sự nói về khả năng xuất hiện độc lập.' },
           { q: 'Từ *the* gây khó cho định nghĩa nào?', o: ['‘đơn vị nhỏ nhất xuất hiện một mình được’', '‘gồm một hay nhiều hình vị’'], a: 0, w: '*The* gồm đúng một hình vị nên hợp với định nghĩa thứ hai, nhưng hầu như không bao giờ được nói một mình.' },
@@ -93,7 +93,7 @@
         [nm('Internal stability', 'ổn định bên trong'), 'Đảo thứ tự các mảnh', 'không đảo được: {*}*ly–slow*', 'một số trường hợp đảo được'],
         [nm('Positional mobility', 'linh hoạt về vị trí'), 'Dời cả khối sang chỗ khác', 'dời được: ***slowly** he walked…*', 'dời được nếu là một thành phần câu: ***up the hill** walked the boys*'],
       ] }),
-      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Chọn câu trả lời đúng.',
+      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, en: 'Choose the correct answer.', vi: 'Chọn câu trả lời đúng.',
         items: [
           { q: '*again* ‘lại’ hay *a gain* ‘một khoản lãi’: cái nào là một từ?', o: ['*again*', '*a gain*', 'cả hai'], a: 0, w: 'Chèn thử: *a **big** gain* được, nên *a gain* là cụm từ. *Again* thì không chèn được gì.' },
           { q: 'Không ai nói {*}*ness–kind*. Đặc điểm nào giải thích điều này?', o: ['ổn định bên trong', 'linh hoạt về vị trí'], a: 0, w: 'Trật tự các hình vị trong một từ là cố định: hậu tố *–ness* đứng sau *kind*.' },
@@ -270,7 +270,7 @@
       ]),
       more('Người Việt có sẵn trực giác cho nhóm này: đó là **từ láy**. ~Xanh xanh, lâu lâu~ (lặp nguyên) giống kiểu ①; ~gập ghềnh, đung đưa, lắc lư~ (giữ phụ âm đầu, đổi vần) gần với kiểu ②; ~lủng củng, bối rối, lòng thòng~ (giữ vần, đổi phụ âm đầu) giống kiểu ③. Khác ở chỗ tiếng Việt dùng cách này rất rộng rãi, còn tiếng Anh chỉ có một số từ, phần nhiều mang sắc thái thân mật hoặc đùa cợt.', { title: 'Từ láy tiếng Việt' }),
       fix('*See-saw* được xếp vào nhóm {/ɪ → ɒ/}, nhưng hai nguyên âm của nó là {/iː/} và {/ɔː/}: {/ˈsiː sɔː/}. *Humdrum* được chú là ‘bored’ (cảm thấy chán); nghĩa đúng là ‘boring, dull’ (tẻ nhạt, đơn điệu).', 94),
-      ex({ id: 'q1', title: 'Xếp loại nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Các từ này không có trong bài tập của sách. Mỗi từ thuộc loại nào?',
+      ex({ id: 'q1', title: 'Xếp loại nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, en: 'These words are not in the book’s exercises. Which type does each one belong to?', vi: 'Các từ này không có trong bài tập của sách. Mỗi từ thuộc loại nào?',
         opts: ['từ đơn', 'phức FB', 'phức BB', 'từ ghép'],
         items: [
           { q: '*elephant* ‘con voi’', a: 0, w: 'Ba âm tiết {/ˈelɪfənt/} nhưng chỉ một hình vị: không mảnh nào có nghĩa riêng.' },

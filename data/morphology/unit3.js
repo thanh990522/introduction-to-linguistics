@@ -36,7 +36,7 @@
       p('Note that this *–ly* makes adjectives from nouns. It is not the {ly1} that makes adverbs from adjectives (*slowly*).', 'Lưu ý: *–ly* ở đây tạo **tính từ** từ danh từ. Nó khác với {ly1} tạo **trạng từ** từ tính từ (*slowly*).'),
       tip('Hình dung búp bê Nga *matryoshka*: mở lớp ngoài thì gặp lớp trong, mỗi lần chỉ mở **một** lớp. *Un–* là lớp vỏ ngoài cùng, *gentle* và *man* nằm trong cùng.', 'Búp bê nhiều lớp'),
       more('Tiếng Việt cũng có tầng lớp như vậy. Với ~nhà khoa học~, ai cũng cắt thành ~nhà~ | ~khoa học~, không ai cắt ~nhà khoa~ | ~học~. Với ~xe đạp điện~ thì cắt ~xe đạp~ | ~điện~. Bạn đã dùng phép phân tích IC mà không biết.', { title: 'Người Việt vẫn cắt như thế' }),
-      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Chọn câu trả lời đúng.',
+      ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, en: 'Choose the correct answer.', vi: 'Chọn câu trả lời đúng.',
         items: [
           { q: 'Mỗi nhát cắt IC chia một đơn vị thành mấy phần?', o: ['hai', 'ba', 'bao nhiêu cũng được'], a: 0, w: 'Luôn là hai phần có nghĩa. Vì thế số nhát cắt bằng số hình vị trừ một: *ungentlemanly* có 4 hình vị nên cần 3 nhát.' },
           { q: 'Hai IC của *ungentlemanly* là gì?', o: ['*un–* và *gentlemanly*', '*ungentleman* và *–ly*', '*un–, gentle, man, –ly*'], a: 0, w: 'Không có từ *ungentleman*. Còn bốn mảnh *un–, gentle, man, –ly* là các thành tố **cuối cùng**.' },
@@ -86,7 +86,7 @@
         ['Nghĩa của hai vế có góp vào nghĩa cả từ không?', 'Nhát cắt đúng. Tiếp tục với từng vế.', 'Đổi chỗ cắt, hoặc từ chỉ có một hình vị.'],
       ] }),
       more('Sách dùng chữ *recommendations* ‘khuyến nghị’, không phải luật tuyệt đối. Ngay trong Exercise 1, *unverbalized* được cắt *un–* | *verbalized* dù từ có đuôi *–ed*, vì không có động từ *unverbalize*. Khi các quy tắc mâu thuẫn, hãy chọn cách mà mọi bước trung gian đều là từ có thật.', { title: 'Khi quy tắc va nhau' }),
-      ex({ id: 'q1', title: 'Đặt nhát cắt đầu tiên', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Chọn nhát cắt **đầu tiên** đúng cho mỗi từ.',
+      ex({ id: 'q1', title: 'Đặt nhát cắt đầu tiên', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, en: 'Choose the correct **first** cut for each word.', vi: 'Chọn nhát cắt **đầu tiên** đúng cho mỗi từ.',
         items: [
           { q: '*shoemakers* ‘thợ đóng giày’', o: ['*shoe* | *makers*', '*shoemaker* | *–s*'], a: 1, w: 'Quy tắc ①: đuôi số nhiều {S1} là biến tố, cắt trước. Hơn nữa *shoemakers* là ‘nhiều *shoemaker*’, không phải một loại *makers* bằng giày.' },
           { q: '*rewrites* ‘viết lại’ (ngôi ba số ít)', o: ['*rewrite* | *–s*', '*re–* | *writes*'], a: 0, w: 'Quy tắc ①: {S3} là biến tố, cắt trước; sau đó mới tới *re–* | *write*.' },
@@ -121,7 +121,7 @@
       icx({ t: UNGENTLEMANLY, tag: 'Vạch cắt', vi: 'Gạch dưới thấp nhất ôm cả từ: nhát ngoài cùng là *un–* | *gentlemanly*.' }),
 
       h('3.3', 'How to draw a tree in four steps', 'Bốn bước vẽ sơ đồ cây'),
-      p('', 'Thử với *reinterpreting* ‘đang diễn giải lại’:'),
+      p('Try it with *reinterpreting*:', 'Thử với *reinterpreting* ‘đang diễn giải lại’:'),
       ul(
         ['', '**Viết từ ở trên cùng.** Ghi từ loại bên cạnh nếu cần.'],
         ['', '**Hạ hai nhánh cho nhát cắt đầu tiên.** *–ing* là biến tố, theo quy tắc ① cắt trước: *reinterpret* | *–ing*.'],
