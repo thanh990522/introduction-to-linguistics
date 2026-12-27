@@ -11,6 +11,8 @@
  *             (set: true → nhiều mảnh, không xét thứ tự, bỏ qua gạch nối và dấu phẩy)
  *   - pick  : pc = mảng mảnh ghép, a là chỉ số mảnh đúng
  *   - open  : a là đáp án mẫu
+ *   qen: true ở cấp bài tập → mọi đề bài đều là câu tiếng Anh
+ *   fs, st, cut: dải chức năng, sơ đồ cây, nhát cắt IC kèm theo lời giải (xem syntax.js)
  */
 (function () {
   const LX = window.LX, md = LX.md, ic = LX.ic;
@@ -53,9 +55,9 @@
       <ol class="exl" style="--cols:${b.cols || 1}">${b.items.map((it, i) => `<li class="it" data-i="${i}">
         <span class="ino" aria-hidden="true">${it.n || i + 1}</span>
         <div class="ibody">
-          ${it.q ? `<div class="iq">${md(it.q)}${it.say ? LX.say(it.say) : ''}</div>` : ''}
+          ${it.q ? `<div class="iq"${b.qen ? ' lang="en"' : ''}>${md(it.q)}${it.say ? LX.say(it.say) : ''}</div>` : ''}
           ${control(it, b, i)}
-          <div class="iw" hidden><p class="ians"><span class="verdict"></span><span class="lab">Đáp án:</span> <strong>${answerHTML(it, b)}</strong></p>${it.w ? `<div class="why">${md(it.w)}</div>` : ''}${it.t ? `<div class="scroll" data-tree='${LX.esc(JSON.stringify(it.t))}'></div>` : ''}</div>
+          <div class="iw" hidden><p class="ians"><span class="verdict"></span><span class="lab">Đáp án:</span> <strong>${answerHTML(it, b)}</strong></p>${it.w ? `<div class="why">${md(it.w)}</div>` : ''}${it.t ? `<div class="scroll" data-tree='${LX.esc(JSON.stringify(it.t))}'></div>` : ''}${LX.exMore ? LX.exMore(it) : ''}</div>
         </div></li>`).join('')}</ol>
     </section>`;
   };

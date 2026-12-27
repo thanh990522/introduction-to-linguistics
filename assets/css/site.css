@@ -39,8 +39,8 @@
   --note: #3a3310; --note-ink: #f7e9a6; --more: #172a42; --more-ink: #b9d5fb; --mark: #6b5600;
   color-scheme: dark;
 }
-[data-book='syntax'] { --board: #17386b; --board-2: #102a52; --board-3: #264d88; --chalk-2: #bdcce6; }
-[data-book='sem'] { --board: #4a2350; --board-2: #38193d; --board-3: #64366b; --chalk-2: #d8c4dc; }
+html[data-book='syntax'] { --board: #17386b; --board-2: #102a52; --board-3: #264d88; --chalk-2: #bdcce6; }
+html[data-book='sem'] { --board: #4a2350; --board-2: #38193d; --board-3: #64366b; --chalk-2: #d8c4dc; }
 
 *, *::before, *::after { box-sizing: border-box; }
 /* Trang luôn phủ kín bề ngang; màn hình càng rộng thì chữ càng lớn để dòng không quá dài. */

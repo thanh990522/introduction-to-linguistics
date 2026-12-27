@@ -17,7 +17,7 @@
   LX.pages = [];
   LX.byId = new Map();
   LX.W = {};          // widget tương tác
-  LX.store = {};      // dữ liệu dùng chung (thuật ngữ, phụ tố, IC…)
+  LX.store = { terms: {} };      // dữ liệu dùng chung (thuật ngữ, phụ tố, IC…)
 
   /* ---------- tiện ích ---------- */
   LX.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

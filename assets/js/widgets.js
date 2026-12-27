@@ -164,25 +164,27 @@
   W.affix.text = (o) => LX.store[o.data].map((x) => [x.a, x.m, x.v, x.e].join(' ')).join(' ').replace(/[*]/g, '');
 
   /* ---------- Bảng thuật ngữ có lọc ---------- */
-  W.gloss = (el) => {
-    const data = LX.store.terms; let q = '';
+  const terms = (o) => LX.store.terms[(o && o.book) || 'morph'];
+  W.gloss = (el, o) => {
+    const data = terms(o); let q = '';
     const rows = () => {
       const f = LX.fold(q.trim()), hit = data.filter((x) => !f || LX.fold(x.slice(0, 5).join(' ')).includes(f));
       return `<p class="afn" aria-live="polite">${hit.length} thuật ngữ</p><div class="scroll"><table class="glt stk"><thead><tr><th>Term</th><th>Thuật ngữ tiếng Việt</th><th>Giải thích ngắn</th><th>Ví dụ</th><th>Học ở</th></tr></thead><tbody>${hit.map((x) => `<tr><th scope="row" lang="en">${x[0]}</th><td><b>${x[1]}</b></td><td>${md(x[2])}</td><td data-h="Ví dụ">${md(x[3])}</td><td data-h="Học ở"><a href="#${x[4]}">${LX.byId.get(x[4]).short || LX.byId.get(x[4]).nav}</a></td></tr>`).join('') || '<tr><td colspan="5">Không có thuật ngữ nào khớp.</td></tr>'}</tbody></table></div>`;
     };
     el.className = 'afx';
-    el.innerHTML = `<div class="row"><label class="afq">${ic('search')}<input type="search" placeholder="Lọc: allomorph, tha hinh vi…" aria-label="Lọc thuật ngữ"></label></div><div class="afr">${rows()}</div>`;
+    el.innerHTML = `<div class="row"><label class="afq">${ic('search')}<input type="search" placeholder="Lọc: ${(o && o.ph) || 'allomorph, tha hinh vi'}…" aria-label="Lọc thuật ngữ"></label></div><div class="afr">${rows()}</div>`;
     el.querySelector('input').addEventListener('input', (e) => { q = e.target.value; el.querySelector('.afr').innerHTML = rows(); });
   };
-  W.gloss.text = () => LX.store.terms.map((x) => x.slice(0, 4).join(' ')).join(' ').replace(/[*]/g, '');
+  W.gloss.text = (o) => terms(o).map((x) => x.slice(0, 4).join(' ')).join(' ').replace(/[*]/g, '');
 
   /* ---------- Thẻ ghi nhớ ---------- */
-  W.cards = (el) => {
-    const known = LX.load('known', {}); let deck, at, open, only = true, dir = 'en';
-    const make = () => { deck = LX.store.terms.map((t, i) => i).filter((i) => !only || !known[LX.store.terms[i][0]]); at = 0; open = false; };
+  W.cards = (el, o) => {
+    const data = terms(o), key = o && o.book && o.book !== 'morph' ? 'known.' + o.book : 'known';
+    const known = LX.load(key, {}); let deck, at, open, only = true, dir = 'en';
+    const make = () => { deck = data.map((t, i) => i).filter((i) => !only || !known[data[i][0]]); at = 0; open = false; };
     const draw = () => {
-      const all = LX.store.terms.length, k = Object.keys(known).length;
-      const t = deck.length ? LX.store.terms[deck[at]] : null;
+      const all = data.length, k = Object.keys(known).length;
+      const t = deck.length ? data[deck[at]] : null;
       el.innerHTML = head(`Thẻ ghi nhớ: đã thuộc ${k}/${all} thuật ngữ`, 'Nhìn mặt trước, tự nhớ nghĩa, rồi lật thẻ. Phím cách: lật; mũi tên trái, phải: chuyển thẻ.') +
         `<div class="row" style="margin:.8rem 0"><button type="button" class="bt" data-c="only" aria-pressed="${only}">Chỉ ôn thẻ chưa thuộc</button><button type="button" class="bt" data-c="dir">${ic('languages')}${dir === 'en' ? 'Mặt trước: tiếng Anh' : 'Mặt trước: tiếng Việt'}</button><button type="button" class="bt" data-c="mix">${ic('shuffle')}Xáo thẻ</button><button type="button" class="bt" data-c="reset">${ic('rotate-ccw')}Học lại từ đầu</button></div>` +
         (t ? `<button type="button" class="fc ${open ? 'open' : ''}" data-c="flip" aria-live="polite"><span class="fcf" ${dir === 'en' ? 'lang="en"' : ''}>${dir === 'en' ? t[0] : t[1]}</span>${open ? `<span class="fcb" ${dir === 'en' ? '' : 'lang="en"'}>${dir === 'en' ? t[1] : t[0]}</span><span class="fcd">${md(t[2])}</span><span class="fcx">${md(t[3])}</span>` : `<span class="fch">Bấm để lật</span>`}</button>
@@ -196,8 +198,8 @@
       if (c === 'mix') { deck = shuffle(deck); at = 0; open = false; }
       if (c === 'only') { only = !only; make(); }
       if (c === 'dir') { dir = dir === 'en' ? 'vi' : 'en'; open = false; }
-      if (c === 'reset') { Object.keys(known).forEach((k) => delete known[k]); LX.save('known', known); make(); }
-      if (c === 'know') { const w = LX.store.terms[deck[at]][0]; if (known[w]) delete known[w]; else known[w] = 1; LX.save('known', known); if (only && known[w]) { deck.splice(at, 1); if (at >= deck.length) at = 0; } else if (deck.length) at = (at + 1) % deck.length; open = false; }
+      if (c === 'reset') { Object.keys(known).forEach((k) => delete known[k]); LX.save(key, known); make(); }
+      if (c === 'know') { const w = data[deck[at]][0]; if (known[w]) delete known[w]; else known[w] = 1; LX.save(key, known); if (only && known[w]) { deck.splice(at, 1); if (at >= deck.length) at = 0; } else if (deck.length) at = (at + 1) % deck.length; open = false; }
       draw(); const f = el.querySelector(`[data-c="${c}"]`) || el.querySelector('.fc'); if (f && f.focus) f.focus();
     };
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) act(b.dataset.c); });

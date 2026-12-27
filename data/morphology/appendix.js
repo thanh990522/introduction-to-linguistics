@@ -114,7 +114,7 @@
   });
 
   /* =============== Thuật ngữ =============== */
-  LX.store.terms = [
+  LX.store.terms.morph = [
     // Unit 1
     ['morphology', 'hình thái học', 'ngành nghiên cứu cấu tạo bên trong của từ', '*un–* + *kind* → *unkind*', 'u1-1'],
     ['morpheme', 'hình vị', 'đơn vị nhỏ nhất có nghĩa của ngôn ngữ', '*unkind* có hai hình vị', 'u1-1'],
@@ -193,7 +193,7 @@
 
   page({
     id: 'terms', nav: 'Bảng thuật ngữ', short: 'Thuật ngữ', en: 'Glossary', vi: 'Bảng thuật ngữ Anh – Việt',
-    meta: `${LX.store.terms.length} thuật ngữ, xếp theo thứ tự xuất hiện trong sách`,
+    meta: `${LX.store.terms.morph.length} thuật ngữ, xếp theo thứ tự xuất hiện trong sách`,
     blocks: [
       p('', 'Gõ vào ô lọc bằng tiếng Anh hoặc tiếng Việt, không cần dấu. Mỗi dòng có đường dẫn về đúng bài đã giảng thuật ngữ đó.'),
       w('gloss'),

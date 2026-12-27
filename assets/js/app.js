@@ -169,14 +169,16 @@
   const at = (f, w) => { let k = f.indexOf(w); while (k > 0 && /[a-z0-9]/.test(f[k - 1])) k = f.indexOf(w, k + 1); return k; };
   const runFind = () => {
     const raw = fi.value.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase(), q = flat(raw), ws = q.split(' ').filter(Boolean);
-    if (q.length < 2) { fr.innerHTML = '<p>Gõ ít nhất 2 ký tự. Ví dụ: <em lang="en">allomorph</em>, tha hinh vi, <em lang="en">smog</em>, chuyen loai.</p>'; return; }
+    if (q.length < 2) { fr.innerHTML = `<p>Gõ ít nhất 2 ký tự. Ví dụ: ${cur.book === 'syntax' ? '<em lang="en">N-bar</em>, ve cau, <em lang="en">auctioneer</em>, mo ho' : '<em lang="en">allomorph</em>, tha hinh vi, <em lang="en">smog</em>, chuyen loai'}.</p>`; return; }
     // 1. thuật ngữ khớp: đưa định nghĩa lên đầu
-    const defs = (LX.store.terms || []).map((x) => { const e = flat(x[0]), v = flat(x[1].normalize('NFC')); return { x, r: e === q || v === q ? 3 : !at(e, q) || !at(v, q) ? 2 : at(e, q) > 0 || at(v, q) > 0 ? 1 : 0 }; })
-      .filter((d) => d.r).sort((a, b) => b.r - a.r).slice(0, 3);
+    const home = (id) => (id.startsWith(cur.book + '-') || id === cur.book ? 1 : 0);   // ưu tiên cuốn đang mở
+    const defs = Object.values(LX.store.terms).flat().map((x) => { const e = flat(x[0]), v = flat(x[1].normalize('NFC')); return { x, r: e === q || v === q ? 3 : !at(e, q) || !at(v, q) ? 2 : at(e, q) > 0 || at(v, q) > 0 ? 1 : 0 }; })
+      .filter((d) => d.r).sort((a, b) => b.r + home(b.x[4]) * .5 - a.r - home(a.x[4]) * .5).slice(0, 3);
     // 2. bài giảng trước, bài tập sau; tên mục khớp thì xếp trên
     const hits = index.map((s) => {
       if (!ws.every((w) => s.fold.includes(w))) return null;
-      let score = s.ex ? -45 : /-(errata|refs)$/.test(s.p.id) ? -40 : /-ex\w*$/.test(s.p.id) ? -30 : s.at === s.p.id && /-u\d-\d$/.test(s.p.id) ? 6 : 0;
+      let score = s.ex ? -45 : /-(errata|refs)$/.test(s.p.id) ? -40 : /-ex\w*$/.test(s.p.id) ? -30 : s.at === s.p.id && /-u\d-\d+$/.test(s.p.id) ? 6 : 0;
+      score += 14 * home(s.p.id);
       if (s.tf.split(' · ').includes(q)) score += 95; else if (at(s.tf, q) >= 0) score += at(s.tf, q) ? 60 : 75; else if (ws.every((w) => at(s.tf, w) >= 0)) score += 30;
       if (at(s.fold, q) >= 0) score += 25; else if (ws.every((w) => at(s.fold, w) >= 0)) score += 10;
       if (raw !== q && s.low.includes(raw)) score += 12;   // gõ có dấu: ưu tiên chỗ khớp cả dấu
@@ -189,8 +191,10 @@
       const a = k > 60 ? s.show.indexOf(' ', k - 60) + 1 : 0, z = k + w.length + 110;
       return (a ? '… ' : '') + esc(s.show.slice(a, k)) + '<mark>' + esc(s.show.slice(k, k + w.length)) + '</mark>' + esc(s.show.slice(k + w.length, z).replace(s.show.length > z ? /\s\S*$/ : /$/, '')) + (s.show.length > z ? ' …' : '');
     };
-    fr.innerHTML = defs.map(({ x }) => `<a class="df" href="#${x[4]}"><b><span lang="en">${x[0]}</span> · ${x[1]}</b><small>${LX.md(x[2])}. Ví dụ: ${LX.md(x[3])}</small></a>`).join('')
-      + hits.map(({ s }) => `<a href="#${s.at}"><b>${esc(s.title)}</b><small>${snip(s)}</small></a>`).join('')
+    const many = new Set([...defs.map((d) => LX.byId.get(d.x[4]).book), ...hits.map((h) => h.s.p.book)]).size > 1;
+    const from = (book) => (many ? `<span class="bk">${LX.books.find((b) => b.id === book).vi}</span>` : '');
+    fr.innerHTML = defs.map(({ x }) => `<a class="df" href="#${x[4]}">${from(LX.byId.get(x[4]).book)}<b><span lang="en">${x[0]}</span> · ${x[1]}</b><small>${LX.md(x[2])}. Ví dụ: ${LX.md(x[3])}</small></a>`).join('')
+      + hits.map(({ s }) => `<a href="#${s.at}">${from(s.p.book)}<b>${esc(s.title)}</b><small>${snip(s)}</small></a>`).join('')
       || '<p>Không thấy kết quả. Hãy thử từ ngắn hơn hoặc thuật ngữ tiếng Anh.</p>';
   };
   fi.addEventListener('input', runFind);

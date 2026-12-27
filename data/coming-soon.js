@@ -1,37 +1,7 @@
-/* Hai cuốn sách tiếp theo: tab đã có, nội dung đang biên soạn. Mục lục lấy từ sách gốc. */
+/* Cuốn sách tiếp theo: tab đã có, nội dung đang biên soạn. Mục lục lấy từ sách gốc. */
 (function () {
   const { p, h, tb, more } = LX.B;
-  const soon = more('Phần này hiện chỉ có mục lục. Bài giảng song ngữ, bài tập và lời giải sẽ được làm theo đúng khuôn của tab Hình thái học.', { title: 'Đang biên soạn' });
-
-  LX.book({
-    id: 'syntax', en: 'English Syntax', vi: 'Cú pháp học', units: [],
-    foot: '<p>Theo: Tô Minh Thanh (2008), <i>English Syntax: Tài liệu ôn thi tuyển sinh sau đại học chuyên ngành Giảng dạy tiếng Anh</i>, NXB Đại học Quốc gia TP. Hồ Chí Minh.</p>',
-  });
-  LX.page('syntax', {
-    id: '', nav: 'Trang đầu sách', en: 'English Syntax', vi: 'Cú pháp học tiếng Anh', crumb: 'Tô Minh Thanh · NXB Đại học Quốc gia TP. Hồ Chí Minh, 2008',
-    blocks: [
-      soon,
-      p('Syntax studies how words combine into phrases, clauses and sentences. The book has four sections.', 'Cú pháp học nghiên cứu cách từ kết hợp thành cụm từ, mệnh đề và câu. Sách gồm bốn phần.'),
-      h('1', 'Word classes', 'Từ loại', '1–14'),
-      tb({ head: ['Mục', 'English', 'Tiếng Việt'], rows: [['1', '*Parts of speech, word classes and grammatical categories*', 'Từ loại và phạm trù ngữ pháp'], ['2', '*Classification of word classes: major and minor classes, form classes, positional classes*', 'Phân loại từ loại: lớp chính và lớp phụ, lớp theo hình thức, lớp theo vị trí']] }),
-      h('2', 'Types of phrases, clauses and sentences', 'Các loại cụm từ, mệnh đề và câu', '15–98'),
-      tb({ head: ['Mục', 'English', 'Tiếng Việt'], rows: [
-        ['3–5', '*Phrases vs. clauses; adjective and adverb phrases; attributive vs. predicative adjectives*', 'Cụm từ và mệnh đề; cụm tính từ, cụm trạng từ; tính từ làm định ngữ và vị ngữ'],
-        ['6–10', '*Noun phrases: N-bar, pre-nominal and post-nominal modifiers, noun complements*', 'Cụm danh từ: bậc N’, bổ nghĩa trước và sau danh từ, bổ ngữ của danh từ'],
-        ['11', '*Classification of English verbs and verb phrases*', 'Phân loại động từ và cụm động từ'],
-        ['12–16', '*Clause links; types of clauses; covert and overt subjects; finite and non-finite clauses*', 'Liên kết mệnh đề; các loại mệnh đề; chủ ngữ ẩn và hiện; mệnh đề hữu hạn và không hữu hạn'],
-        ['17', '*Simple, compound, complex and compound-complex sentences*', 'Câu đơn, câu ghép, câu phức, câu ghép phức'],
-      ] }),
-      h('3', 'Grammatical relations', 'Quan hệ ngữ pháp', '99–177'),
-      tb({ head: ['Mục', 'English', 'Tiếng Việt'], rows: [
-        ['18–20', '*Structure; endocentric vs. exocentric structures; types of syntactic structures*', 'Cấu trúc; cấu trúc nội tâm và ngoại tâm; các kiểu cấu trúc cú pháp'],
-        ['21–30', '*Constituents, modifiers, complements, adverbial adjuncts*', 'Thành tố, bổ nghĩa, bổ ngữ, trạng ngữ'],
-        ['31–36', '*Analysing noun phrases, verb phrases and sentences; structural ambiguity*', 'Phân tích cụm danh từ, cụm động từ và câu; mơ hồ về cấu trúc'],
-        ['37–41', '*Phrase structure and its rules; surface and deep structures; signals of syntactic structure*', 'Cấu trúc ngữ đoạn và quy tắc; cấu trúc bề mặt và bề sâu; dấu hiệu nhận biết cấu trúc cú pháp'],
-      ] }),
-      h('4', 'Sample tests in English linguistics', 'Đề thi mẫu môn Ngôn ngữ học tiếng Anh', '178–196'),
-    ],
-  });
+  const soon = more('Phần này hiện chỉ có mục lục. Bài giảng song ngữ, bài tập và lời giải sẽ được làm theo đúng khuôn của hai tab Hình thái học và Cú pháp học.', { title: 'Đang biên soạn' });
 
   LX.book({
     id: 'sem', en: 'English Semantics', vi: 'Ngữ nghĩa học', units: [],
