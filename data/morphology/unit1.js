@@ -119,10 +119,10 @@
       ex({ id: 'q', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', opts: ['1', '2', '3'], cols: 2, vi: 'Mỗi từ sau có mấy **hình vị**? Đừng đếm âm tiết.',
         items: [
           { q: '*elephant*', say: 'elephant', a: 0, w: '3 âm tiết nhưng chỉ 1 hình vị: *ele–* hay *–phant* đều không có nghĩa riêng.' },
-          { q: '*cats*', say: 'cats', a: 1, w: '1 âm tiết nhưng 2 hình vị: [[cat:b -s:i]].' },
-          { q: '*banana*', say: 'banana', a: 0, w: '3 âm tiết, 1 hình vị.' },
-          { q: '*unlocks*', say: 'unlocks', a: 2, w: '2 âm tiết, 3 hình vị: [[un-:p lock:b -s:i]].' },
-          { q: '*singer*', say: 'singer', a: 1, w: '[[sing:b -er:d]] ‘người hát’.' },
+          { q: '*cats*', say: 'cats', a: 1, w: '1 âm tiết nhưng 2 hình vị: [[cat:b -s:i]]. Đuôi *–s* chỉ là một phụ âm nên không thêm âm tiết nào, nhưng vẫn mang nghĩa ‘số nhiều’.' },
+          { q: '*banana*', say: 'banana', a: 0, w: '3 âm tiết {/bəˈnɑːnə/} nhưng 1 hình vị: *ba–*, *–na–* đều không có nghĩa riêng.' },
+          { q: '*unlocks*', say: 'unlocks', a: 2, w: '2 âm tiết, 3 hình vị: [[un-:p lock:b -s:i]]. *un–* ‘làm ngược lại’, *lock* ‘khoá’, *–s* cho biết chủ ngữ là ngôi thứ ba số ít.' },
+          { q: '*singer*', say: 'singer', a: 1, w: '[[sing:b -er:d]] *sing* ‘hát’ + *–er* ‘người làm việc gì’ = ‘người hát’. Cả hai mảnh đều có nghĩa.' },
           { q: '*finger*', say: 'finger', a: 0, w: 'Nhìn giống *singer* nhưng *finger* ‘ngón tay’ không phải ‘người *fing*’. Cả từ là 1 hình vị.' },
         ] }),
       sum(

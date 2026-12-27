@@ -88,7 +88,7 @@
       more('Sách dùng chữ *recommendations* ‘khuyến nghị’, không phải luật tuyệt đối. Ngay trong Exercise 1, *unverbalized* được cắt *un–* | *verbalized* dù từ có đuôi *–ed*, vì không có động từ *unverbalize*. Khi các quy tắc mâu thuẫn, hãy chọn cách mà mọi bước trung gian đều là từ có thật.', { title: 'Khi quy tắc va nhau' }),
       ex({ id: 'q1', title: 'Đặt nhát cắt đầu tiên', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Chọn nhát cắt **đầu tiên** đúng cho mỗi từ.',
         items: [
-          { q: '*shoemakers* ‘thợ đóng giày’', o: ['*shoe* | *makers*', '*shoemaker* | *–s*'], a: 1, w: 'Quy tắc ①: đuôi số nhiều {S1} cắt trước.' },
+          { q: '*shoemakers* ‘thợ đóng giày’', o: ['*shoe* | *makers*', '*shoemaker* | *–s*'], a: 1, w: 'Quy tắc ①: đuôi số nhiều {S1} là biến tố, cắt trước. Hơn nữa *shoemakers* là ‘nhiều *shoemaker*’, không phải một loại *makers* bằng giày.' },
           { q: '*rewrites* ‘viết lại’ (ngôi ba số ít)', o: ['*rewrite* | *–s*', '*re–* | *writes*'], a: 0, w: 'Quy tắc ①: {S3} là biến tố, cắt trước; sau đó mới tới *re–* | *write*.' },
           { q: '*unfriendly* ‘không thân thiện’', o: ['*unfriend* | *–ly*', '*un–* | *friendly*'], a: 1, w: 'Quy tắc ③: *unfriend* có thật (‘huỷ kết bạn’ trên mạng xã hội) nhưng nghĩa không khớp. *Friendly* ‘thân thiện’ mới là vế đúng.' },
           { q: '*irregular* ‘bất quy tắc’', o: ['*ir–* | *regular*', '*irregul* | *–ar*'], a: 0, w: 'Quy tắc ②: *regular* đứng được một mình, *irregul* thì không.' },
