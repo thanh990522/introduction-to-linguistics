@@ -272,7 +272,7 @@
   B.cut = (...items) => ({ k: 'cut', items });
 
   /* hình minh hoạ trong lời giải bài tập */
-  LX.exMore = (it) => (it.fs ? `<div class="exf">${[].concat(it.fs).map(fsLine).join('')}</div>` : '')
+  LX.exMore = (it) => (it.fs ? `<div class="exf">${[].concat(it.fs).map((r) => Array.isArray(r) ? `<div class="fnr"><span class="fnn">${r[0]}</span><div>${fsLine(r[1])}${r[2] ? `<span class="vi">${md(r[2])}</span>` : ''}</div></div>` : fsLine(r)).join('')}</div>` : '')
     + (it.st ? `<div class="sts">${[].concat(it.st).map((x) => synTree(typeof x === 'string' ? { t: x } : x)).join('')}</div>` : '')
     + (it.cut ? `<div class="scroll">${LX.cutHTML(it.cut)}</div>` : '');
 
