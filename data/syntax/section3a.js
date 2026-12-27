@@ -86,7 +86,7 @@
         { n: '(2)b', vi: 'quá ngột ngạt, và nóng: *too* chỉ phủ *stuffy*', t: '(Co-AP (AP1 (DEG too) (A stuffy)) (~Conj and) (AP2 (A hot)))' },
         { n: '(2)c', vi: 'ngột ngạt, và quá nóng: *too* chỉ phủ *hot*', t: '(Co-AP (AP1 (A stuffy)) (~Conj and) (AP2 (DEG too) (A hot)))' },
       ),
-      ex({ id: 'q102', title: 'Câu hỏi của sách về cụm (2)b', short: 'Câu hỏi trang 102', pg: 102, type: 'open', qen: true, items: [
+      ex({ id: 'q102', title: 'Câu hỏi của sách về cụm (2)b', short: 'Câu hỏi trang 102', pg: 102, own: 'sách chỉ vẽ cây (2)b, lời giải tự soạn', type: 'open', qen: true, items: [
         { q: 'Describe the internal structure of the phrase marked (2)b.', a: '*Too stuffy and hot* là một Co-AP gồm hai AP: AP₁ *too stuffy* và AP₂ *hot*, nối bằng *and*.', w: 'Bên trong AP₁, *too* (DEG) bổ nghĩa cho trung tâm *stuffy*. AP₂ chỉ có một tính từ. Hai AP ngang hàng nhau, liên từ đứng ngoài cả hai.', st: { t: '(Co-AP (AP1 (DEG too) (A stuffy)) (~Conj and) (AP2 (A hot)))' } },
         { q: 'In what way(s) is it different from that of (2)a?', a: 'Khác ở **tầng** của *too*. Ở (2)a, *too* đứng **ngoài** khối đẳng lập nên phủ cả *stuffy* lẫn *hot*; ở (2)b, *too* đứng **trong** AP₁ nên chỉ phủ *stuffy*.', w: 'Kéo theo ba điểm khác. Nút trên cùng: (2)a là AP, (2)b là Co-AP. Thứ được nối: (2)a nối hai A, (2)b nối hai AP. Nghĩa: (2)a là quá ngột ngạt và **quá** nóng, (2)b là quá ngột ngạt và (chỉ) nóng. Hai cụm viết giống hệt nhau, đây là một trường hợp **mơ hồ cấu trúc**.', st: { t: '(AP (DEG too) (Co-AP (A1 stuffy) (~Conj and) (A2 hot)))' } },
       ] }),
