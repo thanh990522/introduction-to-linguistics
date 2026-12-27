@@ -149,11 +149,11 @@
   W.affix = (el, o) => {
     const data = LX.store[o.data]; let g = 'all', q = '';
     const groups = o.groups;
-    const row = (x) => `<tr><th scope="row"><span class="afa">${x.a.split(' ').map((a) => LX.tile({ t: a, k: o.kind })).join(' ')}</span></th><td class="en" lang="en">${md(x.m)}</td><td class="vi">${md(x.v)}</td><td>${md(x.e)}</td></tr>`;
+    const row = (x) => `<tr><th scope="row"><span class="afa">${x.a.split(' ').map((a) => LX.tile({ t: a, k: o.kind })).join(' ')}</span></th><td class="en" lang="en">${md(x.m)}</td><td class="vi">${md(x.v)}</td><td data-h="Ví dụ">${md(x.e)}</td></tr>`;
     const rows = () => {
       const f = LX.fold(q.trim()).replace(/-/g, '–');
       const hit = data.filter((x) => (g === 'all' || x.g === g) && (!f || LX.fold([x.a, x.m, x.v, x.e].join(' ')).includes(f)));
-      return `<p class="afn" aria-live="polite">${hit.length} ${o.unit}</p><div class="scroll"><table class="aft"><thead><tr>${o.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${(g === 'all' ? groups : groups.filter((k) => k[0] === g)).map((k) => { const a = hit.filter((x) => x.g === k[0]); return a.length ? `<tr class="afg"><th colspan="4" scope="colgroup">${k[1]}</th></tr>` + a.map(row).join('') : ''; }).join('') || '<tr><td colspan="4">Không có phụ tố nào khớp.</td></tr>'}</tbody></table></div>`;
+      return `<p class="afn" aria-live="polite">${hit.length} ${o.unit}</p><div class="scroll"><table class="aft stk"><thead><tr>${o.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${(g === 'all' ? groups : groups.filter((k) => k[0] === g)).map((k) => { const a = hit.filter((x) => x.g === k[0]); return a.length ? `<tr class="afg"><th colspan="4" scope="colgroup">${k[1]}</th></tr>` + a.map(row).join('') : ''; }).join('') || '<tr><td colspan="4">Không có phụ tố nào khớp.</td></tr>'}</tbody></table></div>`;
     };
     el.className = 'afx';
     el.innerHTML = `<div class="row"><label class="afq">${ic('search')}<input type="search" placeholder="${o.ph}" aria-label="Lọc phụ tố"></label>${[['all', 'Tất cả'], ...groups].map((x) => `<button type="button" class="bt" data-g="${x[0]}" aria-pressed="${x[0] === 'all'}">${x[1]}</button>`).join('')}</div><div class="afr">${rows()}</div>`;
@@ -168,7 +168,7 @@
     const data = LX.store.terms; let q = '';
     const rows = () => {
       const f = LX.fold(q.trim()), hit = data.filter((x) => !f || LX.fold(x.slice(0, 5).join(' ')).includes(f));
-      return `<p class="afn" aria-live="polite">${hit.length} thuật ngữ</p><div class="scroll"><table class="glt"><thead><tr><th>Term</th><th>Thuật ngữ tiếng Việt</th><th>Giải thích ngắn</th><th>Ví dụ</th><th>Học ở</th></tr></thead><tbody>${hit.map((x) => `<tr><th scope="row" lang="en">${x[0]}</th><td><b>${x[1]}</b></td><td>${md(x[2])}</td><td>${md(x[3])}</td><td><a href="#${x[4]}">${LX.byId.get(x[4]).short || LX.byId.get(x[4]).nav}</a></td></tr>`).join('') || '<tr><td colspan="5">Không có thuật ngữ nào khớp.</td></tr>'}</tbody></table></div>`;
+      return `<p class="afn" aria-live="polite">${hit.length} thuật ngữ</p><div class="scroll"><table class="glt stk"><thead><tr><th>Term</th><th>Thuật ngữ tiếng Việt</th><th>Giải thích ngắn</th><th>Ví dụ</th><th>Học ở</th></tr></thead><tbody>${hit.map((x) => `<tr><th scope="row" lang="en">${x[0]}</th><td><b>${x[1]}</b></td><td>${md(x[2])}</td><td data-h="Ví dụ">${md(x[3])}</td><td data-h="Học ở"><a href="#${x[4]}">${LX.byId.get(x[4]).short || LX.byId.get(x[4]).nav}</a></td></tr>`).join('') || '<tr><td colspan="5">Không có thuật ngữ nào khớp.</td></tr>'}</tbody></table></div>`;
     };
     el.className = 'afx';
     el.innerHTML = `<div class="row"><label class="afq">${ic('search')}<input type="search" placeholder="Lọc: allomorph, tha hinh vi…" aria-label="Lọc thuật ngữ"></label></div><div class="afr">${rows()}</div>`;

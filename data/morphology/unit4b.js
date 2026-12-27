@@ -5,7 +5,9 @@
   const { cw, say } = LX;
   /* từ + nút nghe, không cho xuống dòng ở giữa */
   const W = (word, vi) => `<span class="nw">*${word}*${vi ? ' ' + vi : ''} ${say(word)}</span>`;
-  const NINE = ['đặt từ mới', 'vay mượn', 'pha trộn', 'cắt ngắn', 'viết tắt chữ đầu', 'chuyển loại', 'thêm phụ tố', 'phái sinh ngược', 'ghép từ'];
+  /* Chín cách tạo từ. four(đáp án, ba lựa chọn dễ nhầm) dùng cho các bài đoán quy trình của Unit 4. */
+  const NINE = ['*coinage* đặt từ mới', '*borrowing* vay mượn', '*blending* pha trộn', '*clipping* cắt ngắn', '*acronymy* viết tắt chữ đầu', '*conversion* chuyển loại', '*affixation* thêm phụ tố', '*back-formation* phái sinh ngược', '*compounding* ghép từ'];
+  const four = LX.store.four = (a, ...others) => { const k = [a, ...others].sort((x, y) => x - y); return { o: k.map((i) => NINE[i]), a: k.indexOf(a) }; };
 
   /* =============== 4. Đặt từ, vay mượn, pha trộn, cắt ngắn, viết tắt =============== */
   page({
@@ -117,16 +119,16 @@
       ] }),
       fix('Hai lời giải thích in trong sách là **nghĩa được gán về sau**. *SOS* được chọn làm tín hiệu Morse vì dễ gửi và dễ nhận (· · · – – – · · ·), không viết tắt của *Save Our Souls*. *G.I.* ban đầu là viết tắt của *galvanized iron* ‘sắt mạ kẽm’ trên danh mục đồ quân dụng Mỹ, rồi mới bị hiểu thành *government issue*. Nguồn: [Snopes: SOS](https://www.snopes.com/history/titanic/sos.asp), [Merriam-Webster: G.I.](https://www.merriam-webster.com/dictionary/G.I.)', 96),
       more('Nhiều người ngày nay phân biệt hai loại: *acronym* chỉ dùng cho từ đọc liền (*NATO, laser*), còn từ đọc rời từng chữ (*WHO, P.M.*) gọi là *initialism*. Sách gọi chung cả hai là *acronym*, và Merriam-Webster cũng ghi nhận cách dùng rộng này. *Radar* còn được giải là *radio detection and ranging*.', { title: '*Acronym* hay *initialism*?', src: '[Merriam-Webster: What’s an acronym?](https://www.merriam-webster.com/grammar/whats-an-acronym)' }),
-      ex({ id: 'q1', title: 'Đoán quy trình', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Mỗi từ được tạo ra bằng cách nào? Các ví dụ đều nằm trong bài vừa học.', opts: NINE.slice(0, 5),
+      ex({ id: 'q1', title: 'Đoán quy trình', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Mỗi từ được tạo ra bằng cách nào? Các ví dụ đều nằm trong bài vừa học.',
         items: [
-          { q: '*brunch*', a: 2, w: '*br(eakfast)* + *(l)unch*: hai từ bị cắt rồi nhập làm một.' },
-          { q: '*flu*', a: 3, w: 'Chỉ có một từ gốc, *influenza*, bị cắt hai đầu.' },
-          { q: '*kindergarten*', a: 1, w: 'Mượn nguyên từ tiếng Đức, nghĩa đen là ‘vườn trẻ’.' },
-          { q: '*scuba*', a: 4, w: 'Các chữ đầu của *self-contained underwater breathing apparatus*.' },
-          { q: '*sandwich*', a: 0, w: 'Từ tên riêng, Bá tước Sandwich.' },
-          { q: '*lab*', a: 3, w: '*laboratory* bị cắt đuôi.' },
-          { q: '*motel*', a: 2, w: '*motor* + *hotel*.' },
-          { q: '*Vaseline* (gọi chung cho mọi loại sáp)', a: 0, w: 'Nhãn hiệu trở thành tên chung.' },
+          { q: '*brunch*', ...four(2, 1, 3, 4), w: '*br(eakfast)* + *(l)unch*: hai từ bị cắt rồi nhập làm một.' },
+          { q: '*flu*', ...four(3, 1, 2, 4), w: 'Chỉ có một từ gốc, *influenza*, bị cắt hai đầu.' },
+          { q: '*kindergarten*', ...four(1, 0, 2, 4), w: 'Mượn nguyên từ tiếng Đức, nghĩa đen là ‘vườn trẻ’.' },
+          { q: '*scuba*', ...four(4, 0, 2, 3), w: 'Các chữ đầu của *self-contained underwater breathing apparatus*.' },
+          { q: '*sandwich*', ...four(0, 1, 2, 3), w: 'Từ tên riêng, Bá tước Sandwich.' },
+          { q: '*lab*', ...four(3, 0, 2, 4), w: '*laboratory* bị cắt đuôi.' },
+          { q: '*motel*', ...four(2, 0, 1, 3), w: '*motor* + *hotel*.' },
+          { q: '*Vaseline* (gọi chung cho mọi loại sáp)', ...four(0, 1, 3, 4), w: 'Nhãn hiệu trở thành tên chung.' },
         ] }),
       sum(
         ['**Coinage** invents; **borrowing** imports.', '**Đặt từ mới** là sáng chế; **vay mượn** là nhập khẩu.'],
@@ -149,13 +151,13 @@
       h('①', 'Complete conversion: major categories', 'Chuyển loại hoàn toàn: các nhóm chính', '97–98'),
       h3('', 'Lexical verb → noun', 'Động từ từ vựng → danh từ'),
       tb({ cls: 'pat', head: ['Quan hệ nghĩa', 'Nghĩa là', 'Ví dụ'], rows: [
-        ['*State*<br>trạng thái', 'từ động từ trạng thái', '*doubt* sự nghi ngờ · *love* tình yêu'],
-        ['*Event / activity*<br>sự kiện, hoạt động', 'từ động từ hành động', '*laugh* tiếng cười · *walk* cuộc đi bộ'],
-        ['*Object of V*<br>đối tượng của V', 'cái được V', '*answer* câu trả lời · *catch* mẻ cá bắt được · *buy* món hàng mua được'],
-        ['*Subject of V*<br>chủ thể của V', 'người hoặc vật V', '*bore* người gây chán · *cheat* kẻ gian lận'],
-        ['*Instrument of V*<br>công cụ', 'cái dùng để V', '*cover* cái nắp, tấm phủ · *wrap* tấm bọc, khăn choàng'],
-        ['*Manner of V-ing*<br>cách thức', 'cách V', '*throw* cách ném · *walk* dáng đi'],
-        ['*Place of V*<br>nơi chốn', 'chỗ để V', '*retreat* nơi ẩn náu · *turn* chỗ rẽ'],
+        [nm('State', 'trạng thái'), 'từ động từ trạng thái', '*doubt* sự nghi ngờ · *love* tình yêu'],
+        [nm('Event / activity', 'sự kiện, hoạt động'), 'từ động từ hành động', '*laugh* tiếng cười · *walk* cuộc đi bộ'],
+        [nm('Object of V', 'đối tượng của V'), 'cái được V', '*answer* câu trả lời · *catch* mẻ cá bắt được · *buy* món hàng mua được'],
+        [nm('Subject of V', 'chủ thể của V'), 'người hoặc vật V', '*bore* người gây chán · *cheat* kẻ gian lận'],
+        [nm('Instrument of V', 'công cụ'), 'cái dùng để V', '*cover* cái nắp, tấm phủ · *wrap* tấm bọc, khăn choàng'],
+        [nm('Manner of V-ing', 'cách thức'), 'cách V', '*throw* cách ném · *walk* dáng đi'],
+        [nm('Place of V', 'nơi chốn'), 'chỗ để V', '*retreat* nơi ẩn náu · *turn* chỗ rẽ'],
       ] }),
       p('*buy* (n): ① the act of buying; ② the thing bought, as in *Carrots are the best buy this week.*', '*buy* (n): ① việc mua; ② món hàng mua được: *Carrots are the best buy this week.* ‘Tuần này mua cà rốt là hời nhất.’'),
 

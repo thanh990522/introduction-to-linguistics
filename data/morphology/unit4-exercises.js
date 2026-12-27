@@ -2,6 +2,7 @@
 (function () {
   const { p, lead, h, ul, tb, tip, more, fix, sum, ex, nm } = LX.B;
   const page = (o) => LX.page('morph', { unit: 'u4', ...o });
+  const four = LX.store.four;
   const { cw } = LX;
   /* nhát cắt đầu tiên, rồi lời giải thích */
   const C = (a, b, t) => `<div class="iccut">${LX.icCut(['', '', [a, 'b'], [b, 'b']])}</div>${t}`;
@@ -325,19 +326,19 @@
             '<p>Từ ghép là khối đặc vì không thể tách ra để chèn thứ gì vào. *Sweetheart* ‘người yêu’ không chia cắt được: giữa *sweet* và *heart* không có chỗ cho từ nào.</p><ul class="in"><li>danh từ ghép: ‘Cô ấy là một người yêu dấu’;</li><li>thêm *–er* vào giữa: sai;</li><li>thêm *kind* vào giữa: sai.</li></ul><p>Trái lại, cấu trúc ngữ pháp thì tách được:</p><ul class="in"><li>cụm danh từ: ‘Cô ấy có trái tim nhân hậu’;</li><li>‘nhân hậu hơn chị mình’;</li><li>‘dịu dàng, tử tế’;</li><li>‘rất nhân hậu’.</li></ul>') },
         ] }),
 
-      ex({ id: 'ex18', no: 18, pg: 120, key: 'tr. 139', type: 'choice', cols: 2, opts: ['đặt từ mới', 'vay mượn', 'pha trộn', 'cắt ngắn', 'viết tắt chữ đầu', 'chuyển loại', 'thêm phụ tố', 'phái sinh ngược', 'ghép từ'],
+      ex({ id: 'ex18', no: 18, pg: 120, key: 'tr. 139', type: 'choice', cols: 2,
         en: 'Name the word-formation process of each of the following words.', vi: 'Gọi tên cách tạo ra mỗi từ sau.',
         items: [
-          { q: '*doorknob*', say: 'doorknob', a: 8, w: '**Compounding.** *door* + *knob* ‘núm cửa’: hai từ còn nguyên vẹn.' },
-          { q: '*telly*', say: 'telly', a: 3, w: '**Clipping.** *television set* cắt đuôi, chỉnh lại chính tả. Vẫn là danh từ, vẫn là ‘ti-vi’.' },
-          { q: '*nylon*', say: 'nylon', a: 0, w: '**Coinage.** Tên đặt ra cho một sản phẩm mới. ' + out('Hãng DuPont công bố năm 1938, sửa dần từ *no run* ‘không tuột sợi’; chuyện ghép từ New York và London chỉ là lời đồn ([Science History Institute: nylon](https://www.sciencehistory.org/distillations/magazine/nylon-a-revolution-in-textiles)).') },
-          { q: '*porter*', say: 'porter', a: 6, w: '**Suffixation**, một nhánh của *affixation*: *port–* ‘mang, vác’ + *–er* ‘người’.' },
-          { q: '*silence* (v)', say: 'silence', a: 5, w: '**Conversion.** Danh từ *silence* ‘sự im lặng’ dùng làm động từ ‘làm cho im lặng’; hình thức không đổi.' },
-          { q: '*radar*', say: 'radar', a: 4, w: '**Acronymy.** *radio detecting and ranging*, đọc liền như một từ. *ra–* lấy hai chữ của *radio*.' },
-          { q: '*chunnel*', say: 'chunnel', a: 2, w: '**Blending.** ' + cw('ch(annel)') + ' + ' + cw('(t)unnel') + '.' },
-          { q: '*cantata*', say: 'cantata', a: 1, w: '**Borrowing.** Mượn của tiếng Ý.' },
-          { q: '*ESL*', a: 4, w: '**Acronymy.** *English as a Second Language*, đọc rời từng chữ {/ˌiː es ˈel/}.' },
-          { q: '*televise*', say: 'televise', a: 7, w: '**Back-formation.** Bỏ *–ion* của *television*, ra một động từ mới.' },
+          { q: '*doorknob*', say: 'doorknob', ...four(8, 2, 5, 6), w: '**Compounding.** *door* + *knob* ‘núm cửa’: hai từ còn nguyên vẹn.' },
+          { q: '*telly*', say: 'telly', ...four(3, 2, 4, 7), w: '**Clipping.** *television set* cắt đuôi, chỉnh lại chính tả. Vẫn là danh từ, vẫn là ‘ti-vi’.' },
+          { q: '*nylon*', say: 'nylon', ...four(0, 1, 2, 4), w: '**Coinage.** Tên đặt ra cho một sản phẩm mới. ' + out('Hãng DuPont công bố năm 1938, sửa dần từ *no run* ‘không tuột sợi’; chuyện ghép từ New York và London chỉ là lời đồn ([Science History Institute: nylon](https://www.sciencehistory.org/distillations/magazine/nylon-a-revolution-in-textiles)).') },
+          { q: '*porter*', say: 'porter', ...four(6, 5, 7, 8), w: '**Suffixation**, một nhánh của *affixation*: *port–* ‘mang, vác’ + *–er* ‘người’.' },
+          { q: '*silence* (v)', say: 'silence', ...four(5, 3, 6, 7), w: '**Conversion.** Danh từ *silence* ‘sự im lặng’ dùng làm động từ ‘làm cho im lặng’; hình thức không đổi.' },
+          { q: '*radar*', say: 'radar', ...four(4, 0, 2, 3), w: '**Acronymy.** *radio detecting and ranging*, đọc liền như một từ. *ra–* lấy hai chữ của *radio*.' },
+          { q: '*chunnel*', say: 'chunnel', ...four(2, 3, 4, 8), w: '**Blending.** ' + cw('ch(annel)') + ' + ' + cw('(t)unnel') + '.' },
+          { q: '*cantata*', say: 'cantata', ...four(1, 0, 2, 6), w: '**Borrowing.** Mượn của tiếng Ý.' },
+          { q: '*ESL*', ...four(4, 0, 2, 3), w: '**Acronymy.** *English as a Second Language*, đọc rời từng chữ {/ˌiː es ˈel/}.' },
+          { q: '*televise*', say: 'televise', ...four(7, 3, 5, 6), w: '**Back-formation.** Bỏ *–ion* của *television*, ra một động từ mới.' },
         ] }),
       p('', 'Chưa chắc ở câu nào? Xem lại [bảng tự hỏi](#morph-u4-6-h6) ở mục 6.'),
     ],

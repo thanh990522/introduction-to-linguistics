@@ -21,7 +21,7 @@
 
   /* ---------- tiện ích ---------- */
   LX.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  LX.plain = (html) => html.replace(/<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ')
+  LX.plain = (html) => html.replace(/\u2060/g, '').replace(/<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ')
     .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
   LX.fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   LX.save = (k, v) => { try { localStorage.setItem('lx.' + k, JSON.stringify(v)); } catch (e) { /* chế độ riêng tư */ } };
@@ -64,7 +64,8 @@
       .replace(/\{(S|D|ing|er|est|ly)(\d)\}/g, (_, a, n) => put(`<span class="mph">{–${a}<sub>${n}</sub>}</span>`))
       .replace(/~([^~]+)~/g, '<i class="vx2">$1</i>')
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.+?)\*/g, '<em lang="en">$1</em>');
+      .replace(/\*(.+?)\*/g, '<em lang="en">$1</em>')
+      .replace(/–(?=[^\s<])/g, '–\u2060');   // không ngắt dòng giữa dấu gạch và phụ tố: –ing
     return s.replace(/\u0001(\d+)\u0002/g, (_, i) => keep[+i]);
   };
   const md = LX.md;
@@ -136,7 +137,8 @@
     q: (b) => `<figure class="quote">${LX.ic('quote')}<blockquote>${bi(b.en, b.vi)}</blockquote><figcaption>${b.by}</figcaption></figure>`,
     ul: (b) => `<ul class="bl">${b.items.map((x) => `<li>${bi(x[0], x[1])}</li>`).join('')}</ul>`,
     tl: (b) => `<div class="tlb ${b.cls || ''}">${b.rows.map((r) => `<div class="tlr">${r.say ? LX.say(r.say) : ''}<div class="trb">${LX.tiles(r.t, true)}${r.en || r.vi ? `<div class="tln">${r.en ? `<span class="en" lang="en">${md(r.en)}</span>` : ''}${r.vi ? `<span class="vi">${md(r.vi)}</span>` : ''}</div>` : ''}</div></div>`).join('')}</div>`,
-    tb: (b) => `<figure class="tbw">${b.cap ? `<figcaption>${md(b.cap)}${pg(b.pg)}</figcaption>` : ''}<div class="scroll"><table class="${b.cls || ''}">${b.head ? `<thead><tr>${b.head.map((c) => `<th scope="col">${md(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${b.rows.map((r) => `<tr>${r.map((c, i) => i === 0 && !b.noth ? `<th scope="row">${md(c)}</th>` : `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></figure>`,
+    // Bảng từ 3 cột trở lên: màn hình hẹp thì mỗi hàng xếp dọc, tên cột (data-h) hiện trước từng ô.
+    tb: (b) => { let last = ''; const wide = (b.head || b.rows[0]).length > 2 && b.cls !== 'symt', lab = (i) => wide && b.head && b.head[i] ? ` data-h="${LX.esc(LX.plain(md(b.head[i])))}"` : ''; return `<figure class="tbw">${b.cap ? `<figcaption>${md(b.cap)}${pg(b.pg)}</figcaption>` : ''}<div class="scroll"><table class="${b.cls || ''}${wide ? ' stk' : ''}">${b.head ? `<thead><tr>${b.head.map((c) => `<th scope="col">${md(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${b.rows.map((r) => `<tr>${r.map((c, i) => i === 0 && !b.noth ? `<th scope="row">${c ? md(last = c) : `<span class="cont">${md(last)}</span>`}</th>` : `<td${lab(i)}>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></figure>`; },
     cards: (b) => `<div class="cards ${b.cls || ''}" ${b.min ? `style="--min:${b.min}px"` : ''}>${b.items.map((c) => `<${c.href ? `a href="#${c.href}"` : 'article'} class="card">${c.ic ? LX.ic(c.ic) : ''}${c.en || c.vi ? `<h4>${c.en ? `<span class="en" lang="en">${md(c.en)}</span>` : ''}${c.vi ? `<span class="vi">${md(c.vi)}</span>` : ''}</h4>` : ''}${c.body ? (Array.isArray(c.body) ? bi(c.body[0], c.body[1]) : `<div class="cb">${md(c.body)}</div>`) : ''}${c.tiles ? `<div class="ct">${[].concat(c.tiles).map((t) => LX.tiles(t)).join(' ')}</div>` : ''}${c.ex ? `<p class="cx">${md(c.ex)}</p>` : ''}</${c.href ? 'a' : 'article'}>`).join('')}</div>`,
     eq: (b) => `<div class="eq"><p class="en" lang="en">${md(b.en)}</p>${b.vi ? `<p class="vi">${md(b.vi)}</p>` : ''}</div>`,
     tip: (b) => `<aside class="tip">${LX.ic('lightbulb')}<div><h4>${b.title ? md(b.title) : 'Mẹo nhớ'}</h4><div class="vi">${md(b.vi)}</div></div></aside>`,
@@ -145,7 +147,7 @@
     sum: (b) => `<section class="sum"><h2>${LX.ic('list-checks')}Chốt lại</h2><ul>${b.items.map((x) => `<li>${bi(x[0], x[1])}</li>`).join('')}</ul></section>`,
     icx: (b) => `<div class="icx">${b.items.map((x) => `<div class="icxi">${x.tag ? `<span class="icxt ${x.ok === false ? 'bad' : x.ok ? 'good' : ''}">${x.ok === false ? LX.ic('x') : x.ok ? LX.ic('check') : ''}${x.tag}</span>` : ''}<span class="iccut">${LX.icCut(x.t)}</span>${x.vi ? `<span class="vi">${md(x.vi)}</span>` : ''}</div>`).join('')}</div>`,
     tree: (b) => `<figure class="trees">${b.items.map((x) => `<div class="treew"><div class="scroll" data-tree='${LX.esc(JSON.stringify(x.t))}'></div>${x.cap ? `<figcaption>${md(x.cap)}</figcaption>` : ''}</div>`).join('')}</figure>`,
-    voc: (b) => `<details class="voc" ${b.open ? 'open' : ''}><summary><span class="vs">${LX.md(b.title)}</span><span class="vc">${b.items.length} từ</span>${LX.ic('chevron-down')}</summary><div class="scroll"><table class="vt"><thead><tr><th>Từ</th><th>Phiên âm</th><th>Loại</th><th>Meaning</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody>${b.items.map((s) => {
+    voc: (b) => `<details class="voc" ${b.open ? 'open' : ''}><summary><span class="vs">${LX.md(b.title)}</span><span class="vc">${b.items.length} từ</span>${LX.ic('chevron-down')}</summary><div class="scroll"><table class="vt stk"><thead><tr><th>Từ</th><th>Phiên âm</th><th>Loại</th><th>Meaning</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody>${b.items.map((s) => {
       const [w, ipa, pos, en, vi, ex] = s.split('|');
       return `<tr><th scope="row"><span class="vw" lang="en">${w}</span>${LX.say(w.replace(/[()]/g, ''))}</th><td class="ipa">${ipa ? '/' + ipa.replace(/ ; /g, '/, /') + '/' : ''}</td><td class="pos">${pos}</td><td class="en" lang="en">${md(en)}${ex ? `<span class="vx">${md(ex)}</span>` : ''}</td><td class="vi">${md(vi)}</td></tr>`;
     }).join('')}</tbody></table></div></details>`,

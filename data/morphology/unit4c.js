@@ -2,6 +2,7 @@
 (function () {
   const { p, lead, h, h3, ul, tb, tip, more, fix, sum, w, ex, nm } = LX.B;
   const page = (o) => LX.page('morph', { unit: 'u4', ...o });
+  const four = LX.store.four;
 
   /* Tiền tố: a = dạng, g = nhóm, m = nghĩa Anh, v = nghĩa Việt, e = ví dụ trong sách */
   const P = (a, g, m, v, e) => ({ a, g, m, v, e });
@@ -214,20 +215,20 @@
         ['Từ của **ngôn ngữ khác**?', '② vay mượn', '*opera*'],
         ['Không cách nào ở trên, **tự nghĩ ra** hoặc lấy tên riêng?', '① đặt từ mới', '*nylon, sandwich*'],
       ] }),
-      ex({ id: 'q1', title: 'Đoán đủ chín quy trình', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Mỗi từ được tạo ra bằng cách nào? Các ví dụ đều có trong bài học.', opts: ['đặt từ mới', 'vay mượn', 'pha trộn', 'cắt ngắn', 'viết tắt chữ đầu', 'chuyển loại', 'thêm phụ tố', 'phái sinh ngược', 'ghép từ'],
+      ex({ id: 'q1', title: 'Đoán đủ chín quy trình', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Mỗi từ được tạo ra bằng cách nào? Các ví dụ đều có trong bài học.',
         items: [
-          { q: '*burgle* (v)', a: 7, w: '*burglar* có trước, bỏ *–ar* thành động từ.' },
-          { q: '*turncoat* ‘kẻ phản bội’', a: 8, w: '*turn* + *coat*: hai căn tố tự do.' },
-          { q: '*dorm*', a: 3, w: '*dormitory* bị cắt đuôi, vẫn là danh từ.' },
-          { q: '*motel*', a: 2, w: '*motor* + *hotel*, mỗi từ mất một phần.' },
-          { q: '*to mask*', a: 5, w: 'Danh từ *mask* dùng làm động từ, không thêm gì.' },
-          { q: '*antifreeze*', a: 6, w: '*anti–* ‘ngăn ngừa’ + *freeze*.' },
-          { q: '*UNESCO*', a: 4, w: 'Chữ đầu của tên tổ chức, đọc liền thành một từ.' },
-          { q: '*concerto*', a: 1, w: 'Mượn của tiếng Ý.' },
-          { q: '*jumbo* ‘cỡ lớn’', a: 0, w: 'Theo sách, lấy từ tên con voi Jumbo.' },
-          { q: '*enthuse*', a: 7, w: '*enthusiasm* có trước.' },
-          { q: '*weaponry*', a: 6, w: '*weapon* + *–ry* ‘vũ khí nói chung’.' },
-          { q: '*to blackmail*', a: 5, w: 'Danh từ ghép *blackmail* dùng làm động từ. Bản thân danh từ thì do ghép từ.' },
+          { q: '*burgle* (v)', ...four(7, 3, 5, 6), w: '*burglar* có trước, bỏ *–ar* thành động từ.' },
+          { q: '*turncoat* ‘kẻ phản bội’', ...four(8, 2, 5, 6), w: '*turn* + *coat*: hai căn tố tự do.' },
+          { q: '*dorm*', ...four(3, 2, 4, 7), w: '*dormitory* bị cắt đuôi, vẫn là danh từ.' },
+          { q: '*motel*', ...four(2, 1, 3, 8), w: '*motor* + *hotel*, mỗi từ mất một phần.' },
+          { q: '*to mask*', ...four(5, 0, 6, 7), w: 'Danh từ *mask* dùng làm động từ, không thêm gì.' },
+          { q: '*antifreeze*', ...four(6, 2, 5, 8), w: '*anti–* ‘ngăn ngừa’ + *freeze*.' },
+          { q: '*UNESCO*', ...four(4, 0, 2, 3), w: 'Chữ đầu của tên tổ chức, đọc liền thành một từ.' },
+          { q: '*concerto*', ...four(1, 0, 2, 6), w: 'Mượn của tiếng Ý.' },
+          { q: '*jumbo* ‘cỡ lớn’', ...four(0, 1, 2, 3), w: 'Theo sách, lấy từ tên con voi Jumbo.' },
+          { q: '*enthuse*', ...four(7, 3, 5, 6), w: '*enthusiasm* có trước. Danh từ thành động từ nên là phái sinh ngược; cắt ngắn thì giữ nguyên từ loại.' },
+          { q: '*weaponry*', ...four(6, 1, 2, 8), w: '*weapon* + *–ry* ‘vũ khí nói chung’.' },
+          { q: '*to blackmail*', ...four(5, 6, 7, 8), w: 'Danh từ ghép *blackmail* dùng làm động từ. Bản thân danh từ thì do ghép từ.' },
         ] }),
       sum(
         ['**Affixation** adds a prefix or a suffix. Suffixes usually decide the class of the new word.', '**Thêm phụ tố**: gắn tiền tố hoặc hậu tố. Hậu tố thường quyết định từ loại của từ mới.'],

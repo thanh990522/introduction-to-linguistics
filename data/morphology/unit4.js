@@ -75,7 +75,7 @@
       html(`<ul class="perm">
         ${[['the:b', 'boy:b -s:i', 'walk:b -ed:i', 'slow:b -ly:d', 'up:b', 'the:b', 'hill:b'], ['slow:b -ly:d', 'the:b', 'boy:b -s:i', 'walk:b -ed:i', 'up:b', 'the:b', 'hill:b'], ['up:b', 'the:b', 'hill:b', 'slow:b -ly:d', 'walk:b -ed:i', 'the:b', 'boy:b -s:i']].map((r) => `<li>${r.map((x) => LX.tiles(x)).join('')}</li>`).join('')}
       </ul>`),
-      p('*boys*, *walked* and *slowly* behave as **blocks**: their morphemes stay together, in the same order, whatever happens around them. Nobody says {*}*s–the–boy*, {*}*ly–slow* or {*}*ed–walk*, because the suffixes *–s, –ly, –ed* must follow the base.',
+      p('*Boys*, *walked* and *slowly* behave as **blocks**: their morphemes stay together, in the same order, whatever happens around them. Nobody says {*}*s–the–boy*, {*}*ly–slow* or {*}*ed–walk*, because the suffixes *–s, –ly, –ed* must follow the base.',
         '*Boys*, *walked* và *slowly* là những **khối**: các hình vị bên trong luôn đi cùng nhau, theo một trật tự, dù xung quanh đổi thế nào. Không ai nói {*}*s–the–boy*, {*}*ly–slow* hay {*}*ed–walk*, vì các hậu tố *–s, –ly, –ed* phải đứng sau căn tố.'),
 
       h('2.3', 'Positional mobility', 'Tính linh hoạt về vị trí', 90),
@@ -89,9 +89,9 @@
       tip('Hãy nghĩ tới **toa tàu**. Có thể đổi thứ tự các toa, nhưng không ai tháo ghế của toa này đem lắp sang toa kia giữa đường. Toa là **từ**, ghế trong toa là **hình vị**.', 'Toa tàu và ghế ngồi'),
       more('Tính linh hoạt có giới hạn, nên sách viết là *some freedom*. Trạng từ như *slowly* đi được nhiều chỗ; mạo từ như *the* thì phải đứng trước danh từ. Trật tự chủ ngữ và tân ngữ cũng không đổi tuỳ ý: *The dog bit the man* khác hẳn *The man bit the dog*.', { title: 'Di chuyển được tới đâu?' }),
       tb({ cap: 'Ba đặc điểm, ba phép thử', cls: 'lay', head: ['Đặc điểm', 'Phép thử', 'Từ thì…', 'Cụm từ thì…'], rows: [
-        ['*Indivisibility*<br>không chia cắt được', 'Chèn một từ vào giữa', 'không chèn được', 'chèn được: *a **dead** lion*'],
-        ['*Internal stability*<br>ổn định bên trong', 'Đảo thứ tự các mảnh', 'không đảo được: {*}*ly–slow*', 'một số trường hợp đảo được'],
-        ['*Positional mobility*<br>linh hoạt về vị trí', 'Dời cả khối sang chỗ khác', 'dời được: ***slowly** he walked…*', 'dời được nếu là một thành phần câu: ***up the hill** walked the boys*'],
+        [nm('Indivisibility', 'không chia cắt được'), 'Chèn một từ vào giữa', 'không chèn được', 'chèn được: *a **dead** lion*'],
+        [nm('Internal stability', 'ổn định bên trong'), 'Đảo thứ tự các mảnh', 'không đảo được: {*}*ly–slow*', 'một số trường hợp đảo được'],
+        [nm('Positional mobility', 'linh hoạt về vị trí'), 'Dời cả khối sang chỗ khác', 'dời được: ***slowly** he walked…*', 'dời được nếu là một thành phần câu: ***up the hill** walked the boys*'],
       ] }),
       ex({ id: 'q1', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, vi: 'Chọn câu trả lời đúng.',
         items: [
