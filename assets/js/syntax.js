@@ -395,20 +395,20 @@
   LX.W.kin = (el, o) => {
     const P = [['anh trai', 'an older brother', '+male', '+older'], ['em trai', 'a younger brother', '+male', '−older'], ['em gái', 'a younger sister', '−male', '−older'], ['chị gái', 'an older sister', '−male', '+older']];
     /* [từ, hàng bắt đầu, số hàng, ngôn ngữ] theo đúng bảng in ở trang 181 */
-    const C = [['sibling', 0, 4, 'en'], ['brother', 0, 2, 'en'], ['anh', 0, 1, 'vi'], ['huynh', 0, 1, 'zh'], ['em', 1, 2, 'vi'], ['đệ', 1, 1, 'zh'], ['sister', 2, 2, 'en'], ['muội', 2, 1, 'zh'], ['chị', 3, 1, 'vi'], ['tỷ', 3, 1, 'zh']];
+    const C = [o.ms ? ['sadara', 0, 4, 'ms'] : ['sibling', 0, 4, 'en'], ['brother', 0, 2, 'en'], ['anh', 0, 1, 'vi'], ['huynh', 0, 1, 'zh'], ['em', 1, 2, 'vi'], ['đệ', 1, 1, 'zh'], ['sister', 2, 2, 'en'], ['muội', 2, 1, 'zh'], ['chị', 3, 1, 'vi'], ['tỷ', 3, 1, 'zh']];
     let i = 0;
     const draw = (focus) => {
-      const has = (c) => i >= c[1] && i < c[1] + c[2], w = (l) => C.filter((c) => c[3] === l && has(c)).map((c) => `<em lang="${l === 'en' ? 'en' : 'vi'}">${c[0]}</em>`).join(' hoặc ');
+      const has = (c) => i >= c[1] && i < c[1] + c[2], w = (l) => C.filter((c) => c[3] === l && has(c)).map((c) => `<em lang="${l === 'zh' ? 'vi' : l}">${c[0]}</em>`).join(' hoặc ');
       el.innerHTML = `<p class="wt">${md(o.title)}</p>${o.sub ? `<p class="ws">${md(o.sub)}</p>` : ''}
         <div class="row" role="group" aria-label="Chọn một người">${P.map((x, k) => `<button type="button" class="bt" data-i="${k}" aria-pressed="${k === i}">${x[0]}</button>`).join('')}</div>
-        <div class="scroll"><table class="kin"><thead><tr><th scope="col" colspan="2">Tiếng Anh</th><th scope="col">Tiếng Việt</th><th scope="col">Tiếng Hán</th></tr></thead><tbody>${[0, 1, 2, 3].map((r) => `<tr>${C.filter((c) => c[1] === r).map((c) => `<td rowspan="${c[2]}" class="${has(c) ? 'on' : ''}" lang="${c[3] === 'en' ? 'en' : 'vi'}">${c[0]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-        <p class="kis" aria-live="polite">Để gọi <b>${P[i][0]}</b>: tiếng Anh dùng ${w('en')}, tiếng Việt dùng ${w('vi')}, tiếng Hán dùng ${w('zh')}. ${LX.feat('+born by the same parents', P[i][2], P[i][3])}</p>`;
+        <div class="scroll"><table class="kin"><thead><tr>${o.ms ? '<th scope="col">Tiếng Mã Lai</th><th scope="col">Tiếng Anh</th>' : '<th scope="col" colspan="2">Tiếng Anh</th>'}<th scope="col">Tiếng Việt</th><th scope="col">Tiếng Hán</th></tr></thead><tbody>${[0, 1, 2, 3].map((r) => `<tr>${C.filter((c) => c[1] === r).map((c) => `<td rowspan="${c[2]}" class="${has(c) ? 'on' : ''}" lang="${c[3] === 'zh' ? 'vi' : c[3]}">${c[0]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+        <p class="kis" aria-live="polite">Để gọi <b>${P[i][0]}</b>: ${o.ms ? `tiếng Mã Lai dùng ${w('ms')}, ` : ''}tiếng Anh dùng ${w('en')}, tiếng Việt dùng ${w('vi')}, tiếng Hán dùng ${w('zh')}. ${LX.feat('+born by the same parents', P[i][2], P[i][3])}</p>`;
       if (focus) el.querySelector(focus).focus({ preventScroll: true });
     };
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { i = +b.dataset.i; draw(`[data-i="${i}"]`); } });
     draw();
   };
-  LX.W.kin.text = (o) => `${o.title} sibling brother sister anh em chị huynh đệ muội tỷ`;
+  LX.W.kin.text = (o) => `${o.title} ${o.ms ? 'sadara' : 'sibling'} brother sister anh em chị huynh đệ muội tỷ`;
   /* nét nghĩa: LX.feat('+human', '−male') */
   LX.feat = (...a) => `<span class="fts" lang="en">${a.map((x) => `<span class="ft ${x[0] === '+' ? 'p' : x[0] === '−' ? 'm' : 'z'}">${x}</span>`).join('')}</span>`;
 

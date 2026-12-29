@@ -26,7 +26,7 @@ Không cần cài đặt hay biên dịch. Mở tệp `index.html` bằng trình
 | `assets/js/app.js` | Tab, mục lục, tìm kiếm, song ngữ, nền tối, toàn màn hình |
 | `data/morphology/` | Nội dung cuốn Hình thái học, mỗi bài một nhóm tệp |
 | `data/syntax/` | Nội dung cuốn Cú pháp học: `section1`–`section4b` là bài học và đề thi, `appendix1`–`appendix3` là công cụ ôn tập, đính chính, tài liệu |
-| `data/coming-soon.js` | Mục lục cuốn Ngữ nghĩa học, chưa soạn bài |
+| `data/semantics/` | Nội dung cuốn Ngữ nghĩa học (đang soạn) |
 
 Cách viết nội dung được ghi ở đầu tệp `assets/js/core.js`, `assets/js/exercises.js` và `assets/js/syntax.js`.
 
