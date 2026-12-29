@@ -80,6 +80,19 @@ html[data-book='sem'][data-theme='dark'] { --board: #45224c; --board-2: #2e1534;
 .iq .dib .en em[lang] { font-size: 1em; font-weight: 700; font-style: normal; }
 .dia + .iqt { margin-top: .6rem; }
 
+/* ---------- nói ra → muốn nói ---------- */
+.swl { display: grid; border-bottom: 1px solid var(--line); }
+.swr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .45rem 1.8rem; align-items: center; padding: .8rem .2rem; border-top: 1px solid var(--line); }
+.swr > .swp:first-child { grid-column: 1 / -1; max-width: 46rem; }
+.sws .en { display: block; font-size: 1.14em; line-height: 1.45; } .sws .vi { display: block; color: var(--ink-2); }
+.swp { display: grid; grid-template-columns: minmax(0, .8fr) 1.4rem minmax(0, 1.2fr); align-items: center; gap: .55rem; }
+.swp > .ic { width: 1.4rem; height: 1.4rem; color: var(--accent); }
+.swa, .swb { border-radius: 8px; padding: .4rem .8rem .5rem; line-height: 1.3; border: 2px solid var(--line-2); }
+.swb { border: 2px dashed var(--accent); }
+.swp .en { display: block; font-weight: 700; font-size: 1.06em; } .swp .vi { display: block; font-size: .94rem; color: var(--ink-2); }
+.sww { grid-column: 1 / -1; }
+@container main (max-width: 52rem) { .swr { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- cặp câu ---------- */
 .prs { display: grid; border-bottom: 1px solid var(--line); }
 .prr { display: grid; grid-template-columns: minmax(0, 1fr) 3.2rem minmax(0, 1fr); gap: .35rem 1rem; align-items: center; padding: .85rem .2rem; border-top: 1px solid var(--line); }
@@ -146,6 +159,12 @@ html[data-book='sem'][data-theme='dark'] { --board: #45224c; --board-2: #2e1534;
 .iq:has(> :is(.hyw, .dia)) { width: 100%; min-width: 0; }
 .qs .en { display: block; font-size: 1.18em; line-height: 1.45; } .qs .vi { display: block; color: var(--ink-2); }
 .iq .qs em[lang] { font-size: 1em; font-weight: 400; font-style: italic; } .iq .qs em[lang]:has(strong) { font-style: italic; }
+
+/* lựa chọn hai dòng: tên tiếng Anh, bên dưới là tên tiếng Việt */
+.ops:has(.op > small) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.3rem), 1fr)); width: 100%; max-width: 46rem; }
+.op:has(> small) { padding-inline: .65rem; }
+.op > small { display: block; font-size: .9rem; line-height: 1.25; }
+.op > em + small { margin-top: .05rem; }
 
 /* ---------- công cụ ---------- */
 .sfb { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: .5rem; margin: .9rem 0; }

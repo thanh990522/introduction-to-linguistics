@@ -5,6 +5,7 @@
  *     cây = ['cook|nấu', 'boil|luộc', ['fry|rán', 'stir-fry|xào', …], …]
  * B.hys([cây, cây, …], { cap, pg })  nhiều sơ đồ nhỏ đặt cạnh nhau
  * B.dia([[ai, en, vi, 'đích' ], …], { cap, pg, said, meant })   hội thoại, kèm "nói ra" và "muốn nói"
+ * B.sw([[câu, dịch, 'nói ra|nghĩa', 'muốn nói|nghĩa', lời thêm], …])   mỗi câu một mũi tên từ lời tới ý
  * B.prs([[câu a, dịch, dấu, câu b, dịch, lời giải], …], { cap, pg })   từng cặp câu và quan hệ giữa chúng
  * B.ref([{ en, vi, l, r, note }, …])   mũi tên từ biểu thức (l) tới vật được nói tới (r)
  * B.scl({ cap, pg, l, r, items: [[từ, nghĩa], …] })             thang độ
@@ -83,6 +84,12 @@
   B.dia = (lines, o) => ({ k: 'dia', lines, ...o });
   R.dia = (b) => `<figure class="tbw diaf">${cap(b)}<div class="dia">${bub(b.lines)}</div>${sm(b)}${b.note ? `<div class="din">${md(b.note)}</div>` : ''}</figure>`;
 
+  /* ---------- nói ra → muốn nói, từng câu một ---------- */
+  /* rows: [câu, dịch, 'điều nói ra|nghĩa', 'điều muốn nói|nghĩa', lời thêm] */
+  const pr = (t) => { const [en, vi] = t.split('|'); return two(en, vi); };
+  B.sw = (rows, o) => ({ k: 'sw', rows, ...o });
+  R.sw = (b) => `<figure class="tbw swf">${cap(b)}<ul class="swl">${b.rows.map((r) => `<li class="swr">${r[0] ? `<div class="sws">${two(r[0], r[1])}</div>` : ''}<div class="swp"><div class="swa">${pr(r[2])}</div>${ic('arrow-right')}<div class="swb">${pr(r[3])}</div></div>${r[4] ? `<div class="sww vi">${md(r[4])}</div>` : ''}</li>`).join('')}</ul></figure>`;
+
   /* ---------- từng cặp câu ---------- */
   const SG = { '⇒': 'kéo theo', '⇔': 'kéo theo hai chiều', '⇏': 'không kéo theo', '≠': 'khác nghĩa', '=': 'cùng nghĩa', '→': 'suy ra', '↛': 'không suy ra', '×': 'mâu thuẫn' };
   B.prs = (rows, o) => ({ k: 'prs', rows, ...o });
@@ -137,8 +144,8 @@
       el.innerHTML = `${head(o)}${o.items.length > 1 ? `<div class="row twc" role="group" aria-label="Chọn câu nói">${o.items.map((z, k) => `<button type="button" class="bt" data-i="${k}" aria-pressed="${k === i}" lang="en">${esc(z.s)}</button>`).join('')}</div>` : ''}
         <div class="cxr"><div class="cxl"><p class="cxh">Tình huống</p><div class="row" role="group" aria-label="Chọn tình huống">${x.c.map((z, k) => `<button type="button" class="bt" data-c="${k}" aria-pressed="${k === c}">${md(z.n)}</button>`).join('')}</div>
           <div class="dia">${bub([y.q, [x.by || 'B', x.s, x.vi, 1]])}</div></div>
-          <div class="cxm"><div class="sd"><b>Nghĩa ngữ nghĩa <small>không đổi</small></b>${two(x.sem[0], x.sem[1])}</div>
-          <div class="mt" aria-live="polite"><b>Nghĩa ngữ dụng <small>đổi theo tình huống</small></b>${two(y.p[0], y.p[1])}${y.x ? '<span class="tagx">ngoài sách</span>' : ''}</div></div></div>`;
+          <div class="cxm"><div class="sd"><b>${o.semL || 'Nghĩa ngữ nghĩa'} <small>không đổi</small></b>${two(x.sem[0], x.sem[1])}</div>
+          <div class="mt" aria-live="polite"><b>${o.prL || 'Nghĩa ngữ dụng'} <small>đổi theo tình huống</small></b>${two(y.p[0], y.p[1])}${y.x ? '<span class="tagx">ngoài sách</span>' : ''}</div></div></div>`;
       back(el, focus);
     };
     el.addEventListener('click', (e) => {
