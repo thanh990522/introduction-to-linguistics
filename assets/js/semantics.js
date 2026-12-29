@@ -14,7 +14,8 @@
  * B.pol([{ w: [từ, phiên âm], core: [en, vi], m: [[nghĩa en, nghĩa vi, ví dụ, dịch], …] }, …])   một từ nhiều nghĩa, nối bằng điểm chung
  * LX.alt([en, vi, lời thêm], …)   các cách hiểu của một câu, đặt cạnh nhau
  * LX.clash([[từ, nét nghĩa, dịch nét], [từ, nét nghĩa, dịch nét]])   hai nét nghĩa chọi nhau
- * Công cụ: hypo (bấm vào sơ đồ), sift (lọc theo nét nghĩa), ctx (đổi ngữ cảnh), level (ba tầng nghĩa),
+ * B.chain([[tên, câu, dịch], …], { cap, pg, end })   chuỗi kéo theo
+ * Công cụ: hypo (bấm vào sơ đồ), dom (đúng, sai và kéo theo), sift (lọc theo nét nghĩa), ctx (đổi ngữ cảnh), level (ba tầng nghĩa),
  *          forms (thử tiền giả định), fit (ướm từ vào chỗ trống), look (viết, đọc, nghĩa)
  * Trong bài tập: it.hy, it.scl, it.dia, it.tw, it.alt, it.clash vẽ thêm hình dưới lời giải.
  */
@@ -99,9 +100,23 @@
   R.sw = (b) => `<figure class="tbw swf">${cap(b)}<ul class="swl">${b.rows.map((r) => `<li class="swr">${r[0] ? `<div class="sws">${two(r[0], r[1])}</div>` : ''}<div class="swp"><div class="swa">${pr(r[2])}</div>${ic('arrow-right')}<div class="swb">${pr(r[3])}</div></div>${r[4] ? `<div class="sww vi">${md(r[4])}</div>` : ''}</li>`).join('')}</ul></figure>`;
 
   /* ---------- từng cặp câu ---------- */
-  const SG = { '⇒': 'kéo theo', '⇔': 'kéo theo hai chiều', '⇏': 'không kéo theo', '≠': 'khác nghĩa', '=': 'cùng nghĩa', '→': 'suy ra', '↛': 'không suy ra', '×': 'mâu thuẫn' };
+  const SG = { '⇒': 'kéo theo', '⇔': 'kéo theo hai chiều', '⇏': 'không kéo theo', '≠': 'khác nghĩa', '=': 'cùng nghĩa', '→': 'suy ra', '↛': 'không suy ra', '×': 'mâu thuẫn', '>>': 'tiền giả định', '+>': 'hàm ngôn' };
+  const sg = (x) => `<span class="prg ${x === '>>' ? 'gp' : x === '+>' ? 'gi' : 'g' + '⇒⇔⇏≠=→↛×'.indexOf(x)}" role="img" aria-label="${SG[x] || x}" title="${SG[x] || ''}">${esc(x)}</span>`;
+  /* o.hide: thêm nút che cột phải để người học tự đoán trước */
   B.prs = (rows, o) => ({ k: 'prs', rows, ...o });
-  R.prs = (b) => `<figure class="tbw prf">${cap(b)}<div class="prs">${b.rows.map((r) => `<div class="prr">${b.no || r[6] ? `<span class="prn">${r[6] || ''}</span>` : ''}<div class="pra">${two(r[0], r[1])}</div><span class="prg g${'⇒⇔⇏≠=→↛×'.indexOf(r[2])}" role="img" aria-label="${SG[r[2]] || r[2]}" title="${SG[r[2]] || ''}">${r[2]}</span><div class="pra">${two(r[3], r[4])}</div>${r[5] ? `<div class="prw vi">${md(r[5])}</div>` : ''}</div>`).join('')}</div></figure>`;
+  R.prs = (b) => `<figure class="tbw prf">${cap(b)}${b.hide ? `<button type="button" class="bt cvb" data-cov aria-pressed="false">${ic('eye-off')}Che cột phải để tự đoán</button>` : ''}<div class="prs">${b.rows.map((r) => `<div class="prr">${b.no || r[6] ? `<span class="prn">${r[6] || ''}</span>` : ''}<div class="pra">${two(r[0], r[1])}</div>${sg(r[2])}<div class="pra prb">${two(r[3], r[4])}</div>${r[5] ? `<div class="prw vi">${md(r[5])}</div>` : ''}</div>`).join('')}</div></figure>`;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cov]');
+    if (b) {
+      const f = b.closest('.prf'), on = f.classList.toggle('cov');
+      b.setAttribute('aria-pressed', on);
+      f.querySelectorAll('.prb').forEach((x) => { x.classList.remove('open'); if (on) { x.tabIndex = 0; x.setAttribute('role', 'button'); x.setAttribute('aria-label', 'Bấm để xem'); } else ['tabindex', 'role', 'aria-label'].forEach((a) => x.removeAttribute(a)); });
+      return;
+    }
+    const c = e.target.closest('.cov .prr'); if (c && !e.target.closest('a')) reveal(c.querySelector('.prb'));
+  });
+  const reveal = (x) => { x.classList.add('open'); ['role', 'aria-label'].forEach((a) => x.removeAttribute(a)); };
+  document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.cov .prb:not(.open)')) { e.preventDefault(); reveal(e.target); } });
 
   /* ---------- thang độ ---------- */
   LX.scl = (b) => `<div class="scl">${b.l ? `<p class="sce">${two(b.l[0], b.l[1])}</p>` : ''}<ol class="sci">${b.items.map((x) => `<li${x[2] ? ` class="${x[2]}"` : ''}><i aria-hidden="true"></i>${two(x[0], x[1])}</li>`).join('')}</ol>${b.r ? `<p class="sce r">${two(b.r[0], b.r[1])}</p>` : ''}</div>`;
@@ -140,6 +155,10 @@
   LX.clash = (c) => `<div class="clw">${c.map((x) => `<div class="clb"><b lang="en">${md(x[0])}</b><span class="clf" lang="en">[${x[1]}]</span>${x[2] ? `<span class="vi">${md(x[2])}</span>` : ''}</div>`).join('<i class="clx" aria-label="chọi với">≠</i>')}</div>`;
   B.clash = (list, o) => ({ k: 'clash', list, ...o });
   R.clash = (b) => `<figure class="tbw">${cap(b)}${b.list.map((x) => `<div class="clr">${LX.qs(x.s[0], x.s[1])}${LX.clash(x.c)}${x.note ? `<p class="vi">${md(x.note)}</p>` : ''}</div>`).join('')}</figure>`;
+
+  /* ---------- chuỗi kéo theo: X ⇒ Y ⇒ Z, vậy X ⇒ Z ---------- */
+  B.chain = (items, o) => ({ k: 'chain', items, ...o });
+  R.chain = (b) => `<figure class="tbw">${cap(b)}<div class="chn"><ol>${b.items.map((x) => `<li><b>${x[0]}</b>${two(x[1], x[2])}</li>`).join('')}</ol>${b.end ? `<p class="chz"><span class="prg" role="img" aria-label="kéo theo">⇒</span><span>${md(b.end)}</span></p>` : ''}</div></figure>`;
 
   const more0 = LX.exMore;
   LX.exMore = (it) => more0(it) + (it.hy ? [].concat(it.hys ? it.hys : [it.hy]).map((r) => LX.hyHTML(r)).join('') : '') + (it.scl ? LX.scl({ items: it.scl }) : '') + (it.tw ? LX.twin(it.tw) : '') + (it.alt ? LX.alt(...it.alt) : '') + (it.clash ? LX.clash(it.clash) : '');
@@ -193,12 +212,13 @@
   LX.W.fit.text = (o) => o.sets.map((x) => x.w.join(' ') + ' ' + x.r.map((r) => `${r.s} ${r.vi} ${(r.say || []).join(' ')}`).join(' ')).join(' ').replace(/[*]|___/g, ' ');
 
   /* ---------- viết, đọc, nghĩa: bật tắt để ra tên quan hệ ---------- */
-  /* o: { title, sub, start, cases: { '++−': { en, vi, note, t } } } */
+  /* o: { title, sub, start, lab: tên các nút gạt, val: ['giống', 'khác'], cases: { '++−': { en, vi, note, t } } } */
   LX.W.look = (el, o) => {
     let on = o.start || '++−';
+    const L = o.lab || TW, V = o.val || ['giống', 'khác'];
     const draw = (focus) => {
       const c = o.cases[on];
-      el.innerHTML = `${head(o)}<div class="lkw"><div class="lkr">${TW.map((t, i) => `<div class="lki" role="group" aria-label="${t}"><span>${t}</span>${['+', '−'].map((v) => `<button type="button" data-i="${i}" data-v="${v}" aria-pressed="${on[i] === v}">${v === '+' ? 'giống' : 'khác'}</button>`).join('')}</div>`).join('')}</div>
+      el.innerHTML = `${head(o)}<div class="lkw${o.lab ? ' lkl' : ''}"><div class="lkr">${L.map((t, i) => `<div class="lki" role="group" aria-label="${t}"><span>${t}</span>${['+', '−'].map((v) => `<button type="button" data-i="${i}" data-v="${v}" aria-pressed="${on[i] === v}">${v === '+' ? V[0] : V[1]}</button>`).join('')}</div>`).join('')}</div>
         <div class="lkz" aria-live="polite"><p class="lvw">${c.en ? `<span lang="en">${c.en}</span>` : c.vi}</p>${c.en ? `<p class="lvv">${c.vi}</p>` : ''}${c.note ? `<p class="wmsg">${md(c.note)}</p>` : ''}</div></div>${c.t ? LX.twin({ ...c.t, f: on }) : ''}`;
       back(el, focus);
     };
@@ -206,6 +226,28 @@
     draw();
   };
   LX.W.look.text = (o) => Object.values(o.cases).map((c) => `${c.en || ''} ${c.vi} ${c.note || ''}`).join(' ').replace(/[*]/g, ' ');
+
+  /* ---------- giả sử một câu đúng hoặc sai, xem câu kia bị kéo theo ra sao ---------- */
+  /* o: { title, sub, sets: [{ n, a: [en, vi], b: [en, vi], two: 1 nếu kéo theo hai chiều, say: [a đúng, a sai, b đúng, b sai] }] } */
+  LX.W.dom = (el, o) => {
+    let i = 0, k = 0;
+    const RES = { y: ['circle-check', 'phải đúng'], n: ['circle-x', 'phải sai'], q: ['circle-help', 'chưa biết'] };
+    const draw = (focus) => {
+      const x = o.sets[i], on = k < 2 ? 0 : 1, val = k % 2 === 0, res = x.two ? (val ? 'y' : 'n') : k === 0 ? 'y' : k === 3 ? 'n' : 'q';
+      const card = (s, j) => `<div class="dmc ${j === on ? 'set ' + (val ? 'y' : 'n') : res}"><div class="dms"><b>${'ab'[j]}</b><div>${two(s[0], s[1])}</div></div>
+        <div class="row" role="group" aria-label="Câu ${'ab'[j]}">${['Giả sử đúng', 'Giả sử sai'].map((t, v) => `<button type="button" class="bt" data-k="${j * 2 + v}" aria-pressed="${k === j * 2 + v}">${t}</button>`).join('')}</div>
+        <p class="dmr">${j === on ? `${ic(val ? 'circle-check' : 'circle-x')}cho là ${val ? 'đúng' : 'sai'}` : ic(RES[res][0]) + RES[res][1]}</p></div>`;
+      el.innerHTML = `${head(o)}<div class="row twc" role="group" aria-label="Chọn cặp câu">${o.sets.map((z, n) => `<button type="button" class="bt" data-i="${n}" aria-pressed="${n === i}">${md(z.n)}</button>`).join('')}</div>
+        <div class="dmw">${card(x.a, 0)}<span class="prg" role="img" aria-label="${x.two ? 'kéo theo hai chiều' : 'kéo theo một chiều'}">${x.two ? '⇔' : '⇒'}</span>${card(x.b, 1)}</div><p class="wmsg" aria-live="polite">${md(x.say[k])}</p>`;
+      back(el, focus);
+    };
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-i], [data-k]'); if (!b) return;
+      if (b.dataset.i) { i = +b.dataset.i; k = 0; draw(`[data-i="${i}"]`); } else { k = +b.dataset.k; draw(`[data-k="${k}"]`); }
+    });
+    draw();
+  };
+  LX.W.dom.text = (o) => o.sets.map((x) => [...x.a, ...x.b, ...x.say].join(' ')).join(' ').replace(/[*]/g, ' ');
 
   /* ---------- cùng câu nói, đổi ngữ cảnh ---------- */
   /* o: { title, sub, items: [{ s, vi, sem: [en, vi], c: [{ n: nhãn, q: [ai, en, vi], p: [en, vi], x: 1 nếu ngoài sách }] }] } */
@@ -251,15 +293,16 @@
   LX.W.level.text = (o) => o.items.map((x) => `${x.w} ${x.f.join(' ')} ${x.lv.map((y) => `${y.s} ${y.vi} ${y.say}`).join(' ')}`).join(' ').replace(/[*]/g, '');
 
   /* ---------- thử tiền giả định: đổi dạng câu, xem cái gì còn đứng vững ---------- */
-  /* o: { title, sub, items: [{ n, inf: [[en, vi, 'loại'], …], f: [[nhãn, en, vi, [1|0|'?', …], lời thêm], …] }] } */
+  /* o: { title, sub, res: ['mất', 'vẫn đứng vững', 'không chắc'], items: [{ n, inf: [[en, vi, 'loại'], …], f: [[nhãn, en, vi, [1|0|'?', …], lời thêm], …] }] } */
   LX.W.forms = (el, o) => {
     let i = 0, k = 0;
+    const W = o.res || ['mất', 'vẫn đứng vững', 'không chắc'];
     const draw = (focus) => {
       const x = o.items[i], f = x.f[k];
       el.innerHTML = `${head(o)}${o.items.length > 1 ? `<div class="row twc" role="group" aria-label="Chọn câu">${o.items.map((z, j) => `<button type="button" class="bt" data-i="${j}" aria-pressed="${j === i}" lang="en">${esc(z.n)}</button>`).join('')}</div>` : ''}
         <div class="row fmt" role="group" aria-label="Chọn dạng câu">${x.f.map((z, j) => `<button type="button" class="bt" data-k="${j}" aria-pressed="${j === k}">${md(z[0])}</button>`).join('')}</div>
         <p class="lvw" lang="en">${md(f[1])}</p><p class="lvv">${md(f[2])}</p>
-        <ul class="fmi" aria-live="polite">${x.inf.map((y, j) => { const v = f[3][j]; return `<li class="${v === 1 ? 'good' : v ? 'may' : 'bad'}">${ic(v === 1 ? 'circle-check' : v ? 'circle-help' : 'circle-x')}<span>${two(y[0], y[1])}<small>${md(y[2])}: ${v === 1 ? 'vẫn đứng vững' : v ? 'không chắc' : 'mất'}</small></span></li>`; }).join('')}</ul>${f[4] ? `<p class="lvn">${md(f[4])}</p>` : ''}`;
+        <ul class="fmi" aria-live="polite">${x.inf.map((y, j) => { const v = f[3][j]; return `<li class="${v === 1 ? 'good' : v ? 'may' : 'bad'}">${ic(v === 1 ? 'circle-check' : v ? 'circle-help' : 'circle-x')}<span>${two(y[0], y[1])}<small>${y[2] ? md(y[2]) + ': ' : ''}${v === 1 ? W[1] : v ? W[2] : W[0]}</small></span></li>`; }).join('')}</ul>${f[4] ? `<p class="lvn">${md(f[4])}</p>` : ''}`;
       back(el, focus);
     };
     el.addEventListener('click', (e) => {
