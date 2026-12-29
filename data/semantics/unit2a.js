@@ -148,7 +148,7 @@
         id: 'e3', no: 3, pg: '19–20', key: 'trang 180–181', type: 'open',
         en: 'How can you distinguish the words in the table from one another, considering their semantic features?', vi: 'Dựa vào nét nghĩa, bạn phân biệt các từ trong bảng trên đây như thế nào? (Bảng ghi từ chỉ anh, chị, em ruột trong tiếng Mã Lai, tiếng Anh, tiếng Việt và tiếng Hán.)',
         items: [
-          { q: 'Tiếng Mã Lai: *sadara*', a: 'một nét nghĩa nổi bật', w: F('+born by the same parents') + '<br>Chỉ cần cùng cha mẹ. Trai hay gái, lớn hay nhỏ đều gọi chung một từ. Chính tả Mã Lai ngày nay là ~saudara~.' },
+          { q: 'Tiếng Mã Lai: *sadara*', a: 'một nét nghĩa nổi bật', w: F('+born by the same parents') + '<br>Chỉ cần cùng cha mẹ. Trai hay gái, lớn hay nhỏ đều gọi chung một từ. Chính tả Mã Lai ngày nay là ~saudara~ ([Wiktionary](https://en.wiktionary.org/wiki/saudara)).' },
           { q: 'Tiếng Anh: *brother*, *sister*', a: 'hai nét', w: F('+born by the same parents', '±male') + '<br>Tiếng Anh buộc phải nói rõ trai hay gái, nhưng không cần nói lớn hay nhỏ.' },
           { q: 'Tiếng Việt: ~anh~, ~chị~, ~em~', a: '~anh~, ~chị~: ba nét; ~em~: hai nét', w: ft(['anh, chị', '+born by the same parents', '±male', '+older'], ['em', '+born by the same parents', '+younger']) + 'Người Việt bắt buộc phân biệt giới tính với người lớn tuổi hơn mình, còn với người nhỏ hơn thì không cần: ~em~ dùng cho cả hai.' },
           { q: 'Tiếng Hán: ~huynh~, ~đệ~, ~tỷ~, ~muội~', a: 'cả bốn từ đều cần ba nét', w: F('+born by the same parents', '±male', '±older') + '<br>Đây là hệ thống tỉ mỉ nhất trong bảng: phải biết cả giới tính lẫn thứ bậc mới chọn đúng từ.' },

@@ -376,3 +376,15 @@ html[data-book='sem'][data-theme='dark'] { --board: #45224c; --board-2: #2e1534;
   .dxr h4 { grid-column: 1 / -1; padding-bottom: .1rem; } .dxr p { border-top: 0; padding-top: 0; }
 }
 .lan { max-width: 34rem; margin: .7rem 0 0; } .lan th { white-space: normal; } @container main (max-width: 40rem) { .lan th, .lan td { padding-inline: .4rem; } }
+
+/* ---------- danh sách Anh – Việt của sách ---------- */
+.wdl { columns: 24rem; column-gap: clamp(1.6rem, 3cqw, 3.4rem); }
+.wdg { margin-bottom: 1.6rem; }
+.wdg h3 { font-size: 1.05rem; color: var(--accent); padding: .2rem 0 .45rem; break-after: avoid; }
+.wdg dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: .1rem 1rem; padding: .42rem 0; border-top: 1px solid var(--line); break-inside: avoid; }
+.wdg dt { font: 700 1.08rem/1.4 var(--serif); overflow-wrap: anywhere; }
+.wdg dd { line-height: 1.45; }
+
+
+/* ---------- bảng ký hiệu: dấu không phải chữ thì phóng to cho dễ nhìn ---------- */
+.syg { font-size: 1.4em; line-height: 1.1; }

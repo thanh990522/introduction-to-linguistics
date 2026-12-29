@@ -57,6 +57,7 @@
         ['*Comparative adverbs*<br>trạng từ so sánh hơn', prl('more efficiently – less efficiently|hiệu quả hơn – kém hiệu quả hơn; faster – more slowly|nhanh hơn – chậm hơn')],
         ['*Prepositions*<br>giới từ', prl('above – below|ở trên – ở dưới; in front of – behind|phía trước – phía sau; over – under|bên trên – bên dưới; before – after|trước khi – sau khi; north of – south of|phía bắc – phía nam; west of – east of|phía tây – phía đông')],
       ] }),
+      tip('**Công tắc** cho lưỡng phân: chỉ có bật hoặc tắt, không bật tức là tắt. **Nhiệt kế** cho có thang độ: giữa nóng và lạnh còn nhiều nấc. **Hai đầu dây** cho nghịch đảo: một sợi dây, người cầm đầu này thì mua, người cầm đầu kia thì bán.', 'Công tắc – nhiệt kế – hai đầu dây'),
       w('flow', {
         title: 'Cặp này trái nghĩa kiểu nào?',
         sub: 'Chọn một cặp từ rồi trả lời từng câu. Thứ tự hỏi do trang web soạn, dựa trên các phép thử của sách.',
@@ -192,6 +193,7 @@
         { w: [['read', 'riːd', 'động từ nguyên mẫu không *to*'.replace('*to*', '<span lang="en">to</span>'), 'the bare infinitive form', 'dạng nguyên mẫu: đọc', 'reed'], ['read', 'red', 'động từ ở quá khứ', 'the past tense form', 'dạng quá khứ: đã đọc', 'red']], f: '+−−' },
       ]),
       tip('**homo-** ‘giống’; **-nym** ‘tên’, **-phone** ‘âm’, **-graph** ‘chữ’. *Homophone*: giống **âm**. *Homograph*: giống **chữ**. *Homonym*: giống cả **tên**, tức là cả hai.', 'Nhớ theo gốc từ'),
+      more('Trong [Hình thái học](#morph-u1-exb-ex10) (tr. 30–31), *homophones* được hiểu rộng hơn: cứ **đọc giống nhau mà khác nghĩa** là gọi như vậy, nên hai từ *bear* viết giống hệt nhau cũng là *homophones*. Ở cuốn này, tên gọi ấy chỉ dành cho những từ đọc giống mà **viết khác**. Khi trả lời, hãy dùng tên gọi theo cuốn đang học.', { title: 'Nếu bạn đã học Hình thái học', src: 'Tô Minh Thanh (2003: 30–31)' }),
 
       h('2.12.2', 'Homophones as a distinct type of homonyms', 'Có nên coi đồng âm dị tự là một loại đồng âm đồng tự?', '74–75'),
       p('The table of plus and minus signs brings five relations together: ‘+’ means the same or nearly the same, ‘−’ means different or opposite.', 'Bảng dấu cộng trừ dưới đây gom năm quan hệ lại: ‘+’ là giống hoặc gần giống, ‘−’ là khác hoặc ngược nhau.'),

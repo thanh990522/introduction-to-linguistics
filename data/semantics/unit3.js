@@ -85,7 +85,7 @@
         ['SENTENCE 2: Mrs Thatcher was deposed by the Monday Club.|câu bị động', 'UTTERANCE: Carol, noon|Carol nói lúc trưa', 'UTTERANCE: Dan, 1 p.m.|Dan nói lúc 1 giờ'],
         ['SENTENCE 3: It was the Monday Club that deposed Mrs Thatcher.|câu chẻ', 'UTTERANCE: Eve, 5 p.m.|Eve nói lúc 5 giờ', 'UTTERANCE: Ann, 6 p.m.|Ann lại nói lúc 6 giờ'],
       ], { cap: 'Cây phả hệ: mệnh đề, câu, phát ngôn', pg: '95' }),
-      more('Sách nêu hai câu đầu; câu thứ ba và tên những người nói là của trang web, để lấp đủ sơ đồ. *Monday Club* là một nhóm gây áp lực gần với Đảng Bảo thủ Anh. Câu này chỉ là ví dụ về ngữ pháp, không phải chuyện có thật: bà Thatcher rời ghế thủ tướng sau cuộc bầu lãnh đạo đảng năm 1990.', { title: 'Về ví dụ này', src: '<a href="https://www.wikipedia.org/wiki/Monday_Club">Wikipedia: Monday Club</a>, <a href="https://www.wikipedia.org/wiki/Resignation_of_Margaret_Thatcher">1990 Conservative leadership election</a>' }),
+      more('Sách nêu hai câu đầu; câu thứ ba và tên những người nói là của trang web, để lấp đủ sơ đồ. *Monday Club* là một nhóm gây áp lực gần với Đảng Bảo thủ Anh. Câu này chỉ là ví dụ về ngữ pháp, không phải chuyện có thật: bà Thatcher rời ghế thủ tướng sau cuộc bầu lãnh đạo đảng năm 1990.', { title: 'Về ví dụ này', src: '<a href="https://en.wikipedia.org/wiki/Monday_Club">Wikipedia: Monday Club</a>, <a href="https://en.wikipedia.org/wiki/1990_Conservative_Party_leadership_election">1990 Conservative Party leadership election</a>' }),
       fix('Sách đánh số hai mục liền nhau cùng là 3.1.3. Mục thứ hai (*Distinction between a proposition, a sentence and an utterance*) phải là **3.1.4**.', '95'),
       ex({
         id: 'q31', title: 'Tự kiểm tra: đếm thử', own: extra, type: 'choice',

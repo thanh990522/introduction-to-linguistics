@@ -16,7 +16,7 @@
  * LX.clash([[từ, nét nghĩa, dịch nét], [từ, nét nghĩa, dịch nét]])   hai nét nghĩa chọi nhau
  * B.chain([[tên, câu, dịch], …], { cap, pg, end })   chuỗi kéo theo
  * Công cụ: hypo (bấm vào sơ đồ), dom (đúng, sai và kéo theo), sift (lọc theo nét nghĩa), ctx (đổi ngữ cảnh), level (ba tầng nghĩa),
- *          forms (thử tiền giả định), fit (ướm từ vào chỗ trống), look (viết, đọc, nghĩa)
+ *          forms (thử tiền giả định), fit (ướm từ vào chỗ trống), look (viết, đọc, nghĩa), wlist (danh sách Anh – Việt)
  * Trong bài tập: it.hy, it.scl, it.dia, it.tw, it.alt, it.clash vẽ thêm hình dưới lời giải.
  */
 (function () {
@@ -319,4 +319,23 @@
 
   /* Nét nghĩa viết liền trong câu: LX.fe('+human', '−male') cho ra dãy nhãn; LX.fe1 cho một nhãn. */
   LX.fe = (...a) => `<span class="fts" lang="en">${a.map((x) => `<span class="ft ${x[0] === '+' ? 'p' : x[0] === '−' ? 'm' : 'z'}">${x}</span>`).join('')}</span>`;
+
+  /* ---------- danh sách Anh – Việt in ở cuối sách: lọc, xếp theo nhóm hoặc theo vần ---------- */
+  LX.W.wlist = (el, o) => {
+    const G = LX.store.words[o.book], key = (x) => x[0].toLowerCase().replace(/[^a-z0-9 ]/g, '');
+    const az = new Map();
+    G.flatMap(([, r]) => r.flatMap(([en, vi]) => en.split(' / ').map((x) => [x, vi]))).sort((a, b) => key(a) < key(b) ? -1 : 1)
+      .forEach((x) => { const c = key(x)[0].toUpperCase(); if (!az.has(c)) az.set(c, []); az.get(c).push(x); });
+    let q = '', by = 'gr';
+    const rows = () => {
+      const f = LX.fold(q.trim()), hit = (by === 'az' ? [...az] : G).map(([t, r]) => [t, r.filter((x) => !f || LX.fold(x.join(' ')).includes(f))]).filter((x) => x[1].length);
+      return `<p class="afn" aria-live="polite">${hit.reduce((n, x) => n + x[1].length, 0)} mục</p><div class="wdl">${hit.map(([t, r]) => `<section class="wdg"><h3>${t}</h3><dl>${r.map((x) => `<div><dt lang="en">${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl></section>`).join('') || '<p>Không có mục nào khớp.</p>'}</div>`;
+    };
+    el.className = 'afx';
+    el.innerHTML = `<div class="row"><label class="afq">${ic('search')}<input type="search" placeholder="Lọc: truth, chan nguy…" aria-label="Lọc danh sách"></label>${[['gr', 'Xếp theo nhóm'], ['az', 'Xếp A–Z']].map((x) => `<button type="button" class="bt" data-by="${x[0]}" aria-pressed="${x[0] === by}">${x[1]}</button>`).join('')}</div><div class="afr">${rows()}</div>`;
+    const upd = () => { el.querySelector('.afr').innerHTML = rows(); };
+    el.querySelector('input').addEventListener('input', (e) => { q = e.target.value; upd(); });
+    el.addEventListener('click', (e) => { const b = e.target.closest('[data-by]'); if (!b) return; by = b.dataset.by; el.querySelectorAll('[data-by]').forEach((x) => x.setAttribute('aria-pressed', x === b)); upd(); });
+  };
+  LX.W.wlist.text = (o) => LX.store.words[o.book].map(([t, r]) => t + ' ' + r.map((x) => x.join(' ')).join(' ')).join(' ');
 })();

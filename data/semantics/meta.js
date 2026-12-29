@@ -36,6 +36,9 @@
       p('Climb the three steps on the board above. The word never changes, but what it tells us does. Those three steps are also the plan of the whole book: first the meaning of **words**, then the meaning of **sentences**, and finally what speakers mean when they actually **say** something to someone.',
         'Hãy bước lên từng bậc trên bảng. Từ vẫn là từ ấy, nhưng điều nó cho ta biết thì khác đi. Ba bậc này cũng là bố cục của cả cuốn sách: trước hết là nghĩa của **từ**, rồi nghĩa của **câu**, và sau cùng là điều người ta muốn nói khi thật sự **nói ra** với một ai đó.'),
 
+      p('The book was written for fourth-year students of the Faculty of English Linguistics and Literature at the University of Social Sciences and Humanities, Ho Chi Minh City. Its preface is dated 14 December 2006.',
+        'Theo lời nói đầu (đề ngày 14-12-2006), giáo trình được soạn cho sinh viên năm thứ tư Khoa Ngữ văn Anh, Trường Đại học Khoa học Xã hội và Nhân văn, Đại học Quốc gia TP. Hồ Chí Minh.', 'iii'),
+
       h('', 'The four sections', 'Bốn phần của sách'),
       cards([
         { href: 'sem-u1-1', ic: 'compass', en: '1. Introduction', vi: 'Dẫn nhập', body: ['What semantics studies, how it differs from pragmatics, and the three levels at which one word can be analysed.', 'Ngữ nghĩa học nghiên cứu gì, khác ngữ dụng học ở đâu, và ba tầng để phân tích nghĩa của một từ.'], ex: 'Tr. 9–11' },
@@ -59,11 +62,12 @@
         ['', '**Bấm thử trên bảng tím.** Mỗi bảng là một công cụ nhỏ: đổi tình huống, bật tắt nét nghĩa, lần theo sơ đồ. Bấm sai không sao cả.'],
         ['', '**Làm bài trước, mở đáp án sau.** Cả 45 bài tập trong sách đều có đáp án in ở cuối sách; trang này đưa lại từng câu kèm lời giải bằng tiếng Việt.'],
         ['', '**Chỗ đáp án còn bàn được thì trang này nói rõ.** Nghĩa không phải lúc nào cũng có ranh giới sắc nét; khi có cách trả lời khác cũng hợp lý, bạn sẽ thấy ghi chú ngay dưới đáp án của sách.'],
-        ['', '**Ôn bằng thẻ ghi nhớ.** Mọi thuật ngữ nằm ở [Bảng thuật ngữ](#sem-terms) và [Thẻ ghi nhớ](#sem-cards).'],
+        ['', '**Ôn cả cuốn trên một trang.** [Tổng kết cả sách](#sem-sum) gom sơ đồ, bảng so sánh, mọi phép thử và hai mươi lăm câu ôn.'],
+        ['', '**Tra và thuộc từ.** [Bảng thuật ngữ](#sem-terms) có giải thích và ví dụ, [Thẻ ghi nhớ](#sem-cards) để tự kiểm tra, [Danh sách Anh – Việt](#sem-words) đủ mọi từ sách đã dịch, [Bảng ký hiệu](#sem-sym) giải nghĩa từng dấu.'],
       ),
       h('', 'What to read first', 'Nên học gì trước'),
-      p('You do not need the other two books to begin. Two places lean on them: homonymy and ambiguity use tree diagrams from [English Syntax](#syntax), and semantic features come back when English Morphology discusses words that share a form.',
-        'Bạn có thể bắt đầu ngay, không cần học hai cuốn kia trước. Chỉ có hai chỗ dựa vào chúng: phần mơ hồ về cấu trúc dùng sơ đồ cây của [Cú pháp học](#syntax), và phần đồng âm gặp lại các ví dụ ở [Hình thái học](#morph).'),
+      p('You can begin right away, without the other two books. Only two places lean on them: structural ambiguity uses the tree diagrams of [English Syntax](#syntax), and homonymy meets again some examples from [English Morphology](#morph-u1-exb-ex10).',
+        'Bạn có thể bắt đầu ngay, không cần học hai cuốn kia trước. Chỉ có hai chỗ dựa vào chúng: phần mơ hồ về cấu trúc dùng sơ đồ cây của [Cú pháp học](#syntax), và phần đồng âm gặp lại vài ví dụ ở [Hình thái học](#morph-u1-exb-ex10).'),
     ],
   });
 })();
