@@ -10,9 +10,13 @@
  * B.ref([{ en, vi, l, r, note }, …])   mũi tên từ biểu thức (l) tới vật được nói tới (r)
  * B.scl({ cap, pg, l, r, items: [[từ, nghĩa], …] })             thang độ
  *     trong hàng của sift: '+' có, '−' không, '±' cả hai đều được, '0' không có và không cần ghi ra
+ * B.twin([{ w: [[từ, phiên âm, từ loại, nghĩa en, nghĩa vi, chữ để máy đọc | 0], …], f: '++−' }, …])   cặp từ: viết, đọc, nghĩa giống (+) hay khác (−)
+ * B.pol([{ w: [từ, phiên âm], core: [en, vi], m: [[nghĩa en, nghĩa vi, ví dụ, dịch], …] }, …])   một từ nhiều nghĩa, nối bằng điểm chung
+ * LX.alt([en, vi, lời thêm], …)   các cách hiểu của một câu, đặt cạnh nhau
+ * LX.clash([[từ, nét nghĩa, dịch nét], [từ, nét nghĩa, dịch nét]])   hai nét nghĩa chọi nhau
  * Công cụ: hypo (bấm vào sơ đồ), sift (lọc theo nét nghĩa), ctx (đổi ngữ cảnh), level (ba tầng nghĩa),
- *          forms (thử tiền giả định)
- * Trong bài tập: it.hy, it.scl, it.dia vẽ thêm hình dưới lời giải.
+ *          forms (thử tiền giả định), fit (ướm từ vào chỗ trống), look (viết, đọc, nghĩa)
+ * Trong bài tập: it.hy, it.scl, it.dia, it.tw, it.alt, it.clash vẽ thêm hình dưới lời giải.
  */
 (function () {
   const LX = window.LX, { md, ic, esc, R, B } = LX;
@@ -27,7 +31,8 @@
   const own = (n) => Array.isArray(n) ? n[0] : n, kids = (n) => Array.isArray(n) ? n.slice(1) : [];
   const hyLab = (s) => { const [en, vi] = s.split('|'); return /^\s*[?φ]\s*$/.test(en) ? `<span class="gap">?</span>${vi ? `<span class="vi">${md(vi)}</span>` : ''}` : two(en, vi); };
   const hyn = (n, at, btn) => {
-    const k = kids(n), t = btn ? 'button' : 'div';
+    const k = kids(n); if (/^…/.test(own(n))) btn = 0;
+    const t = btn ? 'button' : 'div';
     return `<li class="hyn"><${t} class="hyl${/^[?φ]/.test(own(n)) ? ' hole' : ''}"${btn ? ` type="button" data-at="${at}"` : ''}>${hyLab(own(n))}</${t}>${k.length ? `<ul class="hyk">${k.map((x, i) => hyn(x, at + '.' + i, btn)).join('')}</ul>` : ''}</li>`;
   };
   LX.hyHTML = (root, btn) => `<div class="hyw"><ul class="hy">${hyn(root, '0', btn)}</ul></div>`;
@@ -51,16 +56,16 @@
     let at = '0';
     const find = (p) => p.split('.').slice(1).reduce((n, i) => kids(n)[+i], o.root);
     const nm = (n) => { const [en, vi] = own(n).split('|'); return /^[?φ]/.test(en) ? '<em lang="en">?</em>' : `<em lang="en">${en}</em>${vi ? ` (${vi})` : ''}`; };
-    const list = (a) => a.map(nm).join(', ');
+    const list = (a) => a.filter((x) => !/^…/.test(own(x))).map(nm).join(', ');
     const draw = (focus) => {
       const n = find(at), parts = at.split('.'), up = parts.slice(1).map((_, i) => find(parts.slice(0, parts.length - 1 - i).join('.')));
       const sib = parts.length > 1 ? kids(up[0]).filter((x) => x !== n) : [], k = kids(n);
       const kind = o.verb ? 'một cách' : o.adj ? 'một sắc độ của' : 'một loại';
-      el.innerHTML = head(o) + LX.hyHTML(o.root, true) + `<div class="hys" aria-live="polite">
+      el.innerHTML = head(o) + `<div class="hyx">${LX.hyHTML(o.root, true)}<div class="hys" aria-live="polite">
         <p class="hyb"><b lang="en">${own(n).split('|')[0]}</b>${own(n).split('|')[1] ? ` <span>${own(n).split('|')[1]}</span>` : ''}</p>
         <ul>${up.length ? `<li>Là <b>hạ danh</b> của ${list(up)}${up.length > 1 ? `; hạ danh <b>trực tiếp</b> của ${nm(up[0])}` : ''}. Đọc: ${nm(n)} là ${kind} ${nm(up[0])}.</li>` : '<li>Đứng cao nhất trong sơ đồ này, không là hạ danh của từ nào ở đây.</li>'}
         ${k.length ? `<li>Là <b>thượng danh</b> của ${list(k)}.</li>` : '<li>Không có hạ danh nào trong sơ đồ này.</li>'}
-        ${sib.length ? `<li>Cùng cấp với ${list(sib)}.</li>` : ''}</ul></div>`;
+        ${sib.length ? `<li>Cùng cấp với ${list(sib)}.</li>` : ''}</ul></div></div>`;
       el.querySelectorAll('.hyl').forEach((b) => {
         const a = b.dataset.at;
         b.setAttribute('aria-pressed', a === at);
@@ -108,8 +113,33 @@
     return `<div class="rfi">${x.en || x.vi ? `<h4>${two(x.en, x.vi)}</h4>` : ''}<div class="rfg">${col(x.l, 'rl')}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${x.l.map((_, i) => x.r.map((_, j) => `<path d="M0 ${y(x.l, i)}L100 ${y(x.r, j)}"/>`).join('')).join('')}</svg>${col(x.r, 'rr')}</div>${x.note ? `<p class="vi">${md(x.note)}</p>` : ''}</div>`;
   }).join('')}</div></figure>`;
 
+  /* ---------- cặp từ: viết, đọc, nghĩa giống hay khác ---------- */
+  const TW = ['viết', 'đọc', 'nghĩa'];
+  LX.twin = (t) => {
+    const mid = t.f ? `<ul class="tpm">${[...t.f].map((c, i) => `<li class="${c === '+' ? 'y' : 'n'}"><b aria-hidden="true">${c === '+' ? '=' : '≠'}</b>${TW[i]} ${c === '+' ? 'giống' : 'khác'}</li>`).join('')}</ul>` : '';
+    const say = (x) => x[5] === 0 ? '' : LX.say(x[5] || x[0].replace(/<sub>.*?<\/sub>|<[^>]+>/g, ''));
+    const box = (x) => `<div class="tpb"><p class="tpt"><b lang="en">${md(x[0])}</b>${x[1] ? md(`{/${x[1]}/}`) : ''}${say(x)}</p>${x[2] ? `<p class="tpc">${x[2]}</p>` : ''}${two(x[3], x[4])}</div>`;
+    return `<div class="tpw${t.w.length > 2 ? ' tp3' : ''}">${t.w.length === 2 ? box(t.w[0]) + mid + box(t.w[1]) : mid + t.w.map(box).join('')}</div>`;
+  };
+  B.twin = (list, o) => ({ k: 'twin', list, ...o });
+  R.twin = (b) => `<figure class="tbw">${cap(b)}<div class="tps">${b.list.map(LX.twin).join('')}</div></figure>`;
+
+  /* ---------- một từ nhiều nghĩa ---------- */
+  B.pol = (list, o) => ({ k: 'pol', list, ...o });
+  R.pol = (b) => `<figure class="tbw">${cap(b)}${b.list.map((x) => `<div class="plw"><p class="plh"><b lang="en">${x.w[0]}</b>${x.w[1] ? md(`{/${x.w[1]}/}`) : ''}${LX.say(x.w[0])}</p><ul class="plm">${x.m.map((m) => `<li>${two(m[0], m[1])}${m[2] ? `<p class="plx">${two(m[2], m[3])}</p>` : ''}</li>`).join('')}</ul><p class="plc"><b lang="en">${x.core[0]}</b> <span>${md(x.core[1])}</span></p></div>`).join('')}</figure>`;
+
+  /* ---------- các cách hiểu của một câu ---------- */
+  LX.alt = (...a) => `<div class="alw">${a.map((x, i) => `<div class="alb"><b class="aln">Nghĩa ${i + 1}</b>${two(x[0], x[1])}${x[2] ? `<p class="als">${md(x[2])}</p>` : ''}</div>`).join('')}</div>`;
+  B.alt = (list, o) => ({ k: 'alt', list, ...o });
+  R.alt = (b) => `<figure class="tbw">${cap(b)}${b.list.map((x) => `${x.s ? LX.qs(x.s[0], x.s[1]) : ''}${LX.alt(...x.a)}`).join('')}</figure>`;
+
+  /* ---------- hai nét nghĩa chọi nhau ---------- */
+  LX.clash = (c) => `<div class="clw">${c.map((x) => `<div class="clb"><b lang="en">${md(x[0])}</b><span class="clf" lang="en">[${x[1]}]</span>${x[2] ? `<span class="vi">${md(x[2])}</span>` : ''}</div>`).join('<i class="clx" aria-label="chọi với">≠</i>')}</div>`;
+  B.clash = (list, o) => ({ k: 'clash', list, ...o });
+  R.clash = (b) => `<figure class="tbw">${cap(b)}${b.list.map((x) => `<div class="clr">${LX.qs(x.s[0], x.s[1])}${LX.clash(x.c)}${x.note ? `<p class="vi">${md(x.note)}</p>` : ''}</div>`).join('')}</figure>`;
+
   const more0 = LX.exMore;
-  LX.exMore = (it) => more0(it) + (it.hy ? [].concat(it.hys ? it.hys : [it.hy]).map((r) => LX.hyHTML(r)).join('') : '') + (it.scl ? LX.scl({ items: it.scl }) : '');
+  LX.exMore = (it) => more0(it) + (it.hy ? [].concat(it.hys ? it.hys : [it.hy]).map((r) => LX.hyHTML(r)).join('') : '') + (it.scl ? LX.scl({ items: it.scl }) : '') + (it.tw ? LX.twin(it.tw) : '') + (it.alt ? LX.alt(...it.alt) : '') + (it.clash ? LX.clash(it.clash) : '');
 
   /* ---------- lọc từ theo nét nghĩa ---------- */
   /* o: { title, sub, feats: [[tên, nghĩa], …], rows: [[từ, nghĩa, '+−0…'], …], say(bật, khớp) → câu bình } */
@@ -134,6 +164,45 @@
     draw();
   };
   LX.W.sift.text = (o) => o.feats.map((f) => f[0] + ' ' + f[1]).join(' ') + ' ' + o.rows.map((r) => r[0] + ' ' + r[1]).join(' ');
+
+  /* ---------- ướm từ vào chỗ trống ---------- */
+  /* o: { title, sub, sets: [{ w: [từ…], r: [{ s: 'câu có ___', vi, ok: [1|0|null…], say: [lời bình cho từng từ] }] }] } */
+  LX.W.fit = (el, o) => {
+    let i = 0, j = 0, k = -1;
+    const draw = (focus) => {
+      const x = o.sets[i], r = x.r[j], v = k < 0 ? '' : r.ok[k] === null ? 'may' : r.ok[k] ? 'yes' : 'no';
+      const [a, z] = md(r.s).split('___');
+      el.innerHTML = `${head(o)}${o.sets.length > 1 ? `<div class="row twc" role="group" aria-label="Chọn nhóm từ">${o.sets.map((y, n) => `<button type="button" class="bt" data-i="${n}" aria-pressed="${n === i}" lang="en">${y.w.join(' · ')}</button>`).join('')}</div>` : ''}
+        <p class="lvw" lang="en">${a}<span class="fib ${v}">${k < 0 ? '?' : x.w[k]}</span>${z}</p><p class="lvv">${md(r.vi)}</p>
+        <div class="row fiw" role="group" aria-label="Ướm từ vào chỗ trống">${x.w.map((y, n) => `<button type="button" class="bt" data-k="${n}" aria-pressed="${n === k}" lang="en">${y}</button>`).join('')}</div>
+        <p class="wmsg" aria-live="polite">${k < 0 ? 'Bấm một từ để ướm thử vào chỗ trống.' : `<b>${v === 'yes' ? 'Dùng được.' : v === 'no' ? 'Không dùng.' : 'Sách không bàn tới.'}</b> ${md((r.say || [])[k] || '')}`}</p>
+        <div class="row">${x.r.length > 1 ? `<button type="button" class="bt" data-g="prev">${ic('arrow-left')}Câu trước</button><span class="fin">${j + 1}/${x.r.length}</span><button type="button" class="bt" data-g="next">Câu sau${ic('arrow-right')}</button>` : ''}</div>`;
+      back(el, focus);
+    };
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-i], [data-k], [data-g]'); if (!b) return;
+      if (b.dataset.i) { i = +b.dataset.i; j = 0; k = -1; draw(`[data-i="${i}"]`); }
+      else if (b.dataset.k) { k = +b.dataset.k; draw(`[data-k="${k}"]`); }
+      else { const n = o.sets[i].r.length; j = (j + (b.dataset.g === 'next' ? 1 : n - 1)) % n; k = -1; draw(`[data-g="${b.dataset.g}"]`); }
+    });
+    draw();
+  };
+  LX.W.fit.text = (o) => o.sets.map((x) => x.w.join(' ') + ' ' + x.r.map((r) => `${r.s} ${r.vi} ${(r.say || []).join(' ')}`).join(' ')).join(' ').replace(/[*]|___/g, ' ');
+
+  /* ---------- viết, đọc, nghĩa: bật tắt để ra tên quan hệ ---------- */
+  /* o: { title, sub, start, cases: { '++−': { en, vi, note, t } } } */
+  LX.W.look = (el, o) => {
+    let on = o.start || '++−';
+    const draw = (focus) => {
+      const c = o.cases[on];
+      el.innerHTML = `${head(o)}<div class="lkw"><div class="lkr">${TW.map((t, i) => `<div class="lki" role="group" aria-label="${t}"><span>${t}</span>${['+', '−'].map((v) => `<button type="button" data-i="${i}" data-v="${v}" aria-pressed="${on[i] === v}">${v === '+' ? 'giống' : 'khác'}</button>`).join('')}</div>`).join('')}</div>
+        <div class="lkz" aria-live="polite"><p class="lvw">${c.en ? `<span lang="en">${c.en}</span>` : c.vi}</p>${c.en ? `<p class="lvv">${c.vi}</p>` : ''}${c.note ? `<p class="wmsg">${md(c.note)}</p>` : ''}</div></div>${c.t ? LX.twin({ ...c.t, f: on }) : ''}`;
+      back(el, focus);
+    };
+    el.addEventListener('click', (e) => { const b = e.target.closest('.lki [data-i]'); if (!b) return; const i = +b.dataset.i; on = on.slice(0, i) + b.dataset.v + on.slice(i + 1); draw(`[data-i="${i}"][data-v="${b.dataset.v}"]`); });
+    draw();
+  };
+  LX.W.look.text = (o) => Object.values(o.cases).map((c) => `${c.en || ''} ${c.vi} ${c.note || ''}`).join(' ').replace(/[*]/g, ' ');
 
   /* ---------- cùng câu nói, đổi ngữ cảnh ---------- */
   /* o: { title, sub, items: [{ s, vi, sem: [en, vi], c: [{ n: nhãn, q: [ai, en, vi], p: [en, vi], x: 1 nếu ngoài sách }] }] } */

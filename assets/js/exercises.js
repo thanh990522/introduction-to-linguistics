@@ -28,14 +28,14 @@
   const answerHTML = (it, b) => {
     const t = typeOf(it, b);
     if (it.sol) return md(it.sol);
-    if (t === 'choice') return okList(it).map((j) => md((it.o || b.opts)[j])).join(' / ');
+    if (t === 'choice') return okList(it).map((j) => md((it.o || b.opts)[j].replace(/<small>(.*?)<\/small>/, ' ($1)'))).join(' / ');
     if (t === 'pick') return `<em lang="en">${it.pc[it.a]}</em>`;
     if (t === 'text') return `<em lang="en">${String(it.a).split('|').slice(0, it.all ? 99 : 1).join(' / ')}</em>`;
     return md(it.a);
   };
   const control = (it, b, i) => {
     const t = typeOf(it, b);
-    if (t === 'choice') return `<div class="ops" role="group" aria-label="Chọn đáp án câu ${i + 1}">${(it.o || b.opts).map((o, j) => `<button type="button" class="op" data-v="${j}">${md(o)}</button>`).join('')}</div>`;
+    if (t === 'choice') return `<div class="ops${(it.o || b.opts).some((o) => /<small>/.test(o) && o.split('<small>')[0].length > 26) ? ' opl' : ''}" role="group" aria-label="Chọn đáp án câu ${i + 1}">${(it.o || b.opts).map((o, j) => `<button type="button" class="op" data-v="${j}">${md(o)}</button>`).join('')}</div>`;
     if (t === 'pick') return `<div class="ops pick" role="group" aria-label="Bấm vào phần đúng, câu ${i + 1}">${it.pc.map((o, j) => `<button type="button" class="op" data-v="${j}" lang="en">${o}</button>`).join('')}</div>`;
     if (t === 'text') return `<div class="inp"><input type="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Trả lời câu ${i + 1}" ${it.ph ? `placeholder="${LX.esc(it.ph)}"` : ''}><button type="button" class="bt chk">Kiểm tra</button><button type="button" class="bt see">Đáp án</button></div>`;
     return `<button type="button" class="bt see">${ic('eye')}Xem đáp án</button>`;
