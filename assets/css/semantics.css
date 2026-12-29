@@ -107,6 +107,7 @@ html[data-book='sem'][data-theme='dark'] { --board: #45224c; --board-2: #2e1534;
 /* các cách hiểu của một câu */
 .alw { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .7rem; margin-top: .6rem; }
 .alb { position: relative; border: 2px dashed var(--accent); border-radius: 12px; padding: .65rem .95rem .75rem; line-height: 1.4; background: var(--page); } .alb > .en, .alb > .vi { display: block; } .alb > .vi { color: var(--ink-2); }
+.alw + .qs { margin-top: 1.3rem; }
 .aln { display: block; font-size: .85rem; color: var(--accent); margin-bottom: .1rem; }
 .als { margin-top: .4rem; padding-top: .4rem; border-top: 1px solid var(--line); font-size: .95rem; }
 

@@ -27,6 +27,9 @@
   /** Nạp lại nội dung công cụ mà không làm mất vị trí con trỏ bàn phím. */
   const back = (el, sel) => { const f = sel && el.querySelector(sel); if (f) f.focus({ preventScroll: true }); };
 
+  /* nhãn cây chỉ sách Ngữ nghĩa học dùng */
+  LX.LAB.AdjP = ['adjectival phrase', 'cụm tính ngữ']; LX.ANN['mono-trans'] = 'ngoại động từ đơn';
+
   /* ---------- sơ đồ bao nghĩa ---------- */
   const own = (n) => Array.isArray(n) ? n[0] : n, kids = (n) => Array.isArray(n) ? n.slice(1) : [];
   const hyLab = (s) => { const [en, vi] = s.split('|'); return /^\s*[?φ]\s*$/.test(en) ? `<span class="gap">?</span>${vi ? `<span class="vi">${md(vi)}</span>` : ''}` : two(en, vi); };
