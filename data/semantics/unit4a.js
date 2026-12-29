@@ -283,7 +283,49 @@
   });
 
   /* =============== 4.1 bài tập =============== */
-  const K = (n, en, a, vi, why) => ({ n, q: Q(`‘${en}’`, ''), a, w: `${vi}<br>${why}` });
+  /* bản dịch 39 câu hỏi của Exercise 34 (khoá = số câu trong sách, không có câu 15) */
+  const V34 = {
+    1: 'Xin lỗi, lúc này tôi chưa tìm ra cuốn sách của bạn.',
+    2: 'Nhân sinh nhật bạn tôi, tôi định mua tặng bạn ấy một chiếc bình mới.',
+    3: 'Kỳ thi không khó lắm.',
+    4: 'Cô ấy không hài lòng với khoá hoá học đang theo.',
+    5: 'Chúng tôi chưa có tin tức gì của Barbara.',
+    6: 'Hồi đó họ giàu.',
+    7: 'Bạn thôi chơi với con mèo được không?',
+    8: 'Cô ấy không biết là con trai mình bị tai nạn.',
+    9: 'Vụ nổ lớn đến mức cách mấy dặm vẫn nghe thấy.',
+    10: 'Ước gì tôi đã không đặt vé.',
+    11: 'Có khi Tom tìm thấy cái bánh sô-cô-la trong bếp.',
+    12: 'Bạn sẽ kinh ngạc khi nhìn thấy cảnh ấy.',
+    13: 'Xin lỗi, tôi đang vội nên chưa trả lời câu hỏi của bạn ngay được.',
+    14: 'Cô ấy không ngờ chuyện đó lại làm mình đau đến thế.',
+    16: 'Bạn chở tôi ra sân bay được không?',
+    17: 'Chúng tôi mất hai ngày đi tàu hoả từ Hà Nội về.',
+    18: 'Trời sẽ còn mưa lâu.',
+    19: 'Tôi sắp thi cuối khoá môn Ngữ nghĩa học.',
+    20: 'Chúng tôi sắp trở thành giáo viên tiếng Anh.',
+    21: 'Tôi nghĩ mình sẽ đậu kỳ thi.',
+    22: 'Tôi hy vọng có kết quả tốt trong kỳ thi này.',
+    23: 'Nếu không nhờ bạn động viên, chúng tôi đã bỏ cuộc.',
+    24: 'Lần trước bài luận của tôi được điểm xuất sắc.',
+    25: 'Thứ Hai tôi lỡ giờ học vì ngủ quên.',
+    26: 'Chị tôi sắp tốt nghiệp đại học.',
+    27: 'Tôi được điểm cao trong kỳ thi môn Văn học Mỹ.',
+    28: 'Tôi sắp có một cuốn ngữ pháp mới.',
+    29: 'Bạn bỏ nghề dạy từ khi nào?',
+    30: 'Anh thôi đánh vợ từ bao giờ?',
+    31: 'Fred nói tiếp/không nói tiếp.',
+    32: 'Tôi đã dọn/chưa dọn phòng.',
+    33: 'Nó đã giết/không giết con chim.',
+    34: 'John lo lắng chuyện gì vậy?',
+    35: 'Bill uống thêm một ly bia nữa.',
+    36: 'Đọc xong cuốn tiểu thuyết thì bạn cho tôi mượn được không?',
+    37: 'Tôi không đoán được khi nào mưa tạnh.',
+    38: 'Làm ơn dẫn tôi đi xem xiếc lần nữa.',
+    39: 'Anh ấy giả vờ thích món quà.',
+    40: 'Giá mà bạn nhận lời đề nghị của anh ấy.',
+  };
+  const K = (n, en, a, vi, why) => ({ n, q: Q(`‘${en}’`, V34[n]), a, w: `${vi}<br>${why}` });
   page({
     id: 'u4-4', nav: '4.1 (d) Bài tập 34–35', short: 'Bài tập 34–35', en: 'Exercises on presupposition', vi: 'Bài tập về tiền giả định', pg: '122–128',
     blocks: [

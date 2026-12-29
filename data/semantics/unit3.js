@@ -285,14 +285,14 @@
         { cap: 'Kéo theo mạnh hơn tiền giả định', pg: '104', saidL: 'Shirley ngầm coi là đúng (tiền giả định)', said: ['George got Mary pregnant.', 'George đã làm Mary có thai.'], meantL: 'Lời của Jean kéo theo', meant: ['George didn’t get Mary pregnant.', 'George không làm Mary có thai.'], note: 'Hai điều này trái ngược nhau, và điều được kéo theo thắng. Theo Yule, *entailment* là hệ quả tất yếu của điều được nói ra, nên mạnh hơn *presupposition*, vốn chỉ là một giả định có từ trước. Tiền giả định là đề tài của [mục 4.1](#sem-u4-1).' }),
 
       h('3.4.2', 'Two characteristics', 'Hai đặc điểm', '105'),
-      h3('Entailment applies cumulatively', 'Quan hệ kéo theo cộng dồn'),
+      h3('', 'Entailment applies cumulatively', 'Quan hệ kéo theo cộng dồn'),
       p('If X entails Y, and Y entails Z, then X entails Z.', 'Nếu X kéo theo Y, và Y kéo theo Z, thì X kéo theo Z.'),
       chain([
         ['X', 'Some **boys ran** down the street.', 'Mấy cậu con trai chạy dọc phố.'],
         ['Y', 'Some **kids ran** down the street.', 'Mấy đứa trẻ chạy dọc phố.'],
         ['Z', 'Some **kids went** down the street.', 'Mấy đứa trẻ đi dọc phố.'],
       ], { cap: 'Mỗi bước thay một từ bằng thượng danh của nó', pg: '105', end: 'Vậy **X kéo theo Z**. *Boys* là hạ danh của *kids*; *ran* là hạ danh của *went*.' }),
-      h3('Hyponymy involves entailment', 'Quan hệ bao nghĩa dẫn tới quan hệ kéo theo'),
+      h3('', 'Hyponymy involves entailment', 'Quan hệ bao nghĩa dẫn tới quan hệ kéo theo'),
       prs([
         ['This is a **tulip**.', 'Đây là hoa tulip.', '⇒', 'This is a **flower**.', 'Đây là hoa.'],
         ['This is **scarlet**.', 'Cái này màu đỏ tươi.', '⇒', 'This is **red**.', 'Cái này màu đỏ.'],

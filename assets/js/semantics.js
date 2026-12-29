@@ -89,7 +89,7 @@
   /* câu tiếng Anh kèm bản dịch, dùng làm đề bài */
   LX.qs = (en, vi) => `<div class="qs">${two(en, vi)}</div>`;
   LX.dia = (...ls) => `<div class="dia">${bub(ls)}</div>`;
-  const sm = (b) => b.said || b.meant ? `<div class="dis">${b.said ? `<div class="sd"><b>${b.saidL || 'Nói ra'}</b>${two(b.said[0], b.said[1])}</div>` : ''}${b.meant ? `<div class="mt"><b>${b.meantL || 'Muốn nói'}</b>${two(b.meant[0], b.meant[1])}</div>` : ''}</div>` : '';
+  const sm = (b) => b.said || b.meant ? `<div class="dis">${b.said ? `<div class="sd"><b>${md(b.saidL || 'Nói ra')}</b>${two(b.said[0], b.said[1])}</div>` : ''}${b.meant ? `<div class="mt"><b>${md(b.meantL || 'Muốn nói')}</b>${two(b.meant[0], b.meant[1])}</div>` : ''}</div>` : '';
   B.dia = (lines, o) => ({ k: 'dia', lines, ...o });
   R.dia = (b) => `<figure class="tbw diaf">${cap(b)}<div class="dia">${bub(b.lines)}</div>${sm(b)}${b.note ? `<div class="din">${md(b.note)}</div>` : ''}</figure>`;
 
@@ -117,6 +117,10 @@
   });
   const reveal = (x) => { x.classList.add('open'); ['role', 'aria-label'].forEach((a) => x.removeAttribute(a)); };
   document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.cov .prb:not(.open)')) { e.preventDefault(); reveal(e.target); } });
+
+  /* ---------- khung bao: tên lớn bao các tên nhỏ ---------- */
+  /* rows: [tên en, vi, [en, vi], [en, vi], …] */
+  B.nst = (rows) => B.html(`<div class="nst">${rows.map((r) => `<div><h4><span class="en" lang="en">${r[0]}</span><span class="vi">${r[1]}</span></h4><ul>${r.slice(2).map((x) => `<li><span class="en" lang="en">${x[0]}</span><span class="vi">${x[1]}</span></li>`).join('')}</ul></div>`).join('')}</div>`);
 
   /* ---------- thang độ ---------- */
   LX.scl = (b) => `<div class="scl">${b.l ? `<p class="sce">${two(b.l[0], b.l[1])}</p>` : ''}<ol class="sci">${b.items.map((x) => `<li${x[2] ? ` class="${x[2]}"` : ''}><i aria-hidden="true"></i>${two(x[0], x[1])}</li>`).join('')}</ol>${b.r ? `<p class="sce r">${two(b.r[0], b.r[1])}</p>` : ''}</div>`;

@@ -1,6 +1,6 @@
 /* Section 2: Word meaning (5). Mục 2.9 Hyponymy và 2.10 Synonymy (tr. 57–67), bài tập 9–12 */
 (function () {
-  const { p, lead, h, h3, cards, tip, more, fix, ul, tb, q, w, sum, eq, ex, hy, voc, html } = LX.B;
+  const { p, lead, h, h3, cards, tip, more, fix, ul, tb, q, w, sum, eq, ex, hy, voc, html, nst } = LX.B;
   const page = (o) => LX.page('sem', { unit: 'u2', crumb: 'Section 2. Nghĩa của từ', ...o });
   const Q = LX.qs, E = '…|còn nữa';
   const ENTITY = ['physical entity|thực thể vật chất', 'plant|thực vật',
@@ -9,7 +9,6 @@
       'insect|côn trùng', 'bug|bọ', 'reptile|bò sát',
       ['mammal|thú', 'human|con người', ['animal (beast)|con vật', 'dog|chó', 'cat|mèo', 'cow|bò', E]], E],
     'rock|đá'];
-  const nst = (rows) => html(`<div class="nst">${rows.map((r) => `<div><h4><span class="en" lang="en">${r[0]}</span><span class="vi">${r[1]}</span></h4><ul>${r.slice(2).map((x) => `<li><span class="en" lang="en">${x[0]}</span><span class="vi">${x[1]}</span></li>`).join('')}</ul></div>`).join('')}</div>`);
 
   /* =============== 2.9 =============== */
   page({
