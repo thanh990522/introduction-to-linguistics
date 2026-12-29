@@ -286,7 +286,7 @@ html[data-book='sem'][data-theme='dark'] { --board: #45224c; --board-2: #2e1534;
 @container main (max-width: 26rem) { .ops:has(.op:nth-child(6):last-child > small) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container main (max-width: 42rem) { .ops:has(.op:nth-child(8) > small) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ops.opl:has(.op > small) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); max-width: 56rem; }
-.op > small { display: block; font-size: .9rem; line-height: 1.25; }
+.op > small { display: block; font-size: .9rem; line-height: 1.25; font-weight: 500; }
 .op > em + small { margin-top: .05rem; }
 
 /* ---------- công cụ ---------- */
@@ -334,7 +334,7 @@ html[data-book='sem'][data-theme='dark'] { --board: #45224c; --board-2: #2e1534;
 .lvs .en { display: block; font-weight: 700; font-size: 1.2rem; } .lvs .vi { display: block; color: var(--chalk-2); }
 .lvs [aria-pressed='true'] { background: rgb(255 255 255 / .18); border-color: var(--t-b); } .lvs [aria-pressed='true'] b { background: var(--t-b); color: var(--t-ink); }
 .lvx { display: grid; gap: .6rem; justify-items: start; }
-.lvw { font: 700 clamp(1.5rem, 1.1rem + 1.5vw, 2.3rem)/1.25 var(--serif); text-wrap: balance; } .lvw em { font-style: normal; color: var(--t-b); }
+.lvw { font: 700 clamp(1.5rem, 1.1rem + 1.5vw, 2.3rem)/1.25 var(--serif); text-wrap: balance; } .lvw em, .lvw strong { font-style: normal; color: var(--t-b); } .lvw em em, .lvw strong em { font-style: italic; }
 .lvv { color: var(--chalk-2); margin-top: -.35rem; }
 .ft.dim { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .4); opacity: .75; }
 .lvn { max-width: 60ch; }
@@ -359,3 +359,20 @@ html[data-book='sem'][data-theme='dark'] { --board: #45224c; --board-2: #2e1534;
 .lip dt { padding-right: 1.6rem; } .lip dt .en { display: block; font: 700 1.08em/1.3 var(--serif); } .lip dt small { color: var(--ink-2); font-size: .92em; }
 .lip dd .en { display: block; font-size: 1.08em; line-height: 1.45; } .lip dd .vi { display: block; color: var(--ink-2); }
 @container main (max-width: 40rem) { .lip { grid-template-columns: minmax(0, 1fr); } .lip dt { padding-bottom: 0; } .lip dd { border-top: 0; padding-top: .1rem; } }
+
+/* ---------- trực chỉ: lấy người nói làm mốc, trong vòng là gần, ngoài vòng là xa ---------- */
+.dxf { container: dxf / inline-size; }
+.dxg { display: grid; grid-template-columns: 8.5rem 7.5rem minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.2rem; padding: 1rem 1.4rem 1.1rem 0; border-radius: 12px; overflow: hidden;
+  background: radial-gradient(circle at 4.6rem 50%, var(--panel-2) 0 calc(50cqw + 3.9rem), var(--panel) calc(50cqw + 3.9rem + 1px)); }
+.dxo { grid-row: 1 / span var(--n); display: grid; align-content: center; justify-items: center; gap: .15rem; text-align: center; line-height: 1.3; }
+.dxo .ic { width: 2.6rem; height: 2.6rem; padding: .55rem; box-sizing: content-box; border-radius: 50%; background: var(--accent); color: var(--page); margin-bottom: .35rem; } .dxo span { color: var(--ink-2); font-size: .95rem; }
+.dxh { line-height: 1.3; padding-bottom: .6rem; } .dxh .en { display: block; font: 700 1.2rem/1.3 var(--serif); } .dxh .vi { color: var(--ink-2); } .dxh.n { grid-column: 3; }
+.dxr { display: contents; } .dxr > * { padding: .65rem 0 .7rem; border-top: 1px solid var(--line-2); margin: 0; line-height: 1.4; }
+.dxr h4 { display: flex; gap: .5rem; font: 600 1rem/1.4 var(--sans); } .dxr h4 .ic { width: 1.15rem; height: 1.15rem; margin-top: .12rem; color: var(--accent); }
+.dxr .en { display: block; font-size: 1.14em; } .dxr .vi { display: block; color: var(--ink-2); }
+@container dxf (max-width: 44rem) {
+  .dxg { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 1.1rem 1rem; background: linear-gradient(90deg, var(--panel-2) 50%, var(--panel) 50%); }
+  .dxo { grid-row: auto; grid-column: 1; justify-items: start; text-align: left; padding-bottom: .9rem; } .dxh.n { grid-column: 1; }
+  .dxr h4 { grid-column: 1 / -1; padding-bottom: .1rem; } .dxr p { border-top: 0; padding-top: 0; }
+}
+.lan { max-width: 34rem; margin: .7rem 0 0; } .lan th { white-space: normal; } @container main (max-width: 40rem) { .lan th, .lan td { padding-inline: .4rem; } }
