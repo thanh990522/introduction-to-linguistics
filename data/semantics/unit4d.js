@@ -11,7 +11,7 @@
   const H = (en, vi, a, why) => ({ q: Q(`‘${en.replace('( )', '(&nbsp;&nbsp;&nbsp;&nbsp;)')}’`, `‘${vi}’`), a: a ? 0 : 1, w: (a ? '' : '{*}') + `*${en.replace('( )', '**hereby**').replace(/([A-Z]{2,})/g, (m) => m.toLowerCase())}* ${a ? '' : 'nghe không được. '}` + why });
   const B45 = (n, en, vi, a, why) => ({ n, q: Q(en, vi), a, w: why });
   page({
-    id: 'u4-11', nav: '4.5 Câu hành ngôn, câu nhận định', en: 'Performatives and constatives', vi: 'Câu hành ngôn và câu nhận định', pg: '165–171',
+    id: 'u4-11', nav: '4.5 Câu hành ngôn, câu nhận định', short: '4.5', en: 'Performatives and constatives', vi: 'Câu hành ngôn và câu nhận định', pg: '165–171',
     blocks: [
       lead('Some sentences only report an act. Others are the act.', 'Có câu chỉ kể lại một việc. Có câu nói xong là việc đã xong.'),
       h('4.5.1', 'Definition', 'Định nghĩa', '165–166'),
@@ -132,7 +132,7 @@
 
   /* =============== 4.6 =============== */
   page({
-    id: 'u4-12', nav: '4.6 Lịch sự, hợp tác, gián tiếp', en: 'Politeness, co-operation and indirectness', vi: 'Tính lịch sự, sự hợp tác và cách nói gián tiếp', pg: '171–173',
+    id: 'u4-12', nav: '4.6 Lịch sự, hợp tác, gián tiếp', short: '4.6', en: 'Politeness, co-operation and indirectness', vi: 'Tính lịch sự, sự hợp tác và cách nói gián tiếp', pg: '171–173',
     blocks: [
       lead('We want to be clear. We also want to be kind. Sometimes we cannot be both.', 'Ta muốn nói cho rõ. Ta cũng muốn nói cho dễ nghe. Có lúc không thể được cả hai.'),
       h('4.6.1', 'The principle of politeness', 'Nguyên tắc lịch sự', '171'),
@@ -205,7 +205,7 @@
     <p class="dxh n">${two('proximal', 'gần người nói')}</p><p class="dxh f">${two('distal', 'xa người nói')}</p>
     ${rows.map((r) => `<div class="dxr"><h4>${ic(r[0])}${r[1]}</h4><p class="n">${two(r[2], r[3])}</p><p class="f">${two(r[4], r[5])}</p></div>`).join('')}</div></figure>`);
   page({
-    id: 'u4-13', nav: '4.7 Trực chỉ', en: 'Deixis', vi: 'Trực chỉ: trỏ bằng lời', pg: '173–176',
+    id: 'u4-13', nav: '4.7 Trực chỉ', short: '4.7', en: 'Deixis', vi: 'Trực chỉ: trỏ bằng lời', pg: '173–176',
     blocks: [
       lead('Some words only point. To understand them, you have to know who is speaking, where and when.', 'Có những từ chỉ làm một việc là trỏ. Muốn hiểu chúng, phải biết ai đang nói, ở đâu, lúc nào.'),
       h('4.7.1', 'Definition', 'Định nghĩa', '173'),

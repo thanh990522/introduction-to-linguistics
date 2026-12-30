@@ -249,12 +249,12 @@
   /* =============== Thuật ngữ =============== */
   LX.store.terms.syntax = [
     // Section 1
-    ['syntax', 'cú pháp, cú pháp học', 'ngành nghiên cứu cách các từ kết hợp thành cụm từ, mệnh đề và câu', '*the lonely man*, không phải {*}*lonely the man*', 'u3-13'],
-    ['word class (part of speech)', 'từ loại', 'tập hợp các từ có cùng hành vi ngữ pháp', '*child* và *boy* cùng là danh từ', 'u1-1'],
+    ['syntax', 'cú pháp, cú pháp học', 'ngành nghiên cứu cách các từ kết hợp thành cụm từ, mệnh đề và câu', '*the lonely man* người đàn ông cô độc, không phải {*}*lonely the man*', 'u3-13'],
+    ['word class (part of speech)', 'từ loại', 'tập hợp các từ có cùng hành vi ngữ pháp', '*child* (đứa trẻ) và *boy* (cậu bé) cùng là danh từ', 'u1-1'],
     ['syntactic category', 'phạm trù cú pháp', 'nhóm từ hoặc cụm từ thay được cho nhau mà câu vẫn đúng ngữ pháp', '*the child, he, Tom*<br>đứa trẻ, cậu ấy, Tom', 'u1-1'],
     ['major (open) class', 'lớp từ chính, lớp mở', 'đông, có nghĩa thực, nhận thêm từ mới', 'danh từ, động từ, tính từ, trạng từ', 'u1-1'],
     ['minor (closed) class', 'lớp từ phụ, lớp đóng', 'ít từ, hầu như không nhận từ mới', 'đại từ, số từ, từ hạn định, giới từ, liên từ', 'u1-4'],
-    ['form class', 'loại từ theo hình thức', 'xếp loại nhờ đuôi biến tố và đuôi phái sinh', '*assist**ance*** có đuôi của danh từ', 'u1-2'],
+    ['form class', 'loại từ theo hình thức', 'xếp loại nhờ đuôi biến tố và đuôi phái sinh', '*assist**ance*** (sự giúp đỡ) có đuôi của danh từ', 'u1-2'],
     ['positional class', 'loại từ theo vị trí', 'xếp loại nhờ chỗ đứng trong câu', '*Monday* trong *the Monday washing*<br>đồ giặt ngày **thứ Hai**', 'u1-3'],
     ['nominal', 'từ ngữ làm việc của danh từ', 'ngồi ở một trong bảy vị trí của danh từ', '***Upstairs** is the safest hiding place.*<br>**Trên lầu** là chỗ trốn an toàn nhất.', 'u1-3'],
     ['verbal', 'từ ngữ làm việc của động từ', 'ở vị trí động từ, hoặc có chủ ngữ, bổ ngữ, trạng ngữ riêng', '***Becoming** angry, she **broke** the dish.*<br>**Nổi** giận, cô ấy **đập vỡ** cái đĩa.', 'u1-3'],
@@ -334,7 +334,7 @@
     ['construction', 'kết cấu', 'một nhóm từ có quan hệ với nhau, còn chia nhỏ được', '*Old Sam*<br>bác Sam già', 'u3-2'],
     ['constituent', 'thành tố', 'một phần của kết cấu lớn hơn', '*Old Sam* trong *Old Sam sunbathed …*<br>**Bác Sam già** tắm nắng …', 'u3-2'],
     ['immediate constituent (IC)', 'thành tố trực tiếp', 'một trong hai phần có được sau **một** nhát cắt', '*Old Sam* | *sunbathed beside a stream*<br>Bác Sam già | tắm nắng bên một con suối', 'u3-2'],
-    ['ultimate constituent (UC)', 'thành tố cuối cùng', 'mảnh nhỏ nhất, không cắt tiếp được', 'hình vị *old, Sam, sun, bath, –ed*…', 'u3-2'],
+    ['ultimate constituent (UC)', 'thành tố cuối cùng', 'mảnh nhỏ nhất, không cắt tiếp được', 'hình vị *old* già, *Sam*, *sun* nắng, *bath* tắm, *–ed* (đuôi quá khứ)…', 'u3-2'],
     ['endocentric structure', 'cấu trúc nội tâm', 'có một phần đại diện được cho cả cụm', '*lonely man* → *man*<br>người đàn ông cô độc → người đàn ông', 'u3-1'],
     ['exocentric structure', 'cấu trúc ngoại tâm', 'không phần nào đại diện được cho cả cụm', '*in the garden*<br>trong vườn', 'u3-1'],
     ['modification', 'bổ nghĩa', 'phụ thuộc một chiều: bỏ phần bổ nghĩa vẫn được', '***lonely** man*<br>người đàn ông **cô độc**', 'u3-1'],
@@ -363,15 +363,15 @@
     ['derivation', 'phái sinh', 'tạo từ mới bằng phụ tố', '*flirt → flirtation*<br>tán tỉnh → sự tán tỉnh', 'u3-13'],
     ['prosody', 'ngôn điệu', 'độ to, cao độ và nhịp của lời nói', '*It was **HUGE**!*<br>Nó to **khổng lồ**!', 'u3-13'],
     // Section 4: ngữ pháp và ngữ nghĩa trong đề thi
-    ['descriptive grammar', 'ngữ pháp miêu tả', 'ghi lại người bản ngữ nói thế nào', '*It’s me.* là cách nói thông thường', 'u4-1'],
-    ['prescriptive grammar', 'ngữ pháp quy phạm', 'dạy người ta phải nói thế nào', 'phải nói *It is I.*', 'u4-1'],
+    ['descriptive grammar', 'ngữ pháp miêu tả', 'ghi lại người bản ngữ nói thế nào', '*It’s me.* ‘Tôi đây.’ là cách nói thông thường', 'u4-1'],
+    ['prescriptive grammar', 'ngữ pháp quy phạm', 'dạy người ta phải nói thế nào', 'phải nói *It is I.* ‘Tôi đây.’', 'u4-1'],
     ['semantic feature', 'nét nghĩa', 'mẩu nghĩa nhỏ nhất dùng để so sánh các từ', LX.feat('+human', '−male', '+adult') + ' = *woman* ‘người phụ nữ’', 'u4-1'],
-    ['presupposition', 'tiền giả định', 'điều người nói coi như đã có trước khi nói', '*I lost my book.* → tôi có một cuốn sách', 'u4-1'],
+    ['presupposition', 'tiền giả định', 'điều người nói coi như đã có trước khi nói', '*I lost my book.* ‘Tôi làm mất cuốn sách.’ → tôi có một cuốn sách', 'u4-1'],
     ['polysemy', 'tính đa nghĩa', 'một từ có nhiều nghĩa liên quan với nhau', '*tongue* ‘cái lưỡi’, ‘ngôn ngữ’', 'u4-3'],
-    ['hyponym', 'hạ danh', 'từ có nghĩa hẹp, nằm trong nghĩa của một từ rộng hơn', '*English* là hạ danh của *language*', 'u4-3'],
+    ['hyponym', 'hạ danh', 'từ có nghĩa hẹp, nằm trong nghĩa của một từ rộng hơn', '*English* (tiếng Anh) là hạ danh của *language* (ngôn ngữ)', 'u4-3'],
     ['connotation', 'nghĩa liên tưởng', 'cảm xúc và liên tưởng đi kèm một từ', '*titanic*: to lớn, hoặc thảm hoạ', 'u4-3'],
     ['figure of speech', 'hình thái tu từ', 'cách nói bóng: ẩn dụ, tỷ dụ, hoán dụ, nói khéo…', '*The man is **a demon of energy**.*<br>Người đàn ông ấy là **con quỷ năng lượng**: tràn trề sức lực.', 'u4-4'],
-    ['speech act', 'hành động ngôn từ', 'việc người ta làm bằng lời nói: hứa, nhờ, báo tin, cảnh báo…', '*There’s a big hole …* có thể là lời cảnh báo', 'u4-3'],
+    ['speech act', 'hành động ngôn từ', 'việc người ta làm bằng lời nói: hứa, nhờ, báo tin, cảnh báo…', '*There’s a big hole …* ‘Có cái hố to …’ có thể là lời cảnh báo', 'u4-3'],
   ].map((x) => [...x.slice(0, 4), 'syntax-' + x[4]]);
 
   page({

@@ -590,6 +590,23 @@ dialog.finder::backdrop { background: rgb(0 0 0 / .55); }
 .nw { white-space: nowrap; }
 .aft td.en { font-size: 1.08rem; }
 .glt th[scope='row'] { font: 700 1.12rem/1.4 var(--serif); }
+.lbw, .lbl { white-space: nowrap; }
+.glt thead th { white-space: normal; }
+@container main (min-width: 40.01rem) {   /* bảng thuật ngữ: chia cột cố định để cột giải thích không bị ép */
+  .glt { table-layout: fixed; }
+  .glt :is(th, td) { padding-inline: .5rem; }
+  .glt th:nth-child(1) { width: 21%; hyphens: auto; } .glt td em { hyphens: auto; }
+  .glt th:nth-child(2) { width: 17%; }
+  .glt th:nth-child(4) { width: 19%; }
+  .glt th:nth-child(5) { width: 8.9rem; }
+}
+@container main (min-width: 40.01rem) and (max-width: 56rem) {   /* máy tính bảng: nhường chỗ của cột “Học ở” cho ví dụ */
+  .glt th:nth-child(1) { width: 20%; } .glt th[scope='row'] { font-size: 1.02rem; }
+  .glt th:nth-child(2) { width: 16%; }
+  .glt th:nth-child(4) { width: 25%; }
+  .glt th:nth-child(5) { width: 6.6rem; } .glt .lbl { white-space: normal; }
+}
+@container main (min-width: 56.01rem) { .glt th:nth-child(1) { width: 19%; } .glt th:nth-child(2) { width: 16%; } .glt th:nth-child(4) { width: 26%; } }
 .fc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; width: 100%; min-height: 15rem; padding: 1.5rem; margin-bottom: 1rem; border-radius: 12px; background: var(--chalk); color: #14211c; text-align: center; }
 .fcf { font: 700 2.1rem/1.2 var(--serif); }
 .fc .fcf:not([lang]) { font: 800 1.75rem/1.3 var(--sans); }
