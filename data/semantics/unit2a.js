@@ -239,7 +239,7 @@
       ex({
         id: 'e4', no: 4, pg: '24–25', key: 'trang 181–182', type: 'choice', cols: 3,
         en: 'Organise the given words into three semantic fields.', vi: 'Hãy xếp các từ đã cho vào ba trường từ vựng.',
-        opts: ['Quần áo', 'Cách đi', 'Cặp trái nghĩa'],
+        opts: ['*Articles of clothing*<small>đồ mặc</small>', '*Ways of walking*<small>cách đi</small>', '*Pairs of antonyms*<small>cặp trái nghĩa</small>'],
         note: 'Hai danh sách từ trong sách hơi lệch nhau: đề có *new*, *old*; đáp án có *short*, *long*. Trang này đưa cả bốn.',
         items: [
           { q: '*shirts* áo sơ mi', a: 0, w: 'Đồ mặc ở thân trên.' }, { q: '*end* kết thúc', a: 2, w: 'Cặp với *beginning*.' }, { q: '*forward(s)* tiến', a: 2, w: 'Cặp với *backward(s)*.' }, { q: '*new* mới', a: 2, w: 'Cặp với *old*.' },

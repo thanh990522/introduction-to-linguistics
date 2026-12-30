@@ -51,7 +51,7 @@
       ex({
         id: 'e6', no: 6, pg: '29–30', key: 'trang 182', type: 'choice',
         en: 'What is identified by the word *mean* or *meaning* in the following examples: reference or sense?', vi: 'Trong các ví dụ sau, *mean* hoặc *meaning* nói về sở chỉ (*reference*) hay nghĩa (*sense*)?',
-        opts: ['Reference (sở chỉ)', 'Sense (nghĩa)'],
+        opts: ['R: *reference*<small>sở chỉ</small>', 'S: *sense*<small>nghĩa</small>'],
         note: 'Cách thử: nếu trả lời bằng cách **chỉ vào một người, một vật** thì đó là *reference*. Nếu trả lời bằng cách **giải thích hoặc mở từ điển** thì đó là *sense*.',
         items: [
           { q: Q('When Albert talks about “his former friend”, he **means** me.', 'Khi Albert nhắc tới “người bạn cũ”, ý anh ta là tôi.'), a: 0, w: 'Cụm *his former friend* trỏ tới một người cụ thể: tôi. Đây là quan hệ giữa lời và người ngoài đời.' },
@@ -64,7 +64,7 @@
       ex({
         id: 'x1', title: 'Tự kiểm tra: ba kiểu mũi tên', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2,
         en: 'Which kind of reference does the expression show?', vi: 'Biểu thức in đậm có kiểu sở chỉ nào?',
-        opts: ['Không cố định', 'Cố định', 'Đồng sở chỉ'],
+        opts: ['*Variable reference*<small>sở chỉ không cố định</small>', '*Constant reference*<small>sở chỉ cố định</small>', '*Co-reference*<small>đồng sở chỉ</small>'],
         items: [
           { q: Q('***my phone***', 'điện thoại của tôi'), a: 0, w: 'Ai nói thì là điện thoại của người ấy. Một lời, nhiều vật.' },
           { q: Q('***the Eiffel Tower***', 'tháp Eiffel'), a: 1, w: 'Tên riêng của một công trình duy nhất. Một lời, một vật.' },
@@ -176,7 +176,7 @@
       ex({
         id: 'x1', title: 'Tự kiểm tra: đen hay bóng?', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2,
         en: 'Is the word in bold used literally or figuratively?', vi: 'Từ in đậm được dùng theo nghĩa đen hay nghĩa bóng?',
-        opts: ['Nghĩa đen', 'Nghĩa bóng'],
+        opts: ['*Literal*<small>nghĩa đen</small>', '*Figurative*<small>nghĩa bóng</small>'],
         items: [
           { q: Q('She broke her **arm** in the match.', 'Cô ấy bị gãy tay trong trận đấu.'), a: 0, w: 'Cánh tay thật, bộ phận cơ thể.' },
           { q: Q('You can’t escape the long **arm** of the law.', 'Bạn không thoát khỏi tầm tay của pháp luật đâu.'), a: 1, w: 'Pháp luật không có tay. Hình ảnh cánh tay dài diễn tả sức vươn tới khắp nơi.' },

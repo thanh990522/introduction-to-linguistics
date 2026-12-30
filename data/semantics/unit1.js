@@ -76,7 +76,7 @@
       ex({
         id: 'x1', title: 'Tự kiểm tra: nghĩa ngữ nghĩa hay nghĩa ngữ dụng?', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2,
         en: 'Each interpretation belongs to the utterance in bold. Is it the semantic or the pragmatic meaning?', vi: 'Mỗi cách hiểu dưới đây là của phát ngôn in đậm. Đó là nghĩa ngữ nghĩa hay nghĩa ngữ dụng?',
-        opts: ['Nghĩa ngữ nghĩa', 'Nghĩa ngữ dụng'],
+        opts: ['*Semantic meaning*<small>nghĩa ngữ nghĩa</small>', '*Pragmatic meaning*<small>nghĩa ngữ dụng</small>'],
         items: [
           { q: LX.dia(['Mẹ', '**It’s nine o’clock.**', 'Chín giờ rồi đấy.', 1]) + '→ ‘Con đi ngủ đi.’', a: 1, w: 'Không có từ nào trong câu nói tới chuyện ngủ. Phải biết người nói là mẹ, người nghe là đứa trẻ đang xem phim, ta mới hiểu ra lời nhắc.' },
           { q: LX.dia(['Mẹ', '**It’s nine o’clock.**', 'Chín giờ rồi đấy.', 1]) + '→ ‘Bây giờ là 9:00.’', a: 0, w: 'Đây là nghĩa của chính câu chữ, ai nói câu này cũng có nghĩa ấy.' },

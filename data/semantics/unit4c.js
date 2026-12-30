@@ -111,7 +111,7 @@
   });
 
   /* =============== 4.4 (b) bài tập =============== */
-  const S6 = ['Biểu hiện<small>representative</small>', 'Cam kết<small>commissive</small>', 'Tuyên bố<small>declarative</small>', 'Cầu khiến<small>directive</small>', 'Biểu cảm<small>expressive</small>', 'Hỏi thông tin<small>rogative</small>'];
+  const S6 = ['*Representative*<small>biểu hiện</small>', '*Commissive*<small>cam kết</small>', '*Declarative*<small>tuyên bố</small>', '*Directive*<small>cầu khiến</small>', '*Expressive*<small>biểu cảm</small>', '*Rogative*<small>hỏi thông tin</small>'];
   /* S(câu trong ‘…’, …): mỗi dòng [ai, en, vi, 1 nếu là câu cần xét, tình huống]; */
   const S = (lines, a, why, n) => ({ ...(n ? { n } : {}), q: D(...lines.map((l) => [l[0], `‘${l[1]}’`, `${l[4] ? `[${l[4]}] ` : ''}‘${l[2]}’`, l[3]])), a, w: why });
   page({

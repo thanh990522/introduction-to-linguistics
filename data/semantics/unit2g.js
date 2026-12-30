@@ -57,7 +57,7 @@
         },
       }),
       ex({
-        id: 'q13', title: 'Tự kiểm tra: một từ hay hai từ?', own: extra, type: 'choice', cols: 2, opts: ['một từ đa nghĩa', 'hai từ đồng âm đồng tự'],
+        id: 'q13', title: 'Tự kiểm tra: một từ hay hai từ?', own: extra, type: 'choice', cols: 2, opts: ['*Polysemy*<small>một từ đa nghĩa</small>', '*Homonymy*<small>hai từ đồng âm đồng tự</small>'],
         en: 'One polysemous word or two homonyms?', vi: 'Một từ đa nghĩa hay hai từ đồng âm đồng tự?',
         items: [
           { q: Q('**foot**: part of the leg · the lowest part of a hill', 'bàn chân · chân đồi'), a: 0, w: 'Điểm chung: phần dưới cùng. Tiếng Việt cũng dùng một chữ ~chân~. Sách nêu *foot* làm ví dụ về từ đa nghĩa (tr. 81).' },
@@ -108,7 +108,7 @@
       ex({
         id: 'e20', no: 20, pg: '82–83', key: 'trang 198–200', type: 'open',
         en: 'Explain the lexical ambiguity in each of the following sentences by providing two sentences that paraphrase its two different meanings.', vi: 'Giải thích chỗ mơ hồ về từ vựng trong mỗi câu bằng cách viết hai câu diễn lại hai nghĩa khác nhau của nó.',
-        note: 'Trước hết hãy tìm **từ gây mơ hồ**. Câu 1 là câu mẫu của sách. Ở vài câu, trang web bổ sung thêm một cách hiểu mà đáp án của sách chưa nhắc tới, có ghi rõ.',
+        note: 'Trước hết hãy tìm **từ gây mơ hồ**. Đề không dịch sẵn, vì tiếng Việt thường chỉ giữ được một trong hai nghĩa; bản dịch của từng nghĩa nằm trong đáp án. Câu 1 là câu mẫu của sách. Ở vài câu, trang web bổ sung thêm một cách hiểu mà đáp án của sách chưa nhắc tới, có ghi rõ.',
         items: [
           { q: Q('They were waiting at the bank.', ''), a: '*bank*', w: 'Hai danh từ đồng âm đồng tự.', alt: [['They were waiting at the **financial institution**.', 'Họ đợi ở ngân hàng.'], ['They were waiting at the **shore of the river**.', 'Họ đợi ở bờ sông.']] },
           { q: Q('The long drill is boring.', ''), a: '*drill* (và *boring*)', w: '*Drill* là ‘mũi khoan, máy khoan’ hoặc ‘buổi tập luyện lặp đi lặp lại’.', alt: [['The long **tool for drilling** makes me bored; in other words, it is **blunt**.', 'Cái mũi khoan dài làm tôi phát chán; nói cách khác, nó cùn.'], ['The long **training exercise** is uninteresting.', 'Buổi tập dài thật tẻ nhạt.'], ['The long **drill** is **making a hole**.', 'Chiếc khoan dài đang khoan.', 'Ngoài đáp án sách: *bore* còn có nghĩa ‘khoan’, nên *is boring* có thể là ‘đang khoan’.']] },
@@ -123,7 +123,7 @@
       }),
       ex({
         id: 'e21', no: 21, pg: '84', key: 'trang 200', type: 'choice', opts: ['*Polysemy*<small>đa nghĩa</small>', '*Homonymy*<small>đồng âm đồng tự</small>'],
-        en: 'Does polysemy or homonymy contribute to the lexical ambiguity in each of the two given sentences?', vi: 'Trong hai câu sau, mơ hồ từ vựng là do đa nghĩa hay do đồng âm đồng tự?',
+        en: 'Does polysemy or homonymy contribute to the lexical ambiguity in each of the two given sentences?', vi: 'Trong hai câu sau, mơ hồ từ vựng là do đa nghĩa hay do đồng âm đồng tự?', note: 'Bản dịch của từng nghĩa nằm trong đáp án.',
         items: [
           { q: Q('She cannot **bear** children.', ''), a: 1, w: 'Theo sách, có hai động từ: *bear*<sub>1</sub> ‘sinh con’ và *bear*<sub>2</sub> ‘chịu đựng’. Ghi chú thêm: hầu hết từ điển xếp hai nghĩa này vào **một** động từ, gốc tiếng Anh cổ *beran* ‘mang, sinh, chịu’; chỉ con gấu mới là từ khác ([Etymonline](https://www.etymonline.com/word/bear)). Theo cách ấy thì đây lại là đa nghĩa: đúng là ranh giới không rạch ròi.', alt: [['She is unable to **give birth to** children.', 'Cô ấy không thể sinh con.'], ['She cannot **tolerate** children.', 'Cô ấy không chịu nổi trẻ con.']] },
           { q: Q('The cat sat on the **mat**.', ''), a: 0, w: 'Một danh từ *mat* có hai nghĩa hơi khác nhau nhưng liên quan chặt chẽ: đều là miếng lót.', alt: [['a piece of material, made of straw, fibre, rushes, etc. used to cover part of a floor', 'Con mèo ngồi trên tấm thảm, tấm chiếu trải sàn.'], ['a small piece of material placed under a hot dish, a glass, a vase, etc.', 'Con mèo ngồi trên miếng lót đĩa, lót ly.']] },
@@ -142,7 +142,7 @@
       ex({
         id: 'e24', no: 24, pg: '85–87', key: 'trang 201–203', type: 'open',
         en: 'Explain the structural ambiguity in each of the following sentences.', vi: 'Giải thích chỗ mơ hồ về cấu trúc trong mỗi câu sau.',
-        note: 'Với mỗi câu, hãy hỏi: từ nào có thể **đi với hai chỗ khác nhau**, hoặc thuộc **hai từ loại khác nhau**?',
+        note: 'Với mỗi câu, hãy hỏi: từ nào có thể **đi với hai chỗ khác nhau**, hoặc thuộc **hai từ loại khác nhau**? Bản dịch của từng cách hiểu nằm trong đáp án.',
         items: [
           { q: Q('The drunkard visitor rolled up the carpet.', ''), a: '*rolled up* + *the carpet* hoặc *rolled* + *up the carpet*', w: 'Hai cây dưới đây là của sách (tr. 201).', alt: [['The visitor **folded** the carpet over on itself.', 'Vị khách say cuộn tấm thảm lại.', '*Rolled up* là cụm động từ (*phrasal verb*) ngoại động, tách được; *the carpet* là cụm danh từ làm tân ngữ trực tiếp.'], ['The visitor **turned over and over** up the carpet.', 'Vị khách say lăn người ngược lên trên tấm thảm.', '*Rolled* là nội động từ; *up the carpet* là cụm giới từ làm trạng ngữ chỉ nơi chốn.']],
             st: [{ n: '1(a)', t: '(S (NP1^ The drunkard visitor) (VP1 (Vgrp:mono-trans^ rolled up) (NP2:dO^ the carpet.)))' }, { n: '1(b)', t: '(S (NP1^ The drunkard visitor) (VP1 (VP2 (Vgrp:intrans rolled)) (AdvP:opA_of_Place (PP^ up the carpet.))))' }] },
@@ -211,17 +211,17 @@
         en: 'How can each of the given sentences be changed to avoid anomaly?', vi: 'Sửa mỗi câu ở bài 25 thế nào để hết bất thường?',
         note: 'Có nhiều cách sửa. Chỉ cần thay **một** trong hai phần chọi nhau. Dưới đây là cách của sách.',
         items: [
-          { q: Q('Christopher is killing phonemes.', ''), a: 'Christopher is killing **himself**.', w: 'Christopher đang tự huỷ hoại mình. Đổi tân ngữ thành một sinh vật sống. Cách khác: *Christopher is killing **mosquitoes***.' },
-          { q: Q('My brother is a spinster.', ''), a: 'My brother is **a bachelor**.', w: 'Anh trai tôi còn độc thân. *Bachelor* [+male] hợp với *brother*.' },
-          { q: Q('The boy swallowed the chocolate and then chewed it.', ''), a: 'The boy **chewed** the chocolate and then **swallowed** it.', w: 'Cậu bé nhai miếng sô-cô-la rồi nuốt. Trả hai động từ về đúng thứ tự.' },
-          { q: Q('Babies can lift one ton.', ''), a: '**This crane** can lift one ton.', w: 'Chiếc cần cẩu này nâng được một tấn. Đổi chủ ngữ thành thứ đủ sức.' },
-          { q: Q('Puppies are human.', ''), a: 'Puppies are **not** human.', w: 'Chó con không phải là người. Chỉ cần thêm *not*.' },
-          { q: Q('My unmarried sister is married to a bachelor.', ''), a: 'My unmarried sister **will be** married to a bachelor.', w: 'Chị gái chưa chồng của tôi sắp lấy một anh chàng độc thân. Đổi sang tương lai thì hiện tại chị vẫn độc thân.' },
-          { q: Q('The bigger key and John opened the door.', ''), a: '**John** opened the door **with the bigger key**.', w: 'John mở cửa bằng chiếc chìa khoá lớn hơn. Người làm đứng ở vị trí chủ ngữ, công cụ đi sau *with*.' },
-          { q: Q('James sliced the ideas.', ''), a: 'James sliced **the tomatoes**. / James **could finally come up with** the ideas.', w: 'James thái cà chua. / Cuối cùng James cũng nghĩ ra các ý tưởng. Đổi tân ngữ, hoặc đổi động từ. Sách còn đề nghị động từ *raised* ‘nêu ra’.' },
-          { q: Q('Jack’s courage chewed the bones.', ''), a: '**Jack** chewed the bones.', w: 'Jack nhai mấy khúc xương. Đổi chủ ngữ thành một sinh vật.' },
-          { q: Q('I hear the cloud.', ''), a: 'I hear **the piece of news** already. / I **see** the cloud.', w: 'Tôi nghe tin ấy rồi. / Tôi nhìn thấy đám mây. Câu đầu nói tự nhiên hơn là *I have already heard the news*.' },
-          { q: Q('The tiger remained alive for an hour after the hunter killed it.', ''), a: 'The tiger remained alive for an hour after the hunter **injured** it.', w: 'Con hổ còn sống thêm một tiếng sau khi bị người thợ săn làm bị thương. Bị thương thì còn sống được.' },
+          { q: Q('Christopher is killing phonemes.', 'Christopher đang giết các âm vị.'), a: 'Christopher is killing **himself**.', w: 'Christopher đang tự huỷ hoại mình. Đổi tân ngữ thành một sinh vật sống. Cách khác: *Christopher is killing **mosquitoes***.' },
+          { q: Q('My brother is a spinster.', 'Anh trai tôi là một bà cô chưa chồng.'), a: 'My brother is **a bachelor**.', w: 'Anh trai tôi còn độc thân. *Bachelor* [+male] hợp với *brother*.' },
+          { q: Q('The boy swallowed the chocolate and then chewed it.', 'Cậu bé nuốt miếng sô-cô-la rồi nhai nó.'), a: 'The boy **chewed** the chocolate and then **swallowed** it.', w: 'Cậu bé nhai miếng sô-cô-la rồi nuốt. Trả hai động từ về đúng thứ tự.' },
+          { q: Q('Babies can lift one ton.', 'Trẻ sơ sinh nâng được một tấn.'), a: '**This crane** can lift one ton.', w: 'Chiếc cần cẩu này nâng được một tấn. Đổi chủ ngữ thành thứ đủ sức.' },
+          { q: Q('Puppies are human.', 'Chó con là người.'), a: 'Puppies are **not** human.', w: 'Chó con không phải là người. Chỉ cần thêm *not*.' },
+          { q: Q('My unmarried sister is married to a bachelor.', 'Chị gái chưa chồng của tôi lấy một anh chàng độc thân.'), a: 'My unmarried sister **will be** married to a bachelor.', w: 'Chị gái chưa chồng của tôi sắp lấy một anh chàng độc thân. Đổi sang tương lai thì hiện tại chị vẫn độc thân.' },
+          { q: Q('The bigger key and John opened the door.', 'Chiếc chìa khoá lớn hơn và John đã mở cửa.'), a: '**John** opened the door **with the bigger key**.', w: 'John mở cửa bằng chiếc chìa khoá lớn hơn. Người làm đứng ở vị trí chủ ngữ, công cụ đi sau *with*.' },
+          { q: Q('James sliced the ideas.', 'James thái lát các ý tưởng.'), a: 'James sliced **the tomatoes**. / James **could finally come up with** the ideas.', w: 'James thái cà chua. / Cuối cùng James cũng nghĩ ra các ý tưởng. Đổi tân ngữ, hoặc đổi động từ. Sách còn đề nghị động từ *raised* ‘nêu ra’.' },
+          { q: Q('Jack’s courage chewed the bones.', 'Lòng can đảm của Jack nhai mấy khúc xương.'), a: '**Jack** chewed the bones.', w: 'Jack nhai mấy khúc xương. Đổi chủ ngữ thành một sinh vật.' },
+          { q: Q('I hear the cloud.', 'Tôi nghe thấy đám mây.'), a: 'I hear **the piece of news** already. / I **see** the cloud.', w: 'Tôi nghe tin ấy rồi. / Tôi nhìn thấy đám mây. Câu đầu nói tự nhiên hơn là *I have already heard the news*.' },
+          { q: Q('The tiger remained alive for an hour after the hunter killed it.', 'Con hổ còn sống thêm một tiếng sau khi người thợ săn giết chết nó.'), a: 'The tiger remained alive for an hour after the hunter **injured** it.', w: 'Con hổ còn sống thêm một tiếng sau khi bị người thợ săn làm bị thương. Bị thương thì còn sống được.' },
         ],
       }),
       sum(

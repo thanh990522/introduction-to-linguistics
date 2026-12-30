@@ -5,7 +5,11 @@
   const Q = LX.qs, extra = 'câu hỏi thêm, ngoài sách';
   const yy = '<b class="yy">✓</b>', nn = '<b class="nn">✗</b>';
   /* đề bài gồm hai câu (a) và (b) */
-  const AB = (...a) => `<div class="abq">${a.map((x, i) => `<p><b>(${'abcd'[i]})</b> <span lang="en">${x}</span></p>`).join('')}</div>`;
+  /* AB(câu, câu…): mỗi câu là 'tiếng Anh' hoặc ['tiếng Anh', 'tiếng Việt']; thêm { vi } ở cuối khi cả nhóm có chung một nghĩa */
+  const AB = (...a) => {
+    const one = a[a.length - 1].vi ? a.pop().vi : '';
+    return `<div class="abq">${a.map((x, i) => { const [en, vi] = [].concat(x); return `<p><b>(${'abcd'[i]})</b><span class="en" lang="en">${en}</span>${vi ? `<span class="vi">${vi}</span>` : ''}</p>`; }).join('')}${one ? `<p class="ab1"><b>=</b><span class="vi">${one}</span></p>` : ''}</div>`;
+  };
 
   /* =============== 3.1 =============== */
   page({
@@ -38,7 +42,7 @@
       ex({
         id: 'e28', no: 28, pg: '92–93', key: 'trang 206', type: 'open',
         en: 'Explain why the two members of each of the following pairs of sentences do not share the same proposition.', vi: 'Giải thích vì sao hai câu trong mỗi cặp sau không có cùng một mệnh đề.',
-        note: 'Nói cách khác, chúng **không** phải là hai cách diễn đạt cùng một nghĩa (*paraphrases*).',
+        note: 'Nói cách khác, chúng **không** phải là hai cách diễn đạt cùng một nghĩa (*paraphrases*). Bản dịch nằm trong lời giải, vì dịch ra là lộ chỗ khác nhau.',
         items: [
           { q: AB('John is the parent of James.', 'James is the parent of John.'), a: 'They indicate different states of affairs.', w: 'Hai sự tình khác nhau. Câu (a) nói về John: anh là cha của James. Câu (b) nói về James: anh là cha của John. Hai người đổi vai, y như *Isobel* và *Tony*.' },
           { q: AB('The hunter bit the lion.', 'The lion bit the hunter.'), a: 'They indicate different states of affairs.', w: 'Người thợ săn cắn con sư tử, khác hẳn với con sư tử cắn người thợ săn. Câu (a) nói về người thợ săn, câu (b) nói về con sư tử.' },
@@ -154,7 +158,7 @@
         },
       }),
       ex({
-        id: 'e30', no: 30, pg: '98', key: 'trang 207', type: 'choice', cols: 2, opts: ['A<small>phân tích</small>', 'S<small>tổng hợp</small>', 'C<small>nghịch lý</small>'],
+        id: 'e30', no: 30, pg: '98', key: 'trang 207', type: 'choice', cols: 2, opts: ['A: *analytic*<small>câu phân tích</small>', 'S: *synthetic*<small>câu tổng hợp</small>', 'C: *contradiction*<small>câu nghịch lý</small>'],
         en: 'Circle the following sentences A for analytic, S for synthetic or C for contradiction, as appropriate.', vi: 'Khoanh A nếu là câu phân tích, S nếu là câu tổng hợp, C nếu là câu nghịch lý.',
         items: [
           { q: Q('John’s nine-year-old brother is a boy.', 'Đứa em trai chín tuổi của John là một bé trai.'), a: 0, w: '*Brother* [+male], chín tuổi [+young]. Nam mà còn nhỏ thì chính là *boy*.' },
@@ -183,7 +187,7 @@
   });
 
   /* =============== 3.3 =============== */
-  const WAY = ['từ đồng nghĩa', 'từ trái nghĩa nghịch đảo', 'cấu trúc câu', 'cả từ lẫn cấu trúc'];
+  const WAY = ['*Synonyms*<small>từ đồng nghĩa</small>', '*Relational antonyms*<small>từ trái nghĩa nghịch đảo</small>', '*Sentence structure*<small>cấu trúc câu</small>', '*Both*<small>cả từ lẫn cấu trúc</small>'];
   page({
     id: 'u3-3', nav: '3.3 Phỏng nghĩa', short: '3.3', en: 'Paraphrase', vi: 'Phỏng nghĩa: nói cách khác, nghĩa vẫn thế', pg: '99–103',
     blocks: [
@@ -221,33 +225,33 @@
       ex({
         id: 'e31', no: 31, pg: '100–103', key: 'trang 207', type: 'choice', opts: WAY,
         en: 'The following pairs are paraphrases of each other. Identify the way employed to paraphrase them.', vi: 'Các cặp câu sau phỏng nghĩa cho nhau. Hãy chỉ ra cách phỏng nghĩa đã dùng.',
-        note: 'So từng chữ của hai câu. **Từ ngữ** có đổi không? **Trật tự và kiểu câu** có đổi không?',
+        note: 'So từng chữ của hai câu. **Từ ngữ** có đổi không? **Trật tự và kiểu câu** có đổi không? Dòng có dấu = là nghĩa chung của cả cặp.',
         items: [
-          { q: AB('The house was <b>concealed</b> by the tree.', 'The house was <b>hidden</b> by the tree.'), a: 0, w: 'Ngôi nhà bị cái cây che khuất. *Concealed* và *hidden* đồng nghĩa; khuôn câu y nguyên.' },
-          { q: AB('The needle is <b>too short</b>.', 'The needle is <b>not long enough</b>.'), a: 0, w: 'Cây kim quá ngắn. Quá ngắn tức là không đủ dài: *short* được thay bằng phủ định của từ trái nghĩa *long*. Sách xếp vào cách dùng từ ngữ đồng nghĩa.' },
-          { q: AB('<b>Some</b> countries have <b>no</b> coastline.', '<b>Not all</b> countries have <b>a</b> coastline.'), a: 0, w: 'Có những nước không giáp biển. ‘Một số không có’ chính là ‘không phải tất cả đều có’.' },
-          { q: AB('Watching television is <b>not a waste of time</b>.', 'Watching television is <b>a good way to spend one’s time</b>.'), a: 0, w: 'Xem ti vi không phải là phí thời gian. Nói cho thật chặt thì câu (b) mạnh hơn câu (a): không phí chưa chắc đã là tốt. Đây là lối [nói giảm](#sem-u2-7).' },
-          { q: AB('My <b>friend loathes string beans</b>.', 'My <b>pal hates pole beans</b>.'), a: 0, w: 'Bạn tôi ghét cay ghét đắng món đậu que. *friend* – *pal*, *loathe* – *hate*, *string beans* – *pole beans*. Ghi chú thêm: *pole beans* đúng ra là loại đậu que **leo giàn**, đối lập với *bush beans* mọc thành bụi, nên hẹp nghĩa hơn *string beans* ([Almanac](https://www.almanac.com/plant/beans)).' },
-          { q: AB('I’ll <b>look for</b> that book <b>right now</b>.', 'I’ll <b>seek for</b> that book <b>at once</b>/<b>immediately</b>.'), a: 0, w: 'Tôi sẽ đi tìm cuốn sách đó ngay. Ghi chú thêm: *seek* thường đi thẳng với tân ngữ, không cần *for*, và trang trọng hơn *look for*: *I’ll seek that book*.' },
-          { q: AB('Steve <b>hugged</b> Jane.', 'Steve <b>gave</b> Jane <b>a hug</b>.'), a: 0, w: 'Steve ôm Jane. Động từ *hug* được thay bằng cụm *give … a hug* cùng nghĩa.' },
-          { q: AB('John is the <b>parent</b> of James.', 'James is the <b>child</b> of John.'), a: 1, w: 'John là cha của James. *Parent* và *child* nhìn cùng một quan hệ từ hai phía.' },
-          { q: AB('My father <b>owns</b> this car.', 'This car <b>belongs to</b> my father.'), a: 1, w: 'Cha tôi có chiếc xe này. *Own* ‘sở hữu’ và *belong to* ‘thuộc về’ ngược chiều nhau: người có vật, vật thuộc về người.' },
-          { q: AB('John <b>sold</b> the book <b>to</b> David.', 'David <b>bought</b> the book <b>from</b> John.'), a: 1, w: 'John bán cuốn sách cho David. *Sell* – *buy*, và *to* – *from*.' },
-          { q: AB('Steve <b>hugged</b> Jane.', 'Jane <b>was hugged</b> by Steve.'), a: 2, w: 'Chủ động chuyển thành bị động. Vẫn là động từ *hug*.' },
-          { q: AB('We <b>had hardly begun</b> our work when it rained.', '<b>Hardly had we begun</b> our work when it rained.'), a: 2, w: 'Chúng tôi vừa mới bắt đầu làm thì trời mưa. *Hardly* được đưa lên đầu câu, kéo theo **đảo ngữ**: *had* đứng trước *we*.' },
-          { q: AB('<b>Sitting</b> in one place for so long is very uncomfortable.', '<b>It</b> is very uncomfortable <b>to sit</b> in one place for so long.'), a: 2, w: 'Ngồi một chỗ lâu như thế rất khó chịu. Chủ ngữ dài được dời ra cuối, *it* đứng thế chỗ. Xem [Cú pháp học, mục 17](#syntax-u2-12).' },
-          { q: AB('I saw Ted at the party.', '<b>It was Ted that</b> I saw at the party.'), a: 2, w: 'Tôi gặp Ted ở bữa tiệc. Câu (b) là **câu chẻ** (*cleft sentence*), nhấn vào *Ted*.' },
-          { q: AB('The nearest service station is 50 miles <b>away</b>.', '<b>It</b> is 50 miles <b>to</b> the nearest service station.'), a: 2, w: 'Trạm xăng gần nhất cách đây 50 dặm. Câu (b) dùng *it* chỉ khoảng cách làm chủ ngữ.' },
-          { q: AB('<b>Jenny and Kevin</b> are twins.', '<b>Kevin and Jenny</b> are twins.'), a: 2, w: 'Jenny và Kevin là anh em sinh đôi. Chỉ đổi thứ tự hai tên nối bằng *and*.' },
-          { q: AB('They had a wonderful holiday <b>even though the weather was bad</b>.', '<b>Despite/In spite of the bad weather</b>, they had a wonderful holiday.', 'They had a wonderful holiday, <b>despite the bad weather</b>.', 'They had a wonderful holiday <b>in spite of the bad weather</b>.'), a: 2, w: 'Họ có một kỳ nghỉ tuyệt vời dù thời tiết xấu. Mệnh đề *even though the weather was bad* rút lại thành cụm giới từ *despite the bad weather*. Các câu (b), (c), (d) còn khác nhau ở chỗ đặt cụm này đầu câu hay cuối câu.' },
-          { q: AB('<b>Bachelors prefer red-haired girls</b>.', '<b>Girls with red hair are preferred by unmarried men</b>.'), a: 3, w: 'Đàn ông độc thân thích các cô gái tóc đỏ hơn. **Từ**: *bachelors* → *unmarried men*, *red-haired girls* → *girls with red hair*. **Cấu trúc**: chủ động → bị động.' },
-          { q: AB('Sam <b>sliced</b> the salami <b>with a knife</b>.', 'Sam <b>used a knife to slice</b> the salami.'), a: 3, w: 'Sam dùng dao thái xúc xích Ý. *With* được thay bằng động từ *use*, và *slice* chuyển thành động từ nguyên mẫu có *to* chỉ mục đích.' },
-          { q: AB('<b>Considering your condition</b>, we won’t press charges.', '<b>Under the circumstances</b>, we won’t press charges.'), a: 3, w: 'Xét tình trạng của anh, chúng tôi sẽ không kiện. Cụm phân từ được thay bằng cụm giới từ có từ ngữ khác hẳn. Câu (b) nói chung chung hơn: ‘trong hoàn cảnh này’.' },
-          { q: AB('The laser <b>has a wide variety of applications</b>.', 'As we have seen, <b>the uses of the laser are numerous</b>.'), a: 3, w: 'Tia laser có rất nhiều ứng dụng. *a wide variety of applications* → *uses … numerous*, và tân ngữ của câu (a) thành chủ ngữ của câu (b).' },
-          { q: AB('In order to make a good impression at a job interview, <b>you should prepare well</b> for the interview.', 'As you can see, <b>it is necessary to be well prepared</b> for the job interview.'), a: 3, w: 'Muốn gây ấn tượng tốt khi phỏng vấn xin việc thì phải chuẩn bị kỹ. *you should prepare well* → *it is necessary to be well prepared*. Câu (b) bỏ bớt ý ‘gây ấn tượng tốt’.' },
-          { q: AB('Synonyms, words that have the same basic meaning, <b>do not always have the same emotional meaning</b>.', 'Many so-called synonyms <b>are not really synonyms at all</b>.'), a: 3, w: 'Từ đồng nghĩa không phải lúc nào cũng mang cùng sắc thái tình cảm. Câu (b) rút thành một nhận xét gắt hơn: nhiều từ gọi là đồng nghĩa thật ra không đồng nghĩa.' },
-          { q: AB('The composition proficiency requirements as now stated <b>should not apply</b>.', 'I would propose that the standard used to judge international student papers <b>be relaxed or done away with</b>.'), a: 3, w: 'Không nên áp dụng yêu cầu hiện nay về trình độ viết. Câu (b) nói rõ hơn: nới lỏng hoặc bỏ chuẩn chấm bài của sinh viên quốc tế.' },
-          { q: AB('Although Grants Pass, Oregon, is a fairly small town, <b>it offers much to amuse summer visitors</b>.', 'If you want to give your family <b>a nice, wholesome vacation</b>, try visiting Grants Pass, Oregon.'), a: 3, w: 'Grants Pass ở bang Oregon tuy là thị trấn nhỏ nhưng có nhiều trò cho khách du lịch mùa hè. Câu (b) đổi lời nhận xét thành lời mời.' },
+          { q: AB('The house was <b>concealed</b> by the tree.', 'The house was <b>hidden</b> by the tree.', { vi: 'Ngôi nhà bị cái cây che khuất.' }), a: 0, w: '*Concealed* và *hidden* đồng nghĩa; khuôn câu y nguyên.' },
+          { q: AB(['The needle is <b>too short</b>.', 'Cây kim quá ngắn.'], ['The needle is <b>not long enough</b>.', 'Cây kim không đủ dài.']), a: 0, w: 'Quá ngắn tức là không đủ dài: *short* được thay bằng phủ định của từ trái nghĩa *long*. Sách xếp vào cách dùng từ ngữ đồng nghĩa.' },
+          { q: AB(['<b>Some</b> countries have <b>no</b> coastline.', 'Một số nước không có bờ biển.'], ['<b>Not all</b> countries have <b>a</b> coastline.', 'Không phải nước nào cũng có bờ biển.']), a: 0, w: '‘Một số không có’ chính là ‘không phải tất cả đều có’.' },
+          { q: AB(['Watching television is <b>not a waste of time</b>.', 'Xem ti vi không phải là phí thời gian.'], ['Watching television is <b>a good way to spend one’s time</b>.', 'Xem ti vi là một cách hay để dùng thời gian.']), a: 0, w: '*Not a waste of time* được thay bằng *a good way to spend one’s time*. Nói cho thật chặt thì câu (b) mạnh hơn câu (a): không phí chưa chắc đã là tốt. Đây là lối [nói giảm](#sem-u2-7).' },
+          { q: AB('My <b>friend loathes string beans</b>.', 'My <b>pal hates pole beans</b>.', { vi: 'Bạn tôi ghét cay ghét đắng món đậu que.' }), a: 0, w: 'Ba cặp từ đồng nghĩa: *friend* – *pal*, *loathe* – *hate*, *string beans* – *pole beans*. Ghi chú thêm: *pole beans* đúng ra là loại đậu que **leo giàn**, đối lập với *bush beans* mọc thành bụi, nên hẹp nghĩa hơn *string beans* ([Almanac](https://www.almanac.com/plant/beans)).' },
+          { q: AB('I’ll <b>look for</b> that book <b>right now</b>.', 'I’ll <b>seek for</b> that book <b>at once</b>/<b>immediately</b>.', { vi: 'Tôi sẽ đi tìm cuốn sách đó ngay.' }), a: 0, w: 'Đổi hai chỗ, chỗ nào cũng là từ đồng nghĩa: *look for* – *seek*, *right now* – *at once*/*immediately*. Ghi chú thêm: *seek* thường đi thẳng với tân ngữ, không cần *for*, và trang trọng hơn *look for*: *I’ll seek that book*.' },
+          { q: AB('Steve <b>hugged</b> Jane.', 'Steve <b>gave</b> Jane <b>a hug</b>.', { vi: 'Steve ôm Jane.' }), a: 0, w: 'Động từ *hug* được thay bằng cụm *give … a hug* cùng nghĩa.' },
+          { q: AB(['John is the <b>parent</b> of James.', 'John là cha của James.'], ['James is the <b>child</b> of John.', 'James là con của John.']), a: 1, w: '*Parent* và *child* nhìn cùng một quan hệ từ hai phía.' },
+          { q: AB(['My father <b>owns</b> this car.', 'Cha tôi sở hữu chiếc xe này.'], ['This car <b>belongs to</b> my father.', 'Chiếc xe này thuộc về cha tôi.']), a: 1, w: '*Own* ‘sở hữu’ và *belong to* ‘thuộc về’ ngược chiều nhau: người có vật, vật thuộc về người.' },
+          { q: AB(['John <b>sold</b> the book <b>to</b> David.', 'John bán cuốn sách cho David.'], ['David <b>bought</b> the book <b>from</b> John.', 'David mua cuốn sách của John.']), a: 1, w: 'Đổi *sell* thành *buy* thì phải đổi luôn *to* thành *from*: người bán và người mua đổi chỗ cho nhau.' },
+          { q: AB(['Steve <b>hugged</b> Jane.', 'Steve ôm Jane.'], ['Jane <b>was hugged</b> by Steve.', 'Jane được Steve ôm.']), a: 2, w: 'Chủ động chuyển thành bị động. Vẫn là động từ *hug*.' },
+          { q: AB('We <b>had hardly begun</b> our work when it rained.', '<b>Hardly had we begun</b> our work when it rained.', { vi: 'Chúng tôi vừa mới bắt đầu làm thì trời mưa.' }), a: 2, w: '*Hardly* được đưa lên đầu câu, kéo theo **đảo ngữ**: *had* đứng trước *we*.' },
+          { q: AB('<b>Sitting</b> in one place for so long is very uncomfortable.', '<b>It</b> is very uncomfortable <b>to sit</b> in one place for so long.', { vi: 'Ngồi một chỗ lâu như thế rất khó chịu.' }), a: 2, w: 'Chủ ngữ dài được dời ra cuối, *it* đứng thế chỗ. Xem [Cú pháp học, mục 17](#syntax-u2-12).' },
+          { q: AB(['I saw Ted at the party.', 'Tôi gặp Ted ở bữa tiệc.'], ['<b>It was Ted that</b> I saw at the party.', 'Người tôi gặp ở bữa tiệc là Ted.']), a: 2, w: 'Câu (b) là **câu chẻ** (*cleft sentence*), nhấn vào *Ted*.' },
+          { q: AB('The nearest service station is 50 miles <b>away</b>.', '<b>It</b> is 50 miles <b>to</b> the nearest service station.', { vi: 'Trạm xăng gần nhất cách đây 50 dặm.' }), a: 2, w: 'Câu (b) dùng *it* chỉ khoảng cách làm chủ ngữ.' },
+          { q: AB('<b>Jenny and Kevin</b> are twins.', '<b>Kevin and Jenny</b> are twins.', { vi: 'Jenny và Kevin là anh em sinh đôi.' }), a: 2, w: 'Chỉ đổi thứ tự hai tên nối bằng *and*.' },
+          { q: AB('They had a wonderful holiday <b>even though the weather was bad</b>.', '<b>Despite/In spite of the bad weather</b>, they had a wonderful holiday.', 'They had a wonderful holiday, <b>despite the bad weather</b>.', 'They had a wonderful holiday <b>in spite of the bad weather</b>.', { vi: 'Họ có một kỳ nghỉ tuyệt vời dù thời tiết xấu.' }), a: 2, w: 'Mệnh đề *even though the weather was bad* rút lại thành cụm giới từ *despite the bad weather*. Các câu (b), (c), (d) còn khác nhau ở chỗ đặt cụm này đầu câu hay cuối câu.' },
+          { q: AB(['<b>Bachelors prefer red-haired girls</b>.', 'Đàn ông độc thân thích các cô gái tóc đỏ hơn.'], ['<b>Girls with red hair are preferred by unmarried men</b>.', 'Các cô gái có mái tóc đỏ được đàn ông chưa vợ thích hơn.']), a: 3, w: '**Từ**: *bachelors* → *unmarried men*, *red-haired girls* → *girls with red hair*. **Cấu trúc**: chủ động → bị động.' },
+          { q: AB(['Sam <b>sliced</b> the salami <b>with a knife</b>.', 'Sam thái xúc xích Ý bằng dao.'], ['Sam <b>used a knife to slice</b> the salami.', 'Sam dùng dao để thái xúc xích Ý.']), a: 3, w: '*With* được thay bằng động từ *use*, và *slice* chuyển thành động từ nguyên mẫu có *to* chỉ mục đích.' },
+          { q: AB(['<b>Considering your condition</b>, we won’t press charges.', 'Xét tình trạng của anh, chúng tôi sẽ không kiện.'], ['<b>Under the circumstances</b>, we won’t press charges.', 'Trong hoàn cảnh này, chúng tôi sẽ không kiện.']), a: 3, w: 'Cụm phân từ được thay bằng cụm giới từ có từ ngữ khác hẳn. Câu (b) nói chung chung hơn: ‘trong hoàn cảnh này’.' },
+          { q: AB(['The laser <b>has a wide variety of applications</b>.', 'Tia laser có rất nhiều ứng dụng khác nhau.'], ['As we have seen, <b>the uses of the laser are numerous</b>.', 'Như ta đã thấy, công dụng của tia laser rất nhiều.']), a: 3, w: '*a wide variety of applications* → *uses … numerous*, và tân ngữ của câu (a) thành chủ ngữ của câu (b).' },
+          { q: AB(['In order to make a good impression at a job interview, <b>you should prepare well</b> for the interview.', 'Muốn gây ấn tượng tốt khi phỏng vấn xin việc, bạn nên chuẩn bị kỹ cho buổi phỏng vấn.'], ['As you can see, <b>it is necessary to be well prepared</b> for the job interview.', 'Như bạn thấy, cần chuẩn bị kỹ cho buổi phỏng vấn xin việc.']), a: 3, w: '*you should prepare well* → *it is necessary to be well prepared*. Câu (b) bỏ bớt ý ‘gây ấn tượng tốt’.' },
+          { q: AB(['Synonyms, words that have the same basic meaning, <b>do not always have the same emotional meaning</b>.', 'Từ đồng nghĩa là những từ có cùng nghĩa cơ bản, nhưng không phải lúc nào cũng cùng sắc thái tình cảm.'], ['Many so-called synonyms <b>are not really synonyms at all</b>.', 'Nhiều từ gọi là đồng nghĩa thật ra chẳng đồng nghĩa chút nào.']), a: 3, w: 'Câu (b) rút thành một nhận xét gắt hơn: nhiều từ gọi là đồng nghĩa thật ra không đồng nghĩa.' },
+          { q: AB(['The composition proficiency requirements as now stated <b>should not apply</b>.', 'Không nên áp dụng yêu cầu về trình độ viết như đang quy định.'], ['I would propose that the standard used to judge international student papers <b>be relaxed or done away with</b>.', 'Tôi đề nghị nới lỏng hoặc bỏ hẳn chuẩn dùng để chấm bài viết của sinh viên quốc tế.']), a: 3, w: 'Câu (b) nói rõ hơn: nới lỏng hoặc bỏ chuẩn chấm bài của sinh viên quốc tế.' },
+          { q: AB(['Although Grants Pass, Oregon, is a fairly small town, <b>it offers much to amuse summer visitors</b>.', 'Grants Pass, bang Oregon, tuy là một thị trấn khá nhỏ nhưng có nhiều trò vui cho khách du lịch mùa hè.'], ['If you want to give your family <b>a nice, wholesome vacation</b>, try visiting Grants Pass, Oregon.', 'Nếu muốn cả nhà có một kỳ nghỉ vui và lành mạnh, hãy thử ghé Grants Pass, bang Oregon.']), a: 3, w: 'Câu (b) đổi lời nhận xét thành lời mời.' },
         ],
       }),
       fix('Câu 21(b) sách in *the **use** of the laser **is** numerous*. *Numerous* ‘nhiều’ cần danh từ số nhiều: *the **uses** of the laser **are** numerous*.', '103'),
@@ -321,44 +325,44 @@
         en: 'Use ⇒ to show one-way entailment and ⇔ to show two-way entailment in each of the following pairs of sentences.', vi: 'Dùng ⇒ cho kéo theo một chiều và ⇔ cho kéo theo hai chiều.',
         note: 'Cách thử: từ (a) suy ra (b) được rồi, giờ đi ngược lại xem. Nếu (b) đúng, (a) **có bắt buộc** đúng không?',
         items: [
-          { q: AB('John is a <b>bachelor</b>.', 'John is a <b>man</b>.'), a: 0, w: 'Độc thân (nam) thì là đàn ông. Đàn ông thì chưa chắc độc thân.' },
-          { q: AB('I’m wearing black <b>boots</b>.', 'I’m wearing black <b>footwear</b>.'), a: 0, w: 'Ủng, bốt là một loại đồ đi ở chân. Đồ đi ở chân có thể là giày, dép.' },
-          { q: AB('Mary owns <b>three</b> houses.', 'Mary owns <b>a</b> house.'), a: 0, w: 'Có ba căn nhà thì có một căn. Có một căn thì chưa chắc có ba.' },
-          { q: AB('Alvin is Mary’s <b>husband</b>.', 'Mary is <b>married</b>.'), a: 0, w: 'Mary có chồng, nhưng chồng cô chưa chắc là Alvin.' },
-          { q: AB('The wolf <b>killed</b> the bear.', 'The bear <b>is dead</b>.'), a: 0, w: 'Con gấu chết, nhưng có thể vì bệnh hoặc do kẻ khác giết.' },
-          { q: AB('My father <b>owns</b> this car.', 'This car <b>belongs to</b> my father.'), a: 1, w: '*Own* và *belong to* là cặp nghịch đảo.' },
-          { q: AB('I gave Erin the summons.', 'I gave the summons to Erin.'), a: 1, w: 'Tôi đưa trát toà cho Erin. Hai trật tự tân ngữ, cùng một mệnh đề.' },
-          { q: AB('John is the <b>parent</b> of James.', 'James is the <b>child</b> of John.'), a: 1, w: '*Parent* và *child* là cặp nghịch đảo.' },
-          { q: AB('<b>Jenny and Kevin</b> are twins.', '<b>Kevin and Jenny</b> are twins.'), a: 1, w: 'Sinh đôi là quan hệ qua lại; đổi thứ tự tên không đổi nghĩa.' },
-          { q: AB('The bear <b>killed</b> the wolf.', 'The wolf <b>was killed</b> by the bear.'), a: 1, w: 'Chủ động và bị động của cùng một câu.' },
-          { q: AB('<b>Eliza</b> plays <b>the flute</b>.', '<b>Someone</b>/<b>Eliza</b> plays <b>a musical instrument</b>.'), a: 0, w: 'Sáo là một nhạc cụ, Eliza là một người. Chơi một nhạc cụ thì có thể là đàn, là trống.' },
-          { q: AB('<b>Alan</b> planted <b>roses</b>.', '<b>Someone</b>/<b>Alan</b> planted <b>flowers</b>.'), a: 0, w: 'Hồng là hoa. Trồng hoa thì chưa chắc trồng hồng.' },
-          { q: AB('<b>All</b> dogs have fleas.', '<b>My</b> dog has fleas. / <b>Some</b> dogs have fleas.'), a: 0, w: 'Con chó nào cũng có bọ chét thì chó của tôi cũng có. Ngược lại, chó của tôi có thì chưa nói được gì về mọi con chó.' },
-          { q: AB('My uncle <b>teaches at the community college</b>.', 'My uncle is <b>a teacher</b>.'), a: 0, w: 'Bác tôi dạy ở trường cao đẳng cộng đồng thì bác là giáo viên. Là giáo viên thì có thể dạy ở chỗ khác.' },
-          { q: AB('My pet cobra <b>likes the taste of</b> chocolate.', 'My pet cobra <b>finds</b> chocolate <b>tasty</b>.'), a: [0, 1], w: 'Đáp án của sách là ⇒. Nhưng ⇔ cũng rất có lý, nên trang này chấp nhận cả hai. Con rắn hổ mang cưng của tôi thích vị sô-cô-la, tức là nó thấy sô-cô-la ngon, và ngược lại cũng vậy. Khó hình dung ra tình huống mà chỉ một trong hai câu đúng.' },
-          { q: AB('The Joneses <b>sold</b> their house <b>to</b> the Cruses.', 'The Cruses <b>bought</b> the house <b>from</b> the Joneses.'), a: 1, w: '*Sell* và *buy* là cặp nghịch đảo. Có người bán thì có người mua.' },
-          { q: AB('<b>Some</b> countries have <b>no</b> coastline.', '<b>Not all</b> countries have <b>a</b> coastline.'), a: 1, w: 'Một số nước không có bờ biển, tức là không phải nước nào cũng có.' },
-          { q: AB('I saw Ted at the party.', 'It was Ted that I saw at the party.'), a: 1, w: 'Câu thường và câu chẻ; chỉ khác chỗ nhấn.' },
-          { q: AB('It is 50 miles to the nearest service station.', 'The nearest service station is 50 miles away.'), a: 1, w: 'Cùng một khoảng cách, hai khuôn câu.' },
-          { q: AB('<b>Bachelors prefer</b> red-haired girls.', 'Girls with red hair <b>are preferred by unmarried men</b>.'), a: 1, w: 'Hai câu này phỏng nghĩa cho nhau (bài 31, câu 18), nên kéo theo hai chiều.' },
+          { q: AB(['John is a <b>bachelor</b>.', 'John là đàn ông độc thân.'], ['John is a <b>man</b>.', 'John là đàn ông.']), a: 0, w: 'Độc thân (nam) thì là đàn ông. Đàn ông thì chưa chắc độc thân.' },
+          { q: AB(['I’m wearing black <b>boots</b>.', 'Tôi đang đi bốt đen.'], ['I’m wearing black <b>footwear</b>.', 'Tôi đang đi giày dép màu đen.']), a: 0, w: 'Bốt là một loại giày dép. Nhưng giày dép màu đen thì có thể là dép, là giày thấp cổ.' },
+          { q: AB(['Mary owns <b>three</b> houses.', 'Mary có ba căn nhà.'], ['Mary owns <b>a</b> house.', 'Mary có một căn nhà.']), a: 0, w: 'Có ba căn nhà thì có một căn. Có một căn thì chưa chắc có ba.' },
+          { q: AB(['Alvin is Mary’s <b>husband</b>.', 'Alvin là chồng của Mary.'], ['Mary is <b>married</b>.', 'Mary đã có chồng.']), a: 0, w: 'Mary có chồng, nhưng chồng cô chưa chắc là Alvin.' },
+          { q: AB(['The wolf <b>killed</b> the bear.', 'Con sói giết con gấu.'], ['The bear <b>is dead</b>.', 'Con gấu đã chết.']), a: 0, w: 'Con gấu chết, nhưng có thể vì bệnh hoặc do kẻ khác giết.' },
+          { q: AB(['My father <b>owns</b> this car.', 'Cha tôi sở hữu chiếc xe này.'], ['This car <b>belongs to</b> my father.', 'Chiếc xe này thuộc về cha tôi.']), a: 1, w: '*Own* và *belong to* là cặp nghịch đảo: cùng một quan hệ, một câu kể từ phía người, một câu kể từ phía vật.' },
+          { q: AB(['I gave Erin the summons.', 'Tôi đưa Erin tờ trát toà.'], ['I gave the summons to Erin.', 'Tôi đưa tờ trát toà cho Erin.']), a: 1, w: 'Hai trật tự tân ngữ, cùng một mệnh đề.' },
+          { q: AB(['John is the <b>parent</b> of James.', 'John là cha của James.'], ['James is the <b>child</b> of John.', 'James là con của John.']), a: 1, w: '*Parent* và *child* là cặp nghịch đảo: có cha thì có con, và ngược lại.' },
+          { q: AB(['<b>Jenny and Kevin</b> are twins.', 'Jenny và Kevin là anh em sinh đôi.'], ['<b>Kevin and Jenny</b> are twins.', 'Kevin và Jenny là anh em sinh đôi.']), a: 1, w: 'Sinh đôi là quan hệ qua lại; đổi thứ tự tên không đổi nghĩa.' },
+          { q: AB(['The bear <b>killed</b> the wolf.', 'Con gấu giết con sói.'], ['The wolf <b>was killed</b> by the bear.', 'Con sói bị con gấu giết.']), a: 1, w: 'Chủ động và bị động của cùng một câu.' },
+          { q: AB(['<b>Eliza</b> plays <b>the flute</b>.', 'Eliza thổi sáo.'], ['<b>Someone</b>/<b>Eliza</b> plays <b>a musical instrument</b>.', 'Có người chơi nhạc cụ. / Eliza chơi nhạc cụ.']), a: 0, w: 'Sáo là một nhạc cụ, Eliza là một người. Chơi một nhạc cụ thì có thể là đàn, là trống.' },
+          { q: AB(['<b>Alan</b> planted <b>roses</b>.', 'Alan trồng hoa hồng.'], ['<b>Someone</b>/<b>Alan</b> planted <b>flowers</b>.', 'Có người trồng hoa. / Alan trồng hoa.']), a: 0, w: 'Hồng là hoa. Trồng hoa thì chưa chắc trồng hồng.' },
+          { q: AB(['<b>All</b> dogs have fleas.', 'Con chó nào cũng có bọ chét.'], ['<b>My</b> dog has fleas. / <b>Some</b> dogs have fleas.', 'Con chó của tôi có bọ chét. / Một số con chó có bọ chét.']), a: 0, w: 'Con chó nào cũng có bọ chét thì chó của tôi cũng có. Ngược lại, chó của tôi có thì chưa nói được gì về mọi con chó.' },
+          { q: AB(['My uncle <b>teaches at the community college</b>.', 'Bác tôi dạy ở trường cao đẳng cộng đồng.'], ['My uncle is <b>a teacher</b>.', 'Bác tôi là giáo viên.']), a: 0, w: 'Dạy ở trường thì là giáo viên. Là giáo viên thì có thể dạy ở chỗ khác.' },
+          { q: AB(['My pet cobra <b>likes the taste of</b> chocolate.', 'Con rắn hổ mang cưng của tôi thích vị sô-cô-la.'], ['My pet cobra <b>finds</b> chocolate <b>tasty</b>.', 'Con rắn hổ mang cưng của tôi thấy sô-cô-la ngon.']), a: [0, 1], w: 'Đáp án của sách là ⇒. Nhưng ⇔ cũng rất có lý, nên trang này chấp nhận cả hai. Thích vị sô-cô-la tức là thấy sô-cô-la ngon, và ngược lại cũng vậy. Khó hình dung ra tình huống mà chỉ một trong hai câu đúng.' },
+          { q: AB(['The Joneses <b>sold</b> their house <b>to</b> the Cruses.', 'Nhà Jones bán căn nhà của họ cho nhà Cruse.'], ['The Cruses <b>bought</b> the house <b>from</b> the Joneses.', 'Nhà Cruse mua căn nhà ấy của nhà Jones.']), a: 1, w: '*Sell* và *buy* là cặp nghịch đảo. Có người bán thì có người mua.' },
+          { q: AB(['<b>Some</b> countries have <b>no</b> coastline.', 'Một số nước không có bờ biển.'], ['<b>Not all</b> countries have <b>a</b> coastline.', 'Không phải nước nào cũng có bờ biển.']), a: 1, w: '‘Một số không có’ chính là ‘không phải tất cả đều có’: hai cách nói cho cùng một sự thật (bài 31, câu 3).' },
+          { q: AB(['I saw Ted at the party.', 'Tôi gặp Ted ở bữa tiệc.'], ['It was Ted that I saw at the party.', 'Người tôi gặp ở bữa tiệc là Ted.']), a: 1, w: 'Câu thường và câu chẻ; chỉ khác chỗ nhấn.' },
+          { q: AB(['It is 50 miles to the nearest service station.', 'Từ đây đến trạm xăng gần nhất là 50 dặm.'], ['The nearest service station is 50 miles away.', 'Trạm xăng gần nhất cách đây 50 dặm.']), a: 1, w: 'Cùng một khoảng cách, hai khuôn câu.' },
+          { q: AB(['<b>Bachelors prefer</b> red-haired girls.', 'Đàn ông độc thân thích các cô gái tóc đỏ hơn.'], ['Girls with red hair <b>are preferred by unmarried men</b>.', 'Các cô gái có mái tóc đỏ được đàn ông chưa vợ thích hơn.']), a: 1, w: 'Hai câu này phỏng nghĩa cho nhau (bài 31, câu 18), nên kéo theo hai chiều.' },
         ],
       }),
       fix('Câu 16 sách in *The **Jones** sold their house …*. Tên một gia đình phải ở số nhiều: *the **Joneses***.', '107'),
       ex({
-        id: 'e33', no: 33, pg: '108', key: 'trang 207', type: 'choice', opts: ['*Paraphrase*<small>phỏng nghĩa</small>', '*Contradiction*<small>mâu thuẫn</small>', '*Entailment* ⇒<small>(a) kéo theo (b)</small>'],
+        id: 'e33', no: 33, pg: '108', key: 'trang 207', type: 'choice', opts: ['*Paraphrase*<small>phỏng nghĩa</small>', '*Contradiction*<small>mâu thuẫn</small>', '*Entailment* ⇒<small>kéo theo một chiều</small>'],
         en: 'What sense relation holds between the two sentences in each of the following pairs?', vi: 'Hai câu trong mỗi cặp sau có quan hệ gì về nghĩa?',
         note: 'Hỏi lần lượt. (a) và (b) cùng đúng được không? Không: **mâu thuẫn**. Suy được cả hai chiều: **phỏng nghĩa**. Chỉ suy được từ (a) sang (b): **kéo theo một chiều**.',
         items: [
-          { q: AB('<b>Tom</b> is married to <b>Mary</b>.', '<b>Mary</b> is married to <b>Tom</b>.'), a: 0, w: 'Kết hôn là quan hệ qua lại. Hai câu cùng một mệnh đề.' },
-          { q: AB('<b>John</b> is the father of <b>Neil</b>.', '<b>Neil</b> is the father of <b>John</b>.'), a: 1, w: 'John đã là cha của Neil thì Neil không thể là cha của John.' },
-          { q: AB('Dick is <b>a bachelor</b>.', 'Dick is <b>a man</b>.'), a: 2, w: '*Bachelor* là hạ danh của *man*.' },
-          { q: AB('<b>Gina</b> plays <b>tennis</b>.', '<b>Someone</b>/<b>Gina</b> plays <b>sports</b>.'), a: 2, w: 'Quần vợt là một môn thể thao, Gina là một người.' },
-          { q: AB('Kevin <b>boiled</b> an egg.', 'Kevin <b>cooked</b> an egg.'), a: 2, w: 'Luộc là một cách nấu. Nấu thì có thể là chiên. Xem lại [mục 2.9](#sem-u2-9).' },
-          { q: AB('Jim is fatter than Ed and Ed is fatter than Bob.', 'Jim is fatter than Bob.'), a: 2, w: 'Hơn thì cộng dồn được: Jim hơn Ed, Ed hơn Bob, vậy Jim hơn Bob. Chỉ biết Jim béo hơn Bob thì chưa biết gì về Ed.' },
-          { q: AB('<b>Some</b> of the students came to my party.', '<b>Not all</b> of the students came to my party.'), a: 0, w: 'Đáp án của sách là phỏng nghĩa. Ghi chú thêm: nói cho thật chặt thì câu (a) **không** kéo theo câu (b). Ta vẫn có thể nói: *Some of the students came; in fact, all of them did* ‘Có mấy em tới; thật ra là tới hết’. Ý ‘không phải tất cả’ ở đây là một [hàm ngôn](#sem-u4-5), không phải điều được kéo theo ([Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/archives/spr2019/entries/implicature)).' },
-          { q: AB('The fly was <b>over</b> the wall.', 'The wall was <b>under</b> the fly.'), a: 0, w: '*Over* và *under* là cặp nghịch đảo, và cả hai đều không chạm. So với *on* ở bài 28, câu 3.' },
-          { q: AB('Jane is <b>a spinster</b>.', 'Jane is <b>married</b>.'), a: 1, w: '*Spinster* là phụ nữ chưa chồng.' },
-          { q: AB('The beetle is <b>alive</b>.', 'The beetle is <b>dead</b>.'), a: 1, w: '*Alive* và *dead* là cặp trái nghĩa lưỡng phân: đúng cái này thì sai cái kia.' },
+          { q: AB(['<b>Tom</b> is married to <b>Mary</b>.', 'Tom đã kết hôn với Mary.'], ['<b>Mary</b> is married to <b>Tom</b>.', 'Mary đã kết hôn với Tom.']), a: 0, w: 'Kết hôn là quan hệ qua lại. Hai câu cùng một mệnh đề.' },
+          { q: AB(['<b>John</b> is the father of <b>Neil</b>.', 'John là cha của Neil.'], ['<b>Neil</b> is the father of <b>John</b>.', 'Neil là cha của John.']), a: 1, w: 'John đã là cha của Neil thì Neil không thể là cha của John.' },
+          { q: AB(['Dick is <b>a bachelor</b>.', 'Dick là đàn ông độc thân.'], ['Dick is <b>a man</b>.', 'Dick là đàn ông.']), a: 2, w: '*Bachelor* là hạ danh của *man*: độc thân (nam) thì chắc chắn là đàn ông, còn là đàn ông thì có thể đã có vợ.' },
+          { q: AB(['<b>Gina</b> plays <b>tennis</b>.', 'Gina chơi quần vợt.'], ['<b>Someone</b>/<b>Gina</b> plays <b>sports</b>.', 'Có người chơi thể thao. / Gina chơi thể thao.']), a: 2, w: 'Quần vợt là một môn thể thao, Gina là một người. Chơi thể thao thì chưa chắc là chơi quần vợt.' },
+          { q: AB(['Kevin <b>boiled</b> an egg.', 'Kevin luộc một quả trứng.'], ['Kevin <b>cooked</b> an egg.', 'Kevin nấu chín một quả trứng.']), a: 2, w: 'Luộc là một cách nấu. Nấu thì có thể là chiên. Xem lại [mục 2.9](#sem-u2-9).' },
+          { q: AB(['Jim is fatter than Ed and Ed is fatter than Bob.', 'Jim béo hơn Ed và Ed béo hơn Bob.'], ['Jim is fatter than Bob.', 'Jim béo hơn Bob.']), a: 2, w: 'Hơn thì cộng dồn được: Jim hơn Ed, Ed hơn Bob, vậy Jim hơn Bob. Chỉ biết Jim béo hơn Bob thì chưa biết gì về Ed.' },
+          { q: AB(['<b>Some</b> of the students came to my party.', 'Một số sinh viên đã tới dự tiệc của tôi.'], ['<b>Not all</b> of the students came to my party.', 'Không phải sinh viên nào cũng tới dự tiệc của tôi.']), a: 0, w: 'Đáp án của sách là phỏng nghĩa. Ghi chú thêm: nói cho thật chặt thì câu (a) **không** kéo theo câu (b). Ta vẫn có thể nói: *Some of the students came; in fact, all of them did* ‘Có mấy em tới; thật ra là tới hết’. Ý ‘không phải tất cả’ ở đây là một [hàm ngôn](#sem-u4-5), không phải điều được kéo theo ([Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/archives/spr2019/entries/implicature)).' },
+          { q: AB(['The fly was <b>over</b> the wall.', 'Con ruồi ở phía trên bức tường.'], ['The wall was <b>under</b> the fly.', 'Bức tường ở phía dưới con ruồi.']), a: 0, w: '*Over* và *under* là cặp nghịch đảo, và cả hai đều không chạm. So với *on* ở bài 28, câu 3.' },
+          { q: AB(['Jane is <b>a spinster</b>.', 'Jane là phụ nữ chưa chồng.'], ['Jane is <b>married</b>.', 'Jane đã kết hôn.']), a: 1, w: '*Spinster* là phụ nữ chưa chồng. Đã chưa chồng thì không thể cùng lúc là người đã kết hôn.' },
+          { q: AB(['The beetle is <b>alive</b>.', 'Con bọ cánh cứng còn sống.'], ['The beetle is <b>dead</b>.', 'Con bọ cánh cứng đã chết.']), a: 1, w: '*Alive* và *dead* là cặp trái nghĩa lưỡng phân: đúng cái này thì sai cái kia.' },
         ],
       }),
       sum(

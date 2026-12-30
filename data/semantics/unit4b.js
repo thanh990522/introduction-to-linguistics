@@ -97,7 +97,7 @@
   });
 
   /* =============== 4.2 (b) =============== */
-  const MX = ['Chất<small>Quality</small>', 'Lượng<small>Quantity</small>', 'Quan yếu<small>Relevance</small>', 'Phương thức<small>Manner</small>'];
+  const MX = ['*Quality*<small>chất</small>', '*Quantity*<small>lượng</small>', '*Relevance*<small>quan yếu</small>', '*Manner*<small>phương thức</small>'];
   const R = (n, a, en, vi, b, en2, vi2, ans, avi, why) => ({ q: D([a, `‘${en}’`, `‘${vi}’`], [b, `‘${en2}’`, `‘${vi2}’`, 1]), a: ans, w: `${avi}<br>${why}` });
   page({
     id: 'u4-6', nav: '4.2 (b) Bốn phương châm hội thoại', short: '4.2.4–4.2.5', en: 'The co-operative principle', vi: 'Nguyên tắc hợp tác và bốn phương châm hội thoại', pg: '132–142',
@@ -209,7 +209,7 @@
   });
 
   /* =============== 4.2.6 và 4.3 =============== */
-  const PI = ['P<small>tiền giả định</small>', 'I<small>hàm ngôn</small>'];
+  const PI = ['P: *presupposition*<small>tiền giả định</small>', 'I: *implicature*<small>hàm ngôn</small>'];
   const J = (l, inf, ivi, a, why) => ({ q: D(...l) + Q(`(${inf})`, ivi), a, w: why });
   page({
     id: 'u4-7', nav: '4.2 (c), 4.3 Tiền giả định hay hàm ngôn?', short: '4.2.6–4.3', en: 'Presupposition or implicature?', vi: 'Phân biệt tiền giả định với hàm ngôn; hàm ngôn ước định', pg: '142–145',
@@ -288,7 +288,7 @@
         ['**Hàm ngôn ước định** +><br>*conventional implicature*', 'một số từ: *but, even, yet, and*…', 'không', '*Even John came* +> *We didn’t expect him*'],
       ] }),
       ex({
-        id: 'q14', title: 'Tự kiểm tra: loại nào trong bốn?', own: extra, type: 'choice', cols: 2, opts: ['kéo theo', 'tiền giả định', 'hàm ngôn hội thoại', 'hàm ngôn ước định'],
+        id: 'q14', title: 'Tự kiểm tra: loại nào trong bốn?', own: extra, type: 'choice', cols: 2, opts: ['*Entailment*<small>kéo theo</small>', '*Presupposition*<small>tiền giả định</small>', '*Conversational implicature*<small>hàm ngôn hội thoại</small>', '*Conventional implicature*<small>hàm ngôn ước định</small>'],
         en: 'What kind of extra meaning is the sentence in brackets?', vi: 'Câu trong ngoặc là loại nghĩa thêm nào?',
         items: [
           { q: Q('‘My bike was stolen.’', '‘Xe đạp của tôi bị lấy cắp.’') + Q('(I had a bike.)', 'Tôi có một chiếc xe đạp.'), a: 1, w: '*My bike*: cụm sở hữu. Nói ‘Xe đạp của tôi **không** bị lấy cắp’ thì tôi vẫn có xe.' },

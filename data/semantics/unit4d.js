@@ -6,7 +6,7 @@
 
   /* =============== 4.5 =============== */
   /* Exercise 43, 44: câu có vị từ viết hoa như trong sách */
-  const PC = ['P: hành ngôn<small>performative</small>', 'C: nhận định<small>constative</small>'];
+  const PC = ['P: *performative*<small>hành ngôn</small>', 'C: *constative*<small>nhận định</small>'];
   const P = (en, vi, a, why) => ({ q: Q(`‘${en}’`, `‘${vi}’`), a, w: why });
   const H = (en, vi, a, why) => ({ q: Q(`‘${en.replace('( )', '(&nbsp;&nbsp;&nbsp;&nbsp;)')}’`, `‘${vi}’`), a: a ? 0 : 1, w: (a ? '' : '{*}') + `*${en.replace('( )', '**hereby**').replace(/([A-Z]{2,})/g, (m) => m.toLowerCase())}* ${a ? '' : 'nghe không được. '}` + why });
   const B45 = (n, en, vi, a, why) => ({ n, q: Q(en, vi), a, w: why });
@@ -173,7 +173,7 @@
       ] }),
       fix('Trang 172 in *the co-**operation** principle*; các mục trước gọi là *the co-**operative** principle* ‘nguyên tắc hợp tác’.', '172'),
       ex({
-        id: 'q16', title: 'Tự kiểm tra: chọn câu hợp tình', own: extra, type: 'choice', opts: ['Tán đồng<small>approbation maxim</small>', 'Xử trí<small>tact maxim</small>'],
+        id: 'q16', title: 'Tự kiểm tra: chọn câu hợp tình', own: extra, type: 'choice', opts: ['*Approbation maxim*<small>phương châm tán đồng</small>', '*Tact maxim*<small>phương châm xử trí</small>'],
         en: 'Which politeness maxim is the speaker following?', vi: 'Người nói đang theo phương châm lịch sự nào?',
         items: [
           { q: Q('‘What a lovely garden you have!’', '‘Vườn nhà bác đẹp quá!’'), a: 0, w: 'Thêm lời **khen** cho người nghe.' },
@@ -284,7 +284,7 @@
       fix('Trang 174: *a number of overlapping **distinction*** phải là *distinction**s***. Trang 175: *projection that now will apply* có lẽ là *project**ing** that*; *when he/she actually records the **word*** có lẽ là *word**s***. Trang 176 viết *then* áp dụng cho “both past in 10(a) and **present** in 10(b)”; xét theo ví dụ 10(b), phải là ***future*** ‘tương lai’.', '174–176'),
 
       ex({
-        id: 'q18', title: 'Tự kiểm tra: từ in đậm trỏ vào đâu?', own: extra, type: 'choice', cols: 2, opts: ['Người<small>personal</small>', 'Không gian<small>spatial</small>', 'Thời gian<small>temporal</small>'],
+        id: 'q18', title: 'Tự kiểm tra: từ in đậm trỏ vào đâu?', own: extra, type: 'choice', cols: 2, opts: ['*Personal*<small>chỉ người</small>', '*Spatial*<small>chỉ không gian</small>', '*Temporal*<small>chỉ thời gian</small>'],
         en: 'What kind of deixis is it?', vi: 'Đây là loại trực chỉ nào?',
         items: [
           { q: Q('‘Put the box over **there**.’', '‘Đặt cái hộp ở đằng kia.’'), a: 1, w: '*There*: một chỗ xa người nói.' },

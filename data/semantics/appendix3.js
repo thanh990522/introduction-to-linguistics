@@ -99,7 +99,7 @@
         ['217', '*coffe*', '*coffe**e***', 'Bài tập 40, câu 7'],
         ['218', '(12) in thừa một dấu nháy', '*Certainly. Why don’t you take a seat?*', 'Bài tập 40'],
         ['223', '*What does the sign say, Mum.*', 'thêm dấu hỏi', 'Bài tập 41, câu 7'],
-        ['226', '*permorfative*', '*per**form**ative*', 'Từ thứ 21 trong danh sách thuật ngữ'],
+        ['226', '*permorfative*', '*per**form**ative*', 'Bài tập 45, câu 21'],
       ]),
 
       h('6', 'Word list and bibliography', 'Danh sách thuật ngữ và thư mục', '227–254'),

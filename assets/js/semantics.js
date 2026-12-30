@@ -70,11 +70,11 @@
         <ul>${up.length ? `<li>Là <b>hạ danh</b> của ${list(up)}${up.length > 1 ? `; hạ danh <b>trực tiếp</b> của ${nm(up[0])}` : ''}. Đọc: ${nm(n)} là ${kind} ${nm(up[0])}.</li>` : '<li>Đứng cao nhất trong sơ đồ này, không là hạ danh của từ nào ở đây.</li>'}
         ${k.length ? `<li>Là <b>thượng danh</b> của ${list(k)}.</li>` : '<li>Không có hạ danh nào trong sơ đồ này.</li>'}
         ${sib.length ? `<li>Cùng cấp với ${list(sib)}.</li>` : ''}</ul></div></div>`;
-      el.querySelectorAll('.hyl').forEach((b) => {
+      el.querySelectorAll('.hyl[data-at]').forEach((b) => {
         const a = b.dataset.at;
         b.setAttribute('aria-pressed', a === at);
-        if (a !== at && at.startsWith(a + '.')) b.classList.add('up');
-        if (a !== at && a.startsWith(at + '.')) b.classList.add('dn');
+        if (a !== at && at.startsWith(a + '.')) b.classList.add('hup');
+        if (a !== at && a.startsWith(at + '.')) b.classList.add('hdn');
       });
       fitAll(el);
       if (focus) back(el, `[data-at="${at}"]`);

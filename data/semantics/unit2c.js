@@ -100,7 +100,7 @@
       ex({
         id: 'x1', title: 'Tự kiểm tra: so sánh kiểu gì?', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2,
         en: 'Plain comparison, simile, metaphor or personification?', vi: 'So sánh thường, tỷ dụ, ẩn dụ hay nhân cách hoá?',
-        opts: ['So sánh thường', 'Tỷ dụ', 'Ẩn dụ', 'Nhân cách hoá'],
+        opts: ['*Comparison*<small>so sánh thường</small>', '*Simile*<small>tỷ dụ</small>', '*Metaphor*<small>ẩn dụ</small>', '*Personification*<small>nhân cách hoá</small>'],
         items: [
           { q: Q('This lake is deeper than that one.', 'Hồ này sâu hơn hồ kia.'), a: 0, w: 'So hai độ sâu có thật. Không có nghĩa bóng, nên không phải tỷ dụ.' },
           { q: Q('The children were like a flock of sparrows.', 'Bọn trẻ như một bầy chim sẻ.'), a: 1, w: 'Có *like*, và điều được so là sự ríu rít, nhanh nhảu chứ không phải lông cánh.' },
@@ -218,7 +218,7 @@
       ex({
         id: 'x1', title: 'Tự kiểm tra: giống nhau, gắn liền hay một phần?', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2,
         en: 'Metaphor, metonymy or synecdoche?', vi: 'Từ in đậm là ẩn dụ, hoán dụ hay cải dung?',
-        opts: ['Ẩn dụ', 'Hoán dụ', 'Cải dung'],
+        opts: ['*Metaphor*<small>ẩn dụ</small>', '*Metonymy*<small>hoán dụ</small>', '*Synecdoche*<small>cải dung</small>'],
         items: [
           { q: Q('We need some new **faces** in the team.', 'Đội cần vài gương mặt mới.'), a: 2, w: 'Gương mặt là một phần của con người, ở đây chỉ cả người: thành viên mới.' },
           { q: Q('**Downing Street** has not replied yet.', 'Phố Downing vẫn chưa trả lời.'), a: 1, w: 'Nơi làm việc của Thủ tướng Anh thay cho chính Thủ tướng và văn phòng của ông hoặc bà ấy. Nơi chốn gắn liền với người, không phải một phần của người.' },

@@ -29,7 +29,7 @@ html[data-book='sem'][data-theme='dark'] { --board: #45224c; --board-2: #2e1534;
 .hy.out { min-width: 0; justify-content: flex-start; }
 .out .hyn { align-items: flex-start; width: 100%; }
 .out .hyl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; text-align: left; }
-.out .hyl .vi { white-space: normal; }
+.out .hyl :is(.en, .vi) { white-space: normal; }
 .out .hyk { flex-direction: column; justify-content: flex-start; align-self: stretch; padding: 0 0 0 1rem; }
 .out .hyk::before { display: none; }
 .out .hyk > .hyn { padding: .4rem 0 0 1.1rem; }
@@ -41,8 +41,8 @@ html[data-book='sem'][data-theme='dark'] { --board: #45224c; --board-2: #2e1534;
 .widget .hyl { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .3); color: var(--chalk); min-height: 2.75rem; align-content: center; transition: background-color .18s, border-color .18s, color .18s; }
 .widget .hyl .vi { color: var(--chalk-2); }
 .widget .hyl:hover { background: rgb(255 255 255 / .22); }
-.widget .hyl.up { background: rgb(255 255 255 / .2); border-color: var(--t-p); }
-.widget .hyl.dn { border-color: var(--t-b); }
+.widget .hyl.hup { background: rgb(255 255 255 / .2); border-color: var(--t-p); }
+.widget .hyl.hdn { border-color: var(--t-b); }
 .widget .hyl[aria-pressed='true'] { background: var(--t-b); border-color: var(--t-b); color: var(--t-ink); }
 .widget .hyl[aria-pressed='true'] .vi { color: #3b3420; }
 .widget .hyk::before, .widget .hyk > .hyn::before, .widget .hyk > .hyn::after { border-color: rgb(255 255 255 / .42); }
@@ -351,7 +351,9 @@ html[data-book='sem'][data-theme='dark'] { --board: #45224c; --board-2: #2e1534;
 /* đề bài gồm nhiều câu (a), (b) */
 .abq p { display: grid; grid-template-columns: 2rem minmax(0, 1fr); margin: 0 0 .15rem; line-height: 1.5; }
 .abq p > b { font: 600 .95em/1.6 var(--sans); color: var(--ink-2); }
-.abq span { font: 400 1.12rem/1.5 var(--serif); }
+.abq .en { font: 400 1.12rem/1.5 var(--serif); }
+.abq .vi { grid-column: 2; color: var(--ink-2); line-height: 1.45; }
+.abq p:has(.vi) + p { margin-top: .4rem; } [data-lang='en'] .ab1 { display: none; }
 
 /* ---------- phân tích ba lớp: tạo ngôn, tại ngôn, xuyên ngôn ---------- */
 .lip { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin-top: .7rem; border-bottom: 1px solid var(--grid-2); }
