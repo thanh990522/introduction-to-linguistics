@@ -31,7 +31,7 @@
       ], { no: 1, cap: 'Cùng mệnh đề hay khác mệnh đề?', pg: '91–92' }),
 
       ex({
-        id: 'e27', no: 27, pg: '92', key: 'trang 206', type: 'choice', opts: ['Có', 'Không'],
+        id: 'e27', no: 27, pg: '92', key: 'trang 206', type: 'choice', opts: ['Yes<small>có</small>', 'No<small>không</small>'],
         en: 'Do the two following sentences have the same proposition?', vi: 'Hai câu sau có cùng một mệnh đề không?',
         items: [{
           q: AB('Mr Dindlay **killed** Janet.', 'Mr Dindlay **caused** Janet **to die**.').replace(/\*\*/g, '§').replace(/§([^§]+)§/g, '<b>$1</b>'), a: 1,

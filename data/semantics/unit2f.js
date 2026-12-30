@@ -94,7 +94,7 @@
       more('Tiếng Việt cũng hỏi ~cao bao nhiêu~, ~nặng bao nhiêu~, ~sâu bao nhiêu~, ~bao xa~. Chẳng ai mở đầu bằng ~thấp bao nhiêu~ hay ~nhẹ bao nhiêu~.', { title: 'Thử với tiếng Việt' }),
 
       ex({
-        id: 'e13', no: 13, pg: '71', key: 'trang 196', type: 'choice', cols: 2, opts: ['Yes', 'No'],
+        id: 'e13', no: 13, pg: '71', key: 'trang 196', type: 'choice', cols: 2, opts: ['Yes<small>phải</small>', 'No<small>không phải</small>'],
         en: 'Are the following pairs of words binary antonyms?', vi: 'Các cặp từ sau có phải trái nghĩa lưỡng phân không?',
         items: [
           { q: Q('chalk – cheese', 'phấn – pho mát'), a: 1, w: 'Hai vật khác nhau, chẳng ngược nhau ở điểm nào. Người Anh có thành ngữ *as different as chalk and cheese* ‘khác nhau một trời một vực’. Khác nhau không có nghĩa là trái nghĩa.' },
@@ -106,7 +106,7 @@
         ],
       }),
       ex({
-        id: 'e14', no: 14, pg: '71', key: 'trang 196', type: 'choice', cols: 2, opts: ['Yes', 'No'],
+        id: 'e14', no: 14, pg: '71', key: 'trang 196', type: 'choice', cols: 2, opts: ['Yes<small>phải</small>', 'No<small>không phải</small>'],
         en: 'Are the following pairs of words relational antonyms?', vi: 'Các cặp từ sau có phải trái nghĩa nghịch đảo không?',
         items: [
           { q: Q('below – above', 'ở dưới – ở trên'), a: 0, w: 'A ở dưới B thì B ở trên A.' },
