@@ -277,8 +277,8 @@
       h3('28.1', 'Optional post-modification', 'Phần sau tuỳ ý', '109'),
       p('With most predicative adjectives you may stop at the adjective or go on.', 'Với phần lớn tính từ làm vị ngữ, bạn dừng ở tính từ hay nói tiếp đều được.'),
       tb({ head: ['devoted ‘tận tuỵ, hết lòng’', 'anxious ‘lo lắng; nóng lòng’'], noth: true, rows: [
-        ['(1)a *Mrs Green is devoted.*', '(2)a *He is anxious.*'],
-        ['(1)b *Mrs Green is **really** devoted.*', '(2)b *He is (**very**) anxious.*'],
+        ['(1)a *Mrs Green is devoted.* Bà Green hết lòng.', '(2)a *He is anxious.* Ông ấy lo lắng.'],
+        ['(1)b *Mrs Green is **really** devoted.* Bà Green thật sự hết lòng.', '(2)b *He is (**very**) anxious.* Ông ấy (rất) lo lắng.'],
         ['(1)c *Mrs Green is **really** devoted **to her daughter**.* Bà Green thật sự hết lòng với con gái.', '(2)c *He is (**very**) anxious **about his wife’s health**.* Ông ấy (rất) lo cho sức khoẻ của vợ.'],
         ['', '(2)d *He is (**very**) anxious **to please everybody**.* Ông ấy (rất) muốn làm vui lòng mọi người.'],
         ['', '(2)e *He is (**very**) anxious **that no one should accuse him of laziness**.* Ông ấy (rất) lo để không ai chê mình lười.'],
@@ -286,9 +286,9 @@
       h3('28.2', 'Obligatory post-modification', 'Phần sau bắt buộc', '109–110'),
       p('With other adjectives you cannot stop.', 'Với một số tính từ khác, bạn không dừng lại được.'),
       tb({ head: ['Tính từ', 'Bắt buộc có', 'Ví dụ'], rows: [
-        ['*averse, free, tantamount*', 'cụm giới từ', '(3)a *I’m not averse **to a cup of tea**.*<br>(3)b *Are you free **from all responsibilities**?*<br>(3)c *Her remarks were tantamount **to slander**.*'],
-        ['*loath*', 'mệnh đề nguyên mẫu có *to*', '(4) *They were loath **to leave this district**.*'],
-        ['*aware*', 'cụm giới từ **hoặc** mệnh đề hữu hạn', '(5)a *He was aware **of a creaking noise**.*<br>(5)b *He is aware **that very few jobs are available**.*<br>(5)c *I don’t think you’re aware **how much this means to me**.*'],
+        ['*averse, free, tantamount*', 'cụm giới từ', '(3)a *I’m not averse **to a cup of tea**.* Tôi đâu có chê một tách trà.<br>(3)b *Are you free **from all responsibilities**?* Bạn đã hết mọi trách nhiệm chưa?<br>(3)c *Her remarks were tantamount **to slander**.* Lời bà ấy nói chẳng khác nào vu khống.'],
+        ['*loath*', 'mệnh đề nguyên mẫu có *to*', '(4) *They were loath **to leave this district**.* Họ rất không muốn rời khu này.'],
+        ['*aware*', 'cụm giới từ **hoặc** mệnh đề hữu hạn', '(5)a *He was aware **of a creaking noise**.* Anh ấy nhận ra có tiếng cọt kẹt.<br>(5)b *He is aware **that very few jobs are available**.* Anh ấy biết rằng có rất ít việc làm.<br>(5)c *I don’t think you’re aware **how much this means to me**.* Tôi nghĩ bạn không biết điều này có ý nghĩa với tôi đến thế nào.'],
         ['*afraid*', 'cụm giới từ **hoặc** mệnh đề có *that*', '(6)a *She was afraid **of what might happen** if Edward turned round and saw her.* Cô ấy sợ chuyện có thể xảy ra nếu Edward quay lại và thấy cô.<br>(6)b *She was afraid **of losing customers**.* Bà ấy sợ mất khách.<br>(6)c *She was afraid **that he might lose customers**.* Bà ấy sợ ông ta mất khách.'],
       ] }),
       tb({ cap: 'Phần đứng sau tính từ gọi là gì?', pg: 110, head: ['', 'Tuỳ ý', 'Bắt buộc'], rows: [
@@ -328,14 +328,14 @@
         ['*interesting*', 'chỉ nguyên mẫu có *to*', '(4) *His book is interesting **to read**.* Sách của ông ấy đọc rất hay.'],
         ['*attentive*', 'chỉ cụm giới từ', '(5) *The audience was attentive **to the speaker**.* Khán giả chăm chú nghe diễn giả.'],
         ['*safe*', 'cụm giới từ hoặc nguyên mẫu có *to*', '(6)a *This toy is safe **for children**.* Đồ chơi này an toàn cho trẻ em.<br>(6)b *This tree is safe **to climb up**.* Cây này trèo lên an toàn.'],
-        ['*anxious*', 'cả ba dạng', '(7)a *He is very anxious **about his wife’s health**.*<br>(7)b *He is very anxious **to please everybody**.*<br>(7)c *He is very anxious **that no one should accuse him of laziness**.*'],
+        ['*anxious*', 'cả ba dạng', '(7)a *He is very anxious **about his wife’s health**.* Ông ấy rất lo cho sức khoẻ của vợ.<br>(7)b *He is very anxious **to please everybody**.* Ông ấy rất muốn làm vui lòng mọi người.<br>(7)c *He is very anxious **that no one should accuse him of laziness**.* Ông ấy rất lo để không ai chê mình lười.'],
       ] }),
       h3('29.3', 'Obligatory post-modifiers: adjective complements', 'Phần đứng sau bắt buộc: bổ ngữ của tính từ', '111–112'),
       tb({ head: ['Tính từ', 'Bắt buộc có', 'Ví dụ'], rows: [
-        ['*fond, tantamount*', 'cụm giới từ', '(8)a *I’m fond **of swimming**.* Tôi thích bơi.<br>(8)b *Her remarks were tantamount **to slander**.*'],
-        ['*loath*', 'mệnh đề nguyên mẫu có *to*', '(9) *They were loath **to leave this district**.*'],
-        ['*aware*', 'cụm giới từ hoặc mệnh đề hữu hạn', '(10)a *He was aware **of a creaking noise**.*<br>(10)b *He is aware **that very few jobs are available**.*<br>(10)c *(I don’t think) you’re aware **how much this means to me**.*'],
-        ['*afraid*', 'cụm giới từ hoặc mệnh đề có *that*', '(11)a *She was afraid **of losing customers**.*<br>(11)b *She was afraid **that he might lose customers**.*<br>(11)c *She was afraid **of what might happen** if Edward turned round and saw her.*'],
+        ['*fond, tantamount*', 'cụm giới từ', '(8)a *I’m fond **of swimming**.* Tôi thích bơi.<br>(8)b *Her remarks were tantamount **to slander**.* Lời bà ấy nói chẳng khác nào vu khống.'],
+        ['*loath*', 'mệnh đề nguyên mẫu có *to*', '(9) *They were loath **to leave this district**.* Họ rất không muốn rời khu này.'],
+        ['*aware*', 'cụm giới từ hoặc mệnh đề hữu hạn', '(10)a *He was aware **of a creaking noise**.* Anh ấy nhận ra có tiếng cọt kẹt.<br>(10)b *He is aware **that very few jobs are available**.* Anh ấy biết rằng có rất ít việc làm.<br>(10)c *(I don’t think) you’re aware **how much this means to me**.* (Tôi nghĩ) bạn không biết điều này có ý nghĩa với tôi đến thế nào.'],
+        ['*afraid*', 'cụm giới từ hoặc mệnh đề có *that*', '(11)a *She was afraid **of losing customers**.* Bà ấy sợ mất khách.<br>(11)b *She was afraid **that he might lose customers**.* Bà ấy sợ ông ta mất khách.<br>(11)c *She was afraid **of what might happen** if Edward turned round and saw her.* Cô ấy sợ chuyện có thể xảy ra nếu Edward quay lại và thấy cô.'],
       ] }),
       tb({ cap: 'Tất cả tính từ của mục 26–29 trong một bảng. ○ nhận tuỳ ý, ● phải có một trong các ô ●', cls: 'dots', head: ['Tính từ', 'Giới từ + …', '*to* + V', 'Mệnh đề hữu hạn'], rows: [
         ['*big, blue, tall, astute, sudden, criminal*', '', '', ''],

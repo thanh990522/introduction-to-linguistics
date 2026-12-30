@@ -127,7 +127,7 @@
           { q: '*Al*', a: 'Albert|Alfred|Alvin', all: true, w: 'Ba tên khác nhau cùng rút gọn thành *Al*: ' + cw('Al(bert)') + ', ' + cw('Al(fred)') + ', ' + cw('Al(vin)') + '. **Cắt đuôi.** Vì thế khi gặp *Al*, phải nhờ ngữ cảnh mới biết tên đầy đủ.' },
           { q: '*Fred*', a: 'Frederick|Fredrick|Frederic|Alfred', w: cw('Fred(erick)') + ' **Cắt đuôi.** *Fred* cũng có thể là dạng cắt **đầu** của *Alfred*, nên trả lời *Alfred* vẫn được tính đúng.' },
           { q: '*Bert*', a: 'Albert|Herbert|Robert|Hubert|Bertram|Gilbert', w: cw('(Al)bert') + ' **Cắt đầu.** So với *Al* ở câu 20: cùng một tên *Albert*, cắt hai đầu khác nhau thì được hai tên gọi.' },
-          { q: '*Gene*', a: 'Eugene', w: cw('(Eu)gene') + ' **Cắt đầu**: bỏ *Eu–*, giữ *gene*.' },
+          { q: '*Gene*', a: 'Eugene', w: cw('(Eu)gene') + ' **Cắt đầu**: bỏ *Eu–*, giữ phần cuối *gene*. Đứng một mình thành tên riêng nên viết hoa chữ *G*.' },
           { q: '*Beth*', a: 'Elizabeth|Elisabeth', w: cw('(Eliza)beth') + ' **Cắt đầu**: bỏ *Eliza–*, giữ *beth*. Cũng tên ấy mà cắt đuôi thì được *Eliza*.' },
           { q: '*maitre d’* {/ˌmeɪtrə ˈdiː/}', a: 'maitre d\'hotel|maitre d\' hotel|maître d\'hôtel|maitre d hotel|maître d\'hotel', w: cw('maitre d’(hotel)') + ' {/ˌmeɪtrə dəʊˈtel/} ‘người quản lý phục vụ trong nhà hàng’, gốc tiếng Pháp. **Cắt đuôi**: bỏ *hotel*, giữ cả chữ *d’* nên nay đọc là {/diː/}.' },
         ] }),

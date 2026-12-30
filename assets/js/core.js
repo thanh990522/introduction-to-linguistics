@@ -65,7 +65,8 @@
       .replace(/~([^~]+)~/g, '<i class="vx2">$1</i>')
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.+?)\*/g, '<em lang="en">$1</em>')
-      .replace(/–(?=[^\s<])/g, '–\u2060');   // không ngắt dòng giữa dấu gạch và phụ tố: –ing
+      .replace(/–(?=[^\s<])/g, '–\u2060')   // không ngắt dòng giữa dấu gạch và phụ tố: –ing
+      .replace(/(\p{L})([ˈˌ])(?=\p{L})/gu, '$1\u2060$2');   // cũng không ngắt trước dấu trọng âm nằm giữa từ: reˈcord
     return s.replace(/\u0001(\d+)\u0002/g, (_, i) => keep[+i]);
   };
   const md = LX.md;

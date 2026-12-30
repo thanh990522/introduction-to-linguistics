@@ -283,12 +283,12 @@
 
       ex({ id: 'q', title: 'Kiểm tra nhanh', own: 'câu hỏi thêm, ngoài sách', type: 'choice', opts: TYPES, cols: 2, en: 'Which type of allomorph does the second form contain?', vi: 'Dạng thứ hai chứa kiểu tha hình vị nào?',
         items: [
-          { q: '*foot* → *feet*', a: 1, w: 'Thay nguyên âm: {/fʊt/} → {/fiːt/}, {/ʊ → iː/}.' },
-          { q: '*wash* → *washed*', a: 0, w: 'Thêm {/–t/}: {/wɒʃ/} + {/–t/} = {/wɒʃt/}.' },
+          { q: '*foot* → *feet*', a: 1, w: 'Thay nguyên âm ở giữa từ: {/fʊt/} → {/fiːt/}, tức là {/ʊ → iː/}. Không có đuôi nào được thêm vào.' },
+          { q: '*wash* → *washed*', a: 0, w: 'Giữ nguyên *wash* rồi thêm {/–t/} vào sau: {/wɒʃ/} + {/–t/} = {/wɒʃt/}. Đuôi *–ed* đọc là {/t/} vì đứng sau âm vô thanh {/ʃ/}.' },
           { q: '*sheep* → *sheep* (số nhiều)', a: 3, w: 'Hình thức không đổi mà nghĩa đã là số nhiều: tha hình vị zero của {S1}.' },
           { q: '*good* → *better*', a: 2, w: '*better* không có chút hình dạng nào của *good*: đổi hẳn (suppletive).' },
-          { q: '*sing* → *sang*', a: 1, w: 'Thay {/ɪ/} bằng {/æ/}, giống *drink – drank*.' },
-          { q: '*cut* → *cut* (quá khứ)', a: 3, w: 'Giống *hurt*: tha hình vị zero của {D1}.' },
+          { q: '*sing* → *sang*', a: 1, w: 'Thay {/ɪ/} bằng {/æ/} ở giữa từ, giống *drink – drank* ‘uống’. Phụ âm hai bên giữ nguyên.' },
+          { q: '*cut* → *cut* (quá khứ)', a: 3, w: 'Hình thức không đổi mà nghĩa đã là quá khứ, giống *hurt* ‘làm đau’: tha hình vị zero của {D1}.' },
         ] }),
       sum(
         ['Allomorphs are the different forms of one morpheme: same meaning, complementary distribution.', 'Tha hình vị là các dạng khác nhau của một hình vị: cùng nghĩa, phân bố bổ sung.'],

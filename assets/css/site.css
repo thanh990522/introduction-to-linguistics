@@ -745,7 +745,7 @@ a.card:hover { background: var(--panel-2); }
   .vt td.en, .vt td.vi { flex: 1 0 100%; }
   .aft tr:not(.afg) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .8rem; }
   .aft .afa { width: auto; }
-  .aft td.en { flex: 1; }
+  .aft td.en { flex: 1 1 9rem; }
   .aft td.vi, .aft td:last-child { flex: 1 0 100%; }
   .aft .afg { padding: 0; border: 0; }
 }

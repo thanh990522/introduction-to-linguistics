@@ -126,7 +126,7 @@
       tb({ head: ['', 'Modifier (phần bổ nghĩa)', 'Complement (bổ ngữ)'], rows: [
         [nm('What is it?', 'Là gì?'), 'Trạng ngữ **tuỳ ý**: cho biết hoàn cảnh (cách thức, nơi chốn, thời gian…).', 'Phần **làm đủ** cho động từ: tân ngữ trực tiếp, tân ngữ gián tiếp, bổ ngữ của chủ ngữ, bổ ngữ của tân ngữ, bổ ngữ của vị từ.'],
         [nm('Relation', 'Quan hệ'), '**modification**, phụ thuộc **một chiều** (⇒): có nó hay không, Vgrp vẫn đứng vững.', '**complementation**, phụ thuộc **hai chiều** (⇔): hai bên cần nhau.'],
-        [nm('Leave it out', 'Thử bỏ đi'), '(4)a *The baby was sleeping (soundly).* ✓<br>(4)b *Phil had lost his leather wallet (beside a stream).* ✓', '{*}*Phil had lost.* ✗ (với nghĩa ‘đánh mất’)<br>{*}*Phil his leather wallet.* ✗'],
+        [nm('Leave it out', 'Thử bỏ đi'), '(4)a *The baby was sleeping (soundly).* ✓ Em bé đang ngủ (say).<br>(4)b *Phil had lost his leather wallet (beside a stream).* ✓ Phil đã làm mất cái ví da (bên bờ suối).', '{*}*Phil had lost.* ✗ (với nghĩa ‘đánh mất’)<br>{*}*Phil his leather wallet.* ✗'],
       ] }),
       fs(
         ['(4)a', 'S The baby | V was sleeping | opA soundly.', 'Em bé đang ngủ say.'],

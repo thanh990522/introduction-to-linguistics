@@ -121,7 +121,7 @@
       p('Kaplan (1989: 116) gives a fuller checklist. An adjective has **at least one** of three positive features and **all** of three negative ones.', 'Kaplan (1989: 116) đưa ra bảng kiểm đầy đủ hơn. Tính từ có **ít nhất một** trong ba đặc điểm dương và **cả ba** đặc điểm âm.'),
       tb({ cap: 'Bảng kiểm của Kaplan, thử trên bốn từ (cột ví dụ do trang web thêm)', head: ['Phép thử', '*tall*', '*expensive*', '*main*', '*teacher*'], rows: [
         ['**Dương 1.** Đứng giữa mạo từ và danh từ', '✓ *a tall man*', '✓ *an expensive car*', '✓ *the main road*', '✓ *a teacher friend*'],
-        ['**Dương 2.** Điền được vào (Art) N *is* ____', '✓ *The man is tall.*', '✓ *The car is expensive.*', '✗ {*}*The road is main.*', '✗ {*}*The man is teacher.*'],
+        ['**Dương 2.** Điền được vào (Art) N *is* ____', '✓ *The man is tall.*<br>Người đàn ông ấy cao.', '✓ *The car is expensive.*<br>Chiếc xe ấy đắt.', '✗ {*}*The road is main.*', '✗ {*}*The man is teacher.*'],
         ['**Dương 3.** Đi với *–er, –est* hoặc sau *more, most*', '✓ *taller*', '✓ *more expensive*', '✗', '✗'],
         ['**Âm 1.** Không nhận đuôi số nhiều', '✓', '✓', '✓', '✗ *teachers*'],
         ['**Âm 2.** Không nhận sở hữu cách', '✓', '✓', '✓', '✗ *teacher’s*'],

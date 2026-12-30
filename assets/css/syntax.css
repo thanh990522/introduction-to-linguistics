@@ -261,7 +261,7 @@ span.scroll { display: block; }
 @container main (min-width: 40.01rem) {   /* bảng thuật ngữ: chia cột cố định để cột giải thích không bị ép */
   html[data-book='syntax'] .glt { table-layout: fixed; }
   html[data-book='syntax'] .glt :is(th, td) { padding-inline: .5rem; }
-  html[data-book='syntax'] .glt th:nth-child(1) { width: 21%; hyphens: auto; }
+  html[data-book='syntax'] .glt th:nth-child(1) { width: 21%; hyphens: auto; } html[data-book='syntax'] .glt td em { hyphens: auto; }
   html[data-book='syntax'] .glt th:nth-child(2) { width: 17%; }
   html[data-book='syntax'] .glt th:nth-child(4) { width: 19%; }
   html[data-book='syntax'] .glt th:nth-child(5) { width: 8.9rem; }

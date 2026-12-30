@@ -217,7 +217,7 @@
       ] }),
       ex({ id: 'q1', title: 'Đoán đủ chín quy trình', own: 'câu hỏi thêm, ngoài sách', type: 'choice', cols: 2, en: 'How was each word formed? All the examples come from the lessons.', vi: 'Mỗi từ được tạo ra bằng cách nào? Các ví dụ đều có trong bài học.',
         items: [
-          { q: '*burgle* (v)', ...four(7, 3, 5, 6), w: '*burglar* có trước, bỏ *–ar* thành động từ.' },
+          { q: '*burgle* (v)', ...four(7, 3, 5, 6), w: 'Danh từ *burglar* ‘kẻ trộm’ có trước. Người ta tưởng *–ar* là hậu tố chỉ người, bỏ nó đi và được động từ *burgle* ‘ăn trộm’.' },
           { q: '*turncoat* ‘kẻ phản bội’', ...four(8, 2, 5, 6), w: '*turn* ‘lật’ + *coat* ‘áo’: hai căn tố tự do, cả hai còn nguyên vẹn. Nghĩa đen là lật áo, nghĩa bóng là đổi phe.' },
           { q: '*dorm*', ...four(3, 2, 4, 7), w: '*dormitory* ‘ký túc xá’ bị cắt đuôi. Từ loại vẫn là danh từ nên là cắt ngắn, không phải phái sinh ngược.' },
           { q: '*motel*', ...four(2, 1, 3, 8), w: '*motor* + *hotel*, mỗi từ mất một phần. Nếu cả hai còn nguyên thì đã là ghép từ.' },
@@ -225,7 +225,7 @@
           { q: '*antifreeze*', ...four(6, 2, 5, 8), w: 'Tiền tố *anti–* ‘ngăn ngừa’ + *freeze* ‘đóng băng’ = ‘chất chống đông’. *anti–* không đứng một mình được nên không phải ghép từ.' },
           { q: '*UNESCO*', ...four(4, 0, 2, 3), w: 'Các chữ đầu của tên tổ chức, đọc liền thành một từ {/juːˈneskəʊ/}, không đọc rời như *BBC*.' },
           { q: '*concerto*', ...four(1, 0, 2, 6), w: 'Mượn nguyên từ của tiếng Ý, cả hình thức lẫn nghĩa: ‘bản nhạc cho nhạc cụ độc tấu cùng dàn nhạc’.' },
-          { q: '*jumbo* ‘cỡ lớn’', ...four(0, 1, 2, 3), w: 'Theo sách, lấy từ tên con voi Jumbo.' },
+          { q: '*jumbo* ‘cỡ lớn’', ...four(0, 1, 2, 3), w: 'Theo sách, từ này lấy từ tên con voi *Jumbo*: một tên riêng thành từ thường, nghĩa là ‘cỡ lớn’.' },
           { q: '*enthuse*', ...four(7, 3, 5, 6), w: '*enthusiasm* có trước. Danh từ thành động từ nên là phái sinh ngược; cắt ngắn thì giữ nguyên từ loại.' },
           { q: '*weaponry*', ...four(6, 1, 2, 8), w: '*weapon* ‘vũ khí’ + hậu tố *–ry* chỉ gộp chung = ‘vũ khí nói chung’.' },
           { q: '*to blackmail*', ...four(5, 6, 7, 8), w: 'Danh từ ghép *blackmail* dùng làm động từ. Bản thân danh từ thì do ghép từ.' },

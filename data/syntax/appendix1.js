@@ -145,10 +145,10 @@
       ] }),
       more('Đề cương giao phần *tense, aspect, mood, voice* cho chương 4 của Jackson (1980). Sách này chỉ bàn về **lớp** động từ và câu bị động. Bốn phạm trù ấy hỏi bốn câu khác nhau về cùng một động từ:', { title: 'Thì, thể, thức, dạng', src: 'Quirk et al. 1985, chương 3–4' }),
       tb({ head: ['Phạm trù', 'Hỏi điều gì?', 'Gồm có', 'Ví dụ với *write* ‘viết’'], rows: [
-        [nm('tense', 'thì'), 'Việc ấy ở **lúc nào**?', 'hiện tại, quá khứ (tiếng Anh chỉ đánh dấu hai thì này ngay trên động từ)', '*She writes.* / *She wrote.*'],
-        [nm('aspect', 'thể'), 'Việc ấy **đang dở** hay **đã xong**?', 'tiếp diễn: *be* + *–ing*; hoàn thành: *have* + phân từ quá khứ', '*She is writing.* / *She has written.*'],
-        [nm('mood', 'thức'), 'Người nói coi đó là **sự thật, mệnh lệnh** hay **điều mong muốn**?', 'trình bày, mệnh lệnh, giả định', '*She writes.* / *Write!* / *I suggest that she write.*'],
-        [nm('voice', 'dạng'), 'Chủ ngữ **làm** hay **chịu** hành động?', 'chủ động, bị động', '*She wrote the letter.* / *The letter was written.*'],
+        [nm('tense', 'thì'), 'Việc ấy ở **lúc nào**?', 'hiện tại, quá khứ (tiếng Anh chỉ đánh dấu hai thì này ngay trên động từ)', '*She writes.* Cô ấy viết.<br>*She wrote.* Cô ấy đã viết.'],
+        [nm('aspect', 'thể'), 'Việc ấy **đang dở** hay **đã xong**?', 'tiếp diễn: *be* + *–ing*; hoàn thành: *have* + phân từ quá khứ', '*She is writing.* Cô ấy đang viết.<br>*She has written.* Cô ấy đã viết xong.'],
+        [nm('mood', 'thức'), 'Người nói coi đó là **sự thật, mệnh lệnh** hay **điều mong muốn**?', 'trình bày, mệnh lệnh, giả định', '*She writes.* Cô ấy viết.<br>*Write!* Viết đi!<br>*I suggest that she write.* Tôi đề nghị cô ấy viết.'],
+        [nm('voice', 'dạng'), 'Chủ ngữ **làm** hay **chịu** hành động?', 'chủ động, bị động', '*She wrote the letter.* Cô ấy viết lá thư.<br>*The letter was written.* Lá thư được viết ra.'],
       ] }),
       sum(
         ['Three parts, one sitting: Semantics, Syntax, an essay.', 'Ba phần, một buổi: Ngữ nghĩa, Cú pháp, một bài luận.'],
@@ -200,19 +200,19 @@
 
       h('2', 'Six verb classes on one page', 'Sáu lớp động từ trên một trang', '57–59'),
       tb({ head: ['Lớp', 'Khuôn câu', 'Ví dụ của sách', 'Thử nhanh', 'Bị động'], rows: [
-        [nm('intensive', 'động từ nối'), 'S V sC', '*The reason was simple.*', 'chủ ngữ **=** phần sau', 'không'],
-        [nm('complex transitive', 'ngoại động từ phức'), 'S V dO oC', '*He called her an angel.*', 'tân ngữ **=** phần sau: *she is an angel*', 'có'],
-        [nm('ditransitive', 'ngoại động từ kép'), 'S V iO dO<br>S V dO *to / for* iO', '*I gave Esther a present.*', 'có **người nhận**; đổi sang *to / for* được', 'có'],
-        [nm('monotransitive', 'ngoại động từ đơn'), 'S V dO (obA)', '*I’ve seen that film.*', 'đúng một tân ngữ, là người hay vật **khác** chủ ngữ', 'có; loại đi với predC thì không'],
-        [nm('prepositional', 'động từ giới từ'), 'S V prepO<br>S V dO prepO', '*Max glanced at the falling acrobat.*', 'giới từ do **động từ** chọn; hỏi bằng *what / who*', 'một số có'],
-        [nm('intransitive', 'nội động từ'), 'S V (obA)', '*He turned up.*', 'không tân ngữ, không bổ ngữ', 'không'],
+        [nm('intensive', 'động từ nối'), 'S V sC', '*The reason was simple.*<br>Lý do thật đơn giản.', 'chủ ngữ **=** phần sau', 'không'],
+        [nm('complex transitive', 'ngoại động từ phức'), 'S V dO oC', '*He called her an angel.*<br>Anh ấy gọi cô là thiên thần.', 'tân ngữ **=** phần sau: *she is an angel*', 'có'],
+        [nm('ditransitive', 'ngoại động từ kép'), 'S V iO dO<br>S V dO *to / for* iO', '*I gave Esther a present.*<br>Tôi tặng Esther một món quà.', 'có **người nhận**; đổi sang *to / for* được', 'có'],
+        [nm('monotransitive', 'ngoại động từ đơn'), 'S V dO (obA)', '*I’ve seen that film.*<br>Tôi xem phim ấy rồi.', 'đúng một tân ngữ, là người hay vật **khác** chủ ngữ', 'có; loại đi với predC thì không'],
+        [nm('prepositional', 'động từ giới từ'), 'S V prepO<br>S V dO prepO', '*Max glanced at the falling acrobat.*<br>Max liếc nhìn người diễn viên nhào lộn đang rơi.', 'giới từ do **động từ** chọn; hỏi bằng *what / who*', 'một số có'],
+        [nm('intransitive', 'nội động từ'), 'S V (obA)', '*He turned up.*<br>Anh ấy đã tới.', 'không tân ngữ, không bổ ngữ', 'không'],
       ] }),
       tip('**Đếm người trong cảnh.** Một mình: nội động từ. Một mình soi gương: động từ nối. Hai người: ngoại động từ đơn. Hai người, người sau soi gương: ngoại động từ phức. Trao quà cho nhau: ngoại động từ kép. Có giới từ dắt tay: động từ giới từ.', 'Sáu lớp trong một cảnh'),
 
       h('3', 'Complement or modifier?', 'Bổ ngữ hay phần bổ nghĩa?'),
       p('The same question comes back with every kind of head. A complement is required by its head (⇔). A modifier is only allowed (⇒).', 'Câu hỏi này lặp lại với mọi loại trung tâm. Bổ ngữ là phần mà trung tâm **đòi phải có** (⇔). Phần bổ nghĩa chỉ là phần **được phép có** (⇒).'),
       tb({ head: ['Trung tâm', 'Bổ ngữ', 'Phần bổ nghĩa', 'Phép thử', 'Xem lại'], rows: [
-        ['động từ', 'dO, iO, sC, oC, prepO, obA<br>*They blamed **the fire on the gardener**.*', 'opA<br>*Phil sunbathed **beside a stream**.*', 'bỏ thử, dời thử', at('u2-2', 'mục 6.2')],
+        ['động từ', 'dO, iO, sC, oC, prepO, obA<br>*They blamed **the fire on the gardener**.*<br>Họ đổ lỗi vụ cháy cho người làm vườn.', 'opA<br>*Phil sunbathed **beside a stream**.*<br>Phil tắm nắng bên bờ suối.', 'bỏ thử, dời thử', at('u2-2', 'mục 6.2')],
         ['danh từ', 'nC: nội dung của danh từ<br>*the rumour **that Ed’s wife falls in love with his brother***', 'cho biết cái nào<br>*the man **in the iron mask***', 'đổi *that* thành *which*: được thì là phần bổ nghĩa', at('u2-5', 'mục 10')],
         ['tính từ', '*fond **of music***', '***very** happy*', 'để tính từ đứng một mình sau *be*', at('u3-3', 'mục 28')],
         ['giới từ', 'prepC: lúc nào cũng phải có<br>*in **the engine room***', 'sách không xét', 'giới từ không đứng một mình được', at('u2-14', 'mục 17.3.1.6')],
@@ -220,9 +220,9 @@
 
       h('4', 'Dependent clauses on one page', 'Mệnh đề phụ thuộc trên một trang'),
       tb({ head: ['Loại', 'Làm việc của', 'Hữu hạn', 'Không hữu hạn', 'Thử thay bằng'], rows: [
-        [nm('nominal', 'danh ngữ'), 'danh từ: chủ ngữ, tân ngữ, bổ ngữ', '***That the problems are immense** is obvious.*', '*Peter enjoys **playing football**.*', '*it, this*'],
-        [nm('adjectival', 'tính ngữ'), 'tính từ: nằm trong cụm danh từ', '*the boy **who was standing near the gate***', '*the car **coming down the road***', 'một tính từ'],
-        [nm('adverbial', 'trạng ngữ'), 'trạng từ: khi nào, vì sao, để làm gì', '*I have been working here **since I graduated**.*', '*She locked the door **so as to prevent any more intrusions**.*', '*then, so, there*'],
+        [nm('nominal', 'danh ngữ'), 'danh từ: chủ ngữ, tân ngữ, bổ ngữ', '***That the problems are immense** is obvious.*<br>Rõ ràng là các vấn đề ấy rất lớn.', '*Peter enjoys **playing football**.*<br>Peter thích chơi bóng đá.', '*it, this*'],
+        [nm('adjectival', 'tính ngữ'), 'tính từ: nằm trong cụm danh từ', '*the boy **who was standing near the gate***<br>cậu bé đang đứng gần cổng', '*the car **coming down the road***<br>chiếc xe đang chạy tới', 'một tính từ'],
+        [nm('adverbial', 'trạng ngữ'), 'trạng từ: khi nào, vì sao, để làm gì', '*I have been working here **since I graduated**.*<br>Tôi làm ở đây từ khi tốt nghiệp.', '*She locked the door **so as to prevent any more intrusions**.*<br>Cô ấy khoá cửa để ngăn không cho ai đột nhập nữa.', '*then, so, there*'],
       ] }),
       ul(
         ['**Embedded** clauses are walls: take one away and the sentence falls. **Subordinate** clauses are porches: take one away and it stands.', '**Mệnh đề lồng** là tường chịu lực: bỏ đi là câu sập. **Mệnh đề phụ** là mái hiên: bỏ đi câu vẫn đứng.'],
@@ -232,7 +232,7 @@
       h('5', 'Every test in one place', 'Gom mọi phép thử vào một chỗ'),
       tb({ head: ['Muốn biết …', 'Hãy thử', 'Ví dụ', 'Xem lại'], rows: [
         ['có phải một thành tố không', '**Thay – Ghép – Dời – Chỉ**', '*Old Sam sunbathed …* → *He sunbathed …*', at('u3-11', 'mục 37.2')],
-        ['trạng ngữ tuỳ ý hay bắt buộc', '**bỏ** thử, **dời** thử', '*Beside a stream, Phil sunbathed.* ✓', at('u2-7', 'mục 11.4')],
+        ['trạng ngữ tuỳ ý hay bắt buộc', '**bỏ** thử, **dời** thử', '*Beside a stream, Phil sunbathed.* ✓<br>Bên bờ suối, Phil tắm nắng.', at('u2-7', 'mục 11.4')],
         ['bổ ngữ của chủ ngữ hay tân ngữ', 'đặt **dấu bằng**; chuyển sang bị động', '*Tom = an auctioneer*', at('u3-8', 'mục 34.1')],
         ['hai tân ngữ, hay tân ngữ và bổ ngữ', 'chèn *be* vào giữa', '*her = an angel* ✓, *her = a taxi* ✗', at('u3-9', 'mục 35.3')],
         ['cụm có *to / for* có phải tân ngữ gián tiếp không', 'đưa người nhận lên trước tân ngữ', '{*}*Holden is writing Africa letters.*', at('u3-9', 'mục 35.2')],
@@ -240,16 +240,16 @@
         ['mệnh đề *that* là bổ ngữ hay phần bổ nghĩa của danh từ', 'đổi *that* thành *which*', '{*}*the fact which fire burns*', at('u2-5', 'mục 10')],
         ['mệnh đề hữu hạn hay không hữu hạn', 'chuyển câu sang **“hôm qua”**', '*lets him **do** it* → *let him **do** it*', at('u2-10', 'mục 13.1')],
         ['*–ing* trước danh từ: phân từ hay danh động từ', 'đọc “**đang** …” rồi đọc “**để** …”', '*sleeping guard* / *sleeping car*', at('u2-4', 'mục 8.8')],
-        ['mệnh đề có làm việc của danh từ không', 'thay bằng *it*', '*I started **it**.*', at('u2-11', 'mục 16')],
+        ['mệnh đề có làm việc của danh từ không', 'thay bằng *it*', '*I started **it**.*<br>Tôi bắt đầu việc ấy.', at('u2-11', 'mục 16')],
         ['*to* hay *for* khi đổi chỗ hai tân ngữ', 'trao tận tay: *to*; làm giúp: *for*', '*gave … to*, *baked … for*', at('u2-7', 'mục 11.3')],
-        ['tiền giả định của một câu (Ngữ nghĩa)', '**phủ định** câu gốc, xem điều gì còn nguyên', '*I didn’t lose my grammar book.*', at('u4-1-m1b', 'Đề 1')],
+        ['tiền giả định của một câu (Ngữ nghĩa)', '**phủ định** câu gốc, xem điều gì còn nguyên', '*I didn’t lose my grammar book.*<br>Tôi không làm mất sách ngữ pháp.', at('u4-1-m1b', 'Đề 1')],
       ] }),
 
       h('6', 'Pairs that are easy to mix up', 'Những cặp dễ nhầm'),
       tb({ head: ['Cặp', 'Hỏi câu này', 'Ví dụ', 'Xem lại'], rows: [
         [nm('form class / positional class', 'loại theo hình thức / theo vị trí'), 'Nhìn **đuôi** hay nhìn **chỗ ngồi**?', '*Monday* luôn là danh từ về hình thức, nhưng trong *the Monday washing* là adjectival', at('u1-1', 'mục 2.2')],
         [nm('phrase / clause', 'cụm từ / mệnh đề'), 'Có **ai làm** (kể cả hiểu ngầm) không?', '*the lonely man* / *Phil sunbathed*', at('u2-1', 'mục 3')],
-        [nm('attributive / predicative', 'định ngữ / vị ngữ'), 'Tính từ đứng **trước danh từ** hay **sau động từ nối**?', '*a lonely man* / *The man is lonely.*', at('u2-1', 'mục 5')],
+        [nm('attributive / predicative', 'định ngữ / vị ngữ'), 'Tính từ đứng **trước danh từ** hay **sau động từ nối**?', '*a lonely man* một người đàn ông cô đơn<br>*The man is lonely.* Người đàn ông ấy cô đơn.', at('u2-1', 'mục 5')],
         [nm('NP / N’', 'cụm danh từ / bậc giữa'), 'Đã có **từ hạn định** chưa?', '*the lonely man* / *lonely man*', at('u2-2', 'mục 7')],
         ['*few* / *a few*', 'Có *a* đứng trước không?', '*few* là QA trong N’ / *a few* là **một** từ hạn định', at('u3-5', 'mục 32')],
         [nm('PossCommN / PossNP', 'danh từ sở hữu / cụm danh từ sở hữu'), '*The* đi với danh từ **sau** hay danh từ **trước**?', '*the summer’s roses* / *the book’s cover*', at('u2-4', 'mục 8.6')],

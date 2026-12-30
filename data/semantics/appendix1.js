@@ -83,7 +83,7 @@
         ['3', '**Vật sở chỉ** là ai? **Nghĩa** là gì?', 'một người đàn ông chưa từng lấy vợ; *unmarried man*', at('u2-3-h1', 'mục 2.5.1')],
         ['4', 'Gợi **cảm xúc** gì?', 'tự do, tự mình chọn sống độc thân; hoặc: quá tuổi mà vẫn một mình', at('u2-4-h2', 'mục 2.6.2')],
         ['5', 'Từ **đứng cạnh** nó khác ở nét nào?', '*spinster*: từ điển chỉ khác nét ' + F('+female') + ', liên tưởng thì khác hẳn', at('u2-4-h2', 'mục 2.6.2')],
-        ['6', 'Ghép với từ khác có **va nhau** không?', '*The bachelor is pregnant.*: ' + F('+male') + ' chọi với ' + F('+female'), at('u2-15', 'mục 2.15')],
+        ['6', 'Ghép với từ khác có **va nhau** không?', '*The bachelor is pregnant*: ' + F('+male') + ' chọi với ' + F('+female'), at('u2-15', 'mục 2.15')],
       ] }),
       tb({ cap: '**Một câu**: sáu câu hỏi', head: ['Bước', 'Hỏi gì', 'Ví dụ', 'Tên gọi'], rows: [
         ['1', 'Có hiểu được **hơn một cách** không?', '*We watched the hunters with binoculars.* Chúng tôi dùng ống nhòm, hay thợ săn có ống nhòm?', nm('ambiguity', 'mơ hồ') + ' ' + at('u2-14', 'mục 2.14')],
@@ -144,12 +144,12 @@
       p('Negation is the quickest way to separate the first two rows. *John was **not** killed* no longer tells us whether he died. *I did**n’t** lose my watch* still tells us that I have, or had, a watch.', 'Phủ định là cách nhanh nhất để tách hai dòng đầu. *John was **not** killed* ‘John không bị giết’: hết biết John đã chết hay chưa. *I did**n’t** lose my watch* ‘Tôi không làm mất đồng hồ’: vẫn biết tôi có một cái đồng hồ.'),
       more('Sách chỉ nói tiền giả định còn nguyên khi phủ định. Hai ô “mất” của kéo theo và “không rút lại được” của hàm ngôn ước định là do trang web thêm vào cho đủ bảng.', { title: 'Hai ô thêm vào bảng', src: '[Hannah Rohde, *Presupposition: diagnostics*](https://lel.ed.ac.uk/~hrohde/plc/presupposition-2diagnostics.html); [Stanford Encyclopedia of Philosophy, *Implicature*](https://plato.stanford.edu/archives/spr2019/entries/implicature)' }),
       tb({ cap: 'Sáu loại tiền giả định: nhìn vào thứ gợi ra nó', pg: '112–121', head: ['Loại', 'Tín hiệu', 'Điều đi kèm'], rows: [
-        [nm('existential', 'tồn tại'), '*my …, the …, John’s …*', 'người, vật ấy **có thật**'],
-        [nm('factive', 'hàm thực'), '*realize, be aware, be odd, be glad, regret*', 'điều đi sau **là thật**'],
-        [nm('non-factive', 'hàm hư'), '*imagine, dream, pretend*', 'điều đi sau **không có thật**'],
-        [nm('lexical', 'từ vựng'), '*again, anymore, change, just, manage, stop, start*', 'có một chuyện **từ trước**'],
+        [nm('existential', 'tồn tại'), '*my …, the …, John’s …* (của tôi, cái … ấy, của John)', 'người, vật ấy **có thật**'],
+        [nm('factive', 'hàm thực'), '*realize* nhận ra, *be aware* biết, *be odd* thật lạ là, *be glad* mừng là, *regret* tiếc là', 'điều đi sau **là thật**'],
+        [nm('non-factive', 'hàm hư'), '*imagine* tưởng tượng, *dream* nằm mơ, *pretend* giả vờ', 'điều đi sau **không có thật**'],
+        [nm('lexical', 'từ vựng'), '*again* lại, *anymore* không còn nữa, *more* thêm, *change* đổi, *just* vừa mới, *manage* xoay xở được, *stop* thôi, *start* bắt đầu', 'có một chuyện **từ trước**'],
         [nm('structural', 'cấu trúc'), 'câu hỏi *wh–*, mệnh đề *wh–*', 'phần còn lại của câu **là đúng**'],
-        [nm('counter-factual', 'phản hàm thực'), '*if* + điều không có thật, *wish, should have, could have*', '**ngược lại** mới đúng'],
+        [nm('counter-factual', 'phản hàm thực'), '*if* + điều không có thật, *wish* ước gì, *should have* đáng lẽ nên, *could have* đáng lẽ có thể', '**ngược lại** mới đúng'],
       ] }),
 
       h('6', 'What speakers do', 'Người ta làm gì khi nói?', '132–176'),

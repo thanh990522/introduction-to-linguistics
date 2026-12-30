@@ -277,7 +277,7 @@
         ['(6)b', 'S The shop assistant | V charged | dO me | predC too much | opA for the toothpaste.', 'Người bán hàng tính tiền tuýp kem đánh răng cho tôi quá đắt.'],
       ),
       tb({ head: ['Phép thử', '*everybody / me*', '*a ten minute break / too much*'], rows: [
-        ['Làm chủ ngữ câu bị động?', '✓ (6)c ***Everybody** will be allowed a ten minute break.*<br>✓ (6)d ***I** was charged too much for the toothpaste.*', '✗ (6)g {*}***A ten minute break** will be allowed to everybody.*<br>✗ (6)h {*}***Too much** was charged to me for the toothpaste.*'],
+        ['Làm chủ ngữ câu bị động?', '✓ (6)c ***Everybody** will be allowed a ten minute break.* Mọi người sẽ được nghỉ mười phút.<br>✓ (6)d ***I** was charged too much for the toothpaste.* Tôi bị tính quá đắt tiền tuýp kem đánh răng.', '✗ (6)g {*}***A ten minute break** will be allowed to everybody.*<br>✗ (6)h {*}***Too much** was charged to me for the toothpaste.*'],
         ['Đổi thành *to* + NP?', '✗ (6)e {*}*We will allow a ten minute break **to everybody**.*<br>✗ (6)f {*}*The shop assistant charged too much **to me** for the toothpaste.*', '✗ (6)i {*}*We will allow everybody **to a ten minute break**.*<br>✗ (6)j {*}*The shop assistant charged me **to too much** for the toothpaste.*'],
         ['Kết luận', '**dO**: chỉ qua phép thử thứ nhất', '**predC**: không qua phép thử nào'],
       ] }),
@@ -320,7 +320,7 @@
       h3('', 'A second test: can it move?', 'Phép thử thứ hai: có đổi chỗ được không?', 49),
       p('An obligatory adjunct is fixed after the object. An optional one is free to travel: to the end, after the subject, or after the first auxiliary.', 'Trạng ngữ bắt buộc đứng yên sau tân ngữ. Trạng ngữ tuỳ ý thì đi lại được: cuối câu, sau chủ ngữ, hoặc sau trợ động từ đầu tiên.'),
       tb({ head: ['Vị trí', '*home*: bắt buộc (điểm đến)', '*soon*: tuỳ ý (thời gian)'], rows: [
-        ['① cuối câu', '✓ (11)a *I’ll walk you **home**.*', '✓ (12)a *I’ll see you **soon**.* Tôi sẽ sớm gặp lại bạn.'],
+        ['① cuối câu', '✓ (11)a *I’ll walk you **home**.* Tôi sẽ đi bộ đưa bạn về nhà.', '✓ (12)a *I’ll see you **soon**.* Tôi sẽ sớm gặp lại bạn.'],
         ['② sau chủ ngữ', '✗ (11)b {*}*I **home** will walk you.*', '✓ (12)b *I **soon** will see you.*'],
         ['③ sau trợ động từ', '✗ (11)c {*}*I’ll **home** walk you.*', '✓ (12)c *I’ll **soon** see you.*'],
       ] }),

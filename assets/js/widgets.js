@@ -175,7 +175,7 @@
     el.innerHTML = `<div class="row"><label class="afq">${ic('search')}<input type="search" placeholder="Lọc: ${(o && o.ph) || 'allomorph, tha hinh vi'}…" aria-label="Lọc thuật ngữ"></label></div><div class="afr">${rows()}</div>`;
     el.querySelector('input').addEventListener('input', (e) => { q = e.target.value; el.querySelector('.afr').innerHTML = rows(); });
   };
-  W.gloss.text = (o) => terms(o).map((x) => x.slice(0, 4).join(' ')).join(' ').replace(/[*]/g, '');
+  W.gloss.text = (o) => terms(o).map((x) => x.slice(0, 4).join(' ')).join(' ').replace(/<br>/g, ' ').replace(/[*]/g, '');
 
   /* ---------- Thẻ ghi nhớ ---------- */
   W.cards = (el, o) => {
