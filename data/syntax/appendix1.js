@@ -3,6 +3,8 @@
   const { p, lead, h, h3, ul, tb, cards, tip, more, sum, w, ex, map, st, nm } = LX.B;
   const page = (o) => LX.page('syntax', { unit: 'tools', crumb: 'Công cụ ôn tập', ...o });
   const at = (id, t) => `<span class="nw">[${t}](#syntax-${id})</span>`;
+  /* liên kết sang bài học ở tab Ngữ nghĩa học */
+  const se = (id, t) => `<span class="nw">[${t}](#sem-${id})</span>`;
   const own = 'câu hỏi thêm, ngoài sách';
 
   /* =============== Đề cương ôn thi =============== */
@@ -34,12 +36,12 @@
         ['Loại động từ và câu bị động', '', '', at('u4-3-s4', 'Phần 4'), '', at('u2-9', 'mục 11.7')],
       ] }),
       tb({ cap: 'Phần Ngữ nghĩa và phần Viết', head: ['Dạng câu hỏi', 'Đề 1 (2000)', 'Đề 2', 'Đề 3 (2003)', 'Đề 4', 'Ôn ở'], rows: [
-        ['Nét nghĩa', at('u4-1-m1', 'Câu 1a'), at('u4-2-m1', 'Câu 1'), '', '', at('u4-1-m1', 'lời giải Đề 1')],
-        ['Tiền giả định', at('u4-1-m1b', 'Câu 1b'), at('u4-2-m3', 'Câu 3'), '', at('u4-4-m1', 'Câu 1'), at('u4-1-m1b', 'lời giải Đề 1')],
-        ['Đồng nghĩa, đa nghĩa, bao nghĩa', at('u4-1-m2', 'Câu 2'), at('u4-2-m2', 'Câu 2'), at('u4-3-m3', 'Phần 3'), '', at('u4-2-m2', 'lời giải Đề 2')],
-        ['Hình thái tu từ', at('u4-1-m2', 'Câu 2'), at('u4-2-m4', 'Câu 4'), at('u4-3-m3', 'Phần 3'), at('u4-4-m2', 'Câu 2'), at('u4-4-m2', 'lời giải Đề 4')],
-        ['Hành động ngôn từ', at('u4-1-m3', 'Câu 3'), at('u4-2-m5', 'Câu 5'), at('u4-3-m4', 'Phần 4'), at('u4-4-m3', 'Câu 3'), at('u4-2-m5', 'lời giải Đề 2')],
-        ['Nghĩa, sở chỉ, nghĩa liên tưởng', '', '', at('u4-3-m1', 'Phần 1') + ', ' + at('u4-3-m2', '2'), '', at('u4-3-m1', 'lời giải Đề 3')],
+        ['Nét nghĩa', at('u4-1-m1', 'Câu 1a'), at('u4-2-m1', 'Câu 1'), '', '', se('u2-1', 'Ngữ nghĩa 2.1')],
+        ['Tiền giả định', at('u4-1-m1b', 'Câu 1b'), at('u4-2-m3', 'Câu 3'), '', at('u4-4-m1', 'Câu 1'), se('u4-1', 'Ngữ nghĩa 4.1')],
+        ['Đồng nghĩa, đa nghĩa, bao nghĩa', at('u4-1-m2', 'Câu 2'), at('u4-2-m2', 'Câu 2'), at('u4-3-m3', 'Phần 3'), '', se('u2-9', 'Ngữ nghĩa 2.9') + ', ' + se('u2-10', '2.10') + ', ' + se('u2-13', '2.13')],
+        ['Hình thái tu từ', at('u4-1-m2', 'Câu 2'), at('u4-2-m4', 'Câu 4'), at('u4-3-m3', 'Phần 3'), at('u4-4-m2', 'Câu 2'), se('u2-5', 'Ngữ nghĩa 2.8')],
+        ['Hành động ngôn từ', at('u4-1-m3', 'Câu 3'), at('u4-2-m5', 'Câu 5'), at('u4-3-m4', 'Phần 4'), at('u4-4-m3', 'Câu 3'), se('u4-8', 'Ngữ nghĩa 4.4')],
+        ['Nghĩa, sở chỉ, nghĩa liên tưởng', '', '', at('u4-3-m1', 'Phần 1') + ', ' + at('u4-3-m2', '2'), '', se('u2-3', 'Ngữ nghĩa 2.5') + ', ' + se('u2-4', '2.6')],
         ['Từ thay (*proforms*)', '', '', '', at('u4-4-m1', 'Câu 1'), at('u3-11', 'mục 37')],
         ['Bài viết: số từ', at('u4-1-w', '300–350'), at('u4-2-w', '300–350'), at('u4-3-w', 'không ghi'), at('u4-4-w', '250–300'), '[mục 5 trang này](#syntax-plan-h5)'],
       ] }),
@@ -79,27 +81,27 @@
       ] }),
 
       h('4', 'Semantics checklist', 'Danh sách ôn Ngữ nghĩa', 'x'),
-      p('This book prints the Semantics outline but teaches Semantics only through the keys of Section 4. The author treats the subject in full in another book, which has its own tab on this site.', 'Sách này in đề cương Ngữ nghĩa, nhưng chỉ bàn tới Ngữ nghĩa qua đáp án của Section 4. Tác giả viết riêng một cuốn về môn này; cuốn đó có tab [Ngữ nghĩa học](#sem), hiện mới có mục lục.'),
+      p('This book prints the Semantics outline but teaches Semantics only through the keys of Section 4. The author treats the subject in full in another book, which has its own tab on this site. Each line below points to the lessons first, then to the test questions.', 'Sách này in đề cương Ngữ nghĩa, nhưng chỉ bàn tới Ngữ nghĩa qua đáp án của Section 4. Tác giả viết riêng một cuốn về môn này; cuốn đó có tab [Ngữ nghĩa học](#sem). Mỗi dòng dưới đây trỏ tới bài học trước, rồi tới câu trong đề thi.'),
       w('todo', { id: 'sem', groups: [
         { en: 'Word meaning', vi: 'Nghĩa của từ', items: [
-          ['m1', 'I. Semantic properties and semantic fields', 'Nét nghĩa và trường từ vựng', at('u4-1-m1', 'Đề 1') + ', ' + at('u4-2-m1', 'Đề 2')],
-          ['m2', 'II. Reference and sense', 'Sở chỉ và nghĩa', at('u4-3-m1', 'Đề 3')],
-          ['m3', 'III. Denotation and connotation', 'Nghĩa sở thị và nghĩa liên tưởng', at('u4-3-m2', 'Đề 3')],
-          ['m4', 'IV. Taxonomy: hypernyms and hyponyms', 'Phân cấp nghĩa: thượng danh và hạ danh', at('u4-3-m3', 'Đề 3')],
-          ['m5', 'V. Primary sense and secondary senses (polysemy)', 'Nghĩa nguyên cấp và nghĩa thứ cấp (tính đa nghĩa)', at('u4-1-m2', 'Đề 1') + ', ' + at('u4-3-m3', 'Đề 3')],
-          ['m6', 'Figurative senses: metaphor, simile, metonymy, synecdoche, euphemism, hyperbole, litotes', 'Nghĩa bóng: ẩn dụ, tỷ dụ, hoán dụ, cải dung, nói khéo, nói khoa trương, nói giảm', at('u4-1-m2', 'Đề 1') + ', ' + at('u4-2-m4', 'Đề 2') + ', ' + at('u4-4-m2', 'Đề 4')],
-          ['m7', 'Sound patterns: alliteration, assonance, consonance', 'Phép điệp âm: lặp phụ âm đầu, lặp nguyên âm, lặp phụ âm cuối', ''],
-          ['m8', 'VI. Synonymy and antonymy', 'Đồng nghĩa và trái nghĩa', at('u4-2-m2', 'Đề 2')],
-          ['m9', 'VII. Homonyms (homophones and homographs), acronyms, anomaly', 'Từ đồng âm đồng tự, từ đồng âm, từ đồng tự; từ viết tắt chữ đầu; tính bất thường về nghĩa', '<span class="nw">[Hình thái học, mục 3.2](#morph-u4-4)</span>'],
+          ['m1', 'I. Semantic properties and semantic fields', 'Nét nghĩa và trường từ vựng', se('u2-1', 'mục 2.1') + ', ' + se('u2-2-h2', '2.3') + ' · ' + at('u4-1-m1', 'Đề 1') + ', ' + at('u4-2-m1', 'Đề 2')],
+          ['m2', 'II. Reference and sense', 'Sở chỉ và nghĩa', se('u2-3', 'mục 2.5') + ' · ' + at('u4-3-m1', 'Đề 3')],
+          ['m3', 'III. Denotation and connotation', 'Nghĩa sở thị và nghĩa liên tưởng', se('u2-4', 'mục 2.6') + ' · ' + at('u4-3-m2', 'Đề 3')],
+          ['m4', 'IV. Taxonomy: hypernyms and hyponyms', 'Phân cấp nghĩa: thượng danh và hạ danh', se('u2-9', 'mục 2.9') + ' · ' + at('u4-3-m3', 'Đề 3')],
+          ['m5', 'V. Primary sense and secondary senses (polysemy)', 'Nghĩa nguyên cấp và nghĩa thứ cấp (tính đa nghĩa)', se('u2-4-h3', 'mục 2.7') + ', ' + se('u2-13', '2.13') + ' · ' + at('u4-1-m2', 'Đề 1') + ', ' + at('u4-3-m3', 'Đề 3')],
+          ['m6', 'Figurative senses: metaphor, simile, metonymy, synecdoche, euphemism, hyperbole, litotes', 'Nghĩa bóng: ẩn dụ, tỷ dụ, hoán dụ, cải dung, nói khéo, nói khoa trương, nói giảm', se('u2-5', 'mục 2.8') + ', ' + se('u2-8', 'bài tập 8') + ' · ' + at('u4-1-m2', 'Đề 1') + ', ' + at('u4-2-m4', 'Đề 2') + ', ' + at('u4-3-m3', 'Đề 3') + ', ' + at('u4-4-m2', 'Đề 4')],
+          ['m7', 'Sound patterns: alliteration, assonance, consonance', 'Phép điệp âm: lặp phụ âm đầu, lặp nguyên âm, lặp phụ âm cuối', se('u2-7-h5', 'ô “ngoài sách” ở mục 2.8.9')],
+          ['m8', 'VI. Synonymy and antonymy', 'Đồng nghĩa và trái nghĩa', se('u2-10', 'mục 2.10') + ', ' + se('u2-11', '2.11') + ' · ' + at('u4-1-m2', 'Đề 1') + ', ' + at('u4-2-m2', 'Đề 2') + ', ' + at('u4-3-m3', 'Đề 3')],
+          ['m9', 'VII. Homonyms (homophones and homographs), acronyms, anomaly', 'Từ đồng âm đồng tự, từ đồng âm, từ đồng tự; từ viết tắt chữ đầu; tính bất thường về nghĩa', se('u2-12', 'mục 2.12') + ', ' + se('u2-15', '2.15') + ' · <span class="nw">[Hình thái học, mục 3.2](#morph-u4-4)</span>'],
         ] },
         { en: 'Speech acts', vi: 'VIII. Hành động ngôn từ', items: [
-          ['s1', 'Propositions, utterances, sentences', 'Mệnh đề, phát ngôn, câu', ''],
-          ['s2', 'Performative sentences', 'Câu hành ngôn', ''],
-          ['s3', 'Presuppositions and implicatures', 'Tiền giả định và hàm ngôn', at('u4-1-m1b', 'Đề 1') + ', ' + at('u4-2-m3', 'Đề 2') + ', ' + at('u4-4-m1', 'Đề 4')],
-          ['s4', 'Felicity conditions', 'Điều kiện hữu hiệu', ''],
-          ['s5', 'Speech events: deixis of time, place and person', 'Sự kiện lời nói: trực chỉ thời gian, nơi chốn và người', ''],
-          ['s6', 'Pragmatic meaning', 'Nghĩa ngữ dụng', at('u4-2-m5', 'Đề 2') + ', ' + at('u4-3-m4', 'Đề 3')],
-          ['s7', 'Maxims of conversation and of politeness', 'Phương châm hội thoại và phương châm lịch sự', ''],
+          ['s1', 'Propositions, utterances, sentences', 'Mệnh đề, phát ngôn, câu', se('u3-1', 'mục 3.1')],
+          ['s2', 'Performative sentences', 'Câu hành ngôn', se('u4-11', 'mục 4.5')],
+          ['s3', 'Presuppositions and implicatures', 'Tiền giả định và hàm ngôn', se('u4-1', 'mục 4.1') + ', ' + se('u4-5', '4.2') + ', ' + se('u4-7-h2', '4.3') + ' · ' + at('u4-1-m1b', 'Đề 1') + ', ' + at('u4-2-m3', 'Đề 2') + ', ' + at('u4-4-m1', 'Đề 4')],
+          ['s4', 'Felicity conditions', 'Điều kiện hữu hiệu', se('u4-10-h2', 'mục 4.4.6')],
+          ['s5', 'Speech events: deixis of time, place and person', 'Sự kiện lời nói: trực chỉ thời gian, nơi chốn và người', se('u4-13', 'mục 4.7')],
+          ['s6', 'Pragmatic meaning', 'Nghĩa ngữ dụng', se('u1-1', 'mục 1.2') + ', ' + se('u4-8', '4.4') + ' · ' + at('u4-2-m5', 'Đề 2') + ', ' + at('u4-3-m4', 'Đề 3')],
+          ['s7', 'Maxims of conversation and of politeness', 'Phương châm hội thoại và phương châm lịch sự', se('u4-6', 'mục 4.2.4') + ', ' + se('u4-12', '4.6')],
         ] },
       ] }),
 

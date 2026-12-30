@@ -62,7 +62,7 @@
         ['', '**Bấm thử trên bảng tím.** Mỗi bảng là một công cụ nhỏ: đổi tình huống, bật tắt nét nghĩa, lần theo sơ đồ. Bấm sai không sao cả.'],
         ['', '**Làm bài trước, mở đáp án sau.** Cả 45 bài tập trong sách đều có đáp án in ở cuối sách; trang này đưa lại từng câu kèm lời giải bằng tiếng Việt.'],
         ['', '**Chỗ đáp án còn bàn được thì trang này nói rõ.** Nghĩa không phải lúc nào cũng có ranh giới sắc nét; khi có cách trả lời khác cũng hợp lý, bạn sẽ thấy ghi chú ngay dưới đáp án của sách.'],
-        ['', '**Ôn cả cuốn trên một trang.** [Tổng kết cả sách](#sem-sum) gom sơ đồ, bảng so sánh, mọi phép thử và hai mươi lăm câu ôn.'],
+        ['', '**Ôn cả cuốn trên một trang.** [Tổng kết cả sách](#sem-sum) gom sơ đồ, bảng so sánh, mọi phép thử và hai mươi lăm câu ôn. Cuối trang có [các câu Ngữ nghĩa trong bốn đề thi thật](#sem-sum-h10).'],
         ['', '**Tra và thuộc từ.** [Bảng thuật ngữ](#sem-terms) có giải thích và ví dụ, [Thẻ ghi nhớ](#sem-cards) để tự kiểm tra, [Danh sách Anh – Việt](#sem-words) đủ mọi từ sách đã dịch, [Bảng ký hiệu](#sem-sym) giải nghĩa từng dấu.'],
       ),
       h('', 'What to read first', 'Nên học gì trước'),

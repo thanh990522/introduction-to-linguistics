@@ -740,6 +740,8 @@ a.card:hover { background: var(--panel-2); }
   .stk td.tick1 { display: grid; grid-template-columns: 1.4rem 1fr; align-items: baseline; }   /* ô chỉ có dấu: dấu và nhãn chung một dòng */
   .stk td.tick1::before { grid-area: 1 / 2; margin-top: 0; font-size: .92rem; }
   .vt tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7rem; }
+  .voc .vt tr { padding-inline: 1.1rem; }   /* thẳng hàng với tiêu đề của khung */
+  .voc .vt tr:last-child { border-bottom: 0; }
   .vt td.en, .vt td.vi { flex: 1 0 100%; }
   .aft tr:not(.afg) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .8rem; }
   .aft .afa { width: auto; }

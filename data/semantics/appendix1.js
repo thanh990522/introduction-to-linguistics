@@ -1,8 +1,10 @@
 /* Công cụ ôn tập của sách Ngữ nghĩa học (1): tổng kết cả sách. */
 (function () {
-  const { p, lead, h, ul, tb, cards, more, sum, w, ex, map, dia, nm } = LX.B, F = LX.feat, Q = LX.qs;
+  const { p, lead, h, ul, tb, cards, tip, more, sum, w, ex, map, dia, nm } = LX.B, F = LX.feat, Q = LX.qs;
   const page = (o) => LX.page('sem', { unit: 'tools', crumb: 'Công cụ ôn tập', ...o });
   const at = (id, t) => `<span class="nw">[${t}](#sem-${id})</span>`;
+  /* câu Ngữ nghĩa trong đề thi mẫu, nằm ở tab Cú pháp học */
+  const de = (n, id, t) => `<span class="nw">[Đề ${n}, ${t}](#syntax-u4-${n}-${id})</span>`;
   const own = 'câu hỏi thêm, ngoài sách';
 
   page({
@@ -234,6 +236,21 @@
         { href: 'sem-u4-11', ic: 'gavel', vi: 'Câu hành ngôn', body: 'Chèn được ***hereby*** là câu hành ngôn.' },
         { href: 'sem-u4-13', ic: 'target', vi: 'Trực chỉ', body: 'Người nói là **tâm điểm**: *here, now, this* ở gần; *there, then, that* ở xa.' },
       ], { min: 250 }),
+
+      h('10', 'Real exam questions', 'Câu Ngữ nghĩa trong đề thi thật'),
+      p('The Syntax book prints four entrance examinations, and every one of them has a Semantics part. Here are those questions, sorted by lesson.', 'Cuốn Cú pháp học in bốn đề thi tuyển sinh cao học, đề nào cũng có phần Ngữ nghĩa. Dưới đây là các câu ấy, xếp theo bài học. Bấm vào một câu để mở đề kèm lời giải.'),
+      tb({ head: ['Chủ đề', 'Học ở', 'Câu trong đề thi'], rows: [
+        [nm('semantic features', 'nét nghĩa'), at('u2-1', 'mục 2.1'), de(1, 'm1', 'câu 1a') + ' · ' + de(2, 'm1', 'câu 1')],
+        [nm('sense and reference', 'nghĩa và sở chỉ'), at('u2-3', 'mục 2.5'), de(3, 'm1', 'phần 1')],
+        [nm('denotation and connotation', 'nghĩa sở thị và nghĩa liên tưởng'), at('u2-4', 'mục 2.6'), de(3, 'm2', 'phần 2')],
+        [nm('figures of speech', 'hình thái tu từ'), at('u2-5', 'mục 2.8'), de(1, 'm2', 'câu 2b') + ' · ' + de(2, 'm4', 'câu 4') + ' · ' + de(3, 'm3', 'phần 3') + ' · ' + de(4, 'm2', 'câu 2')],
+        [nm('hyponymy', 'quan hệ bao nghĩa'), at('u2-9', 'mục 2.9'), de(3, 'm3', 'phần 3')],
+        [nm('synonymy', 'đồng nghĩa'), at('u2-10', 'mục 2.10'), de(1, 'm2', 'câu 2a') + ' · ' + de(2, 'm2', 'câu 2') + ' · ' + de(3, 'm3', 'phần 3')],
+        [nm('polysemy and ambiguity', 'đa nghĩa và mơ hồ'), at('u2-13', 'mục 2.13') + ', ' + at('u2-14', '2.14'), de(1, 'm2', 'câu 2a') + ' · ' + de(3, 'm3', 'phần 3')],
+        [nm('presupposition', 'tiền giả định'), at('u4-1', 'mục 4.1'), de(1, 'm1b', 'câu 1b') + ' · ' + de(2, 'm3', 'câu 3') + ' · ' + de(4, 'm1', 'câu 1')],
+        [nm('speech acts', 'hành động ngôn từ'), at('u4-8', 'mục 4.4'), de(1, 'm3', 'câu 3') + ' · ' + de(2, 'm5', 'câu 5') + ' · ' + de(3, 'm4', 'phần 4') + ' · ' + de(4, 'm3', 'câu 3')],
+      ] }),
+      tip('**Hình thái tu từ** và **hành động ngôn từ** có mặt ở cả bốn đề, **tiền giả định** ở ba đề. Ít thời gian thì ôn ba phần ấy trước. Khi trả lời câu về hành động ngôn từ, nhớ nêu **tình huống**: đáp án của Đề 2 và Đề 4 ghi rõ là không có tình huống thì không có điểm.', 'Đề hay hỏi gì nhất?'),
 
       ex({ id: 'q1', title: 'Hai mươi lăm câu ôn cả sách', own, type: 'choice', cols: 2, en: 'All sections, mixed. When you miss one, follow the link in the explanation to reread the right section.', vi: 'Trộn cả bốn phần. Sai câu nào, bấm đường dẫn trong lời giải để đọc lại đúng mục đó.',
         items: [

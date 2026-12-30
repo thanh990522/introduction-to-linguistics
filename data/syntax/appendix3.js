@@ -255,7 +255,7 @@
         ['Chomsky, N. (1964). *Current Issues in Linguistic Theory*. Mouton.', 'Cặp *eager to please / easy to please*, dùng ở ' + at('u2-15', 'mục 17.3.3') + '.'],
         ['Quirk, R., Greenbaum, S., Leech, G. & Svartvik, J. (1985). *A Comprehensive Grammar of the English Language*. Longman.', 'Dùng để so sánh ở ' + at('u2-5', 'mục 9–10') + ', ' + at('u2-7', '11.3') + ', ' + at('u3-4', '30') + ' và trang ' + at('plan', 'Đề cương') + '.'],
         ['Radford, A. (1988). *Transformational Grammar: A First Course*. Cambridge University Press.', 'Dùng ở ' + at('u2-5', 'mục 10') + '.'],
-        ['Tô Minh Thanh (2007). *English Semantics*. Vietnam National University – Ho Chi Minh City Press.', '~Giáo trình Ngữ nghĩa học tiếng Anh~: nguồn thuật ngữ tiếng Việt cho phần Ngữ nghĩa của các đề thi.'],
+        ['Tô Minh Thanh (2007). *English Semantics*. Vietnam National University – Ho Chi Minh City Press.', '~Giáo trình Ngữ nghĩa học tiếng Anh~: nguồn thuật ngữ tiếng Việt cho phần Ngữ nghĩa của các đề thi. Cả cuốn nằm ở tab [Ngữ nghĩa học](#sem).'],
       ),
       html(`<ul class="reff">${links.map(([q, a]) => `<li><a href="#${q.id}">${q.short || q.nav}</a><span>${a.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${LX.plain(LX.md(t))}<small>${HOST(u)}</small></a>`).join('')}</span></li>`).join('')}</ul>`),
       h('4', 'Credits', 'Ghi công'),
