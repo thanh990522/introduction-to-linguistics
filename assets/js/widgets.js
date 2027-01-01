@@ -168,8 +168,8 @@
   W.gloss = (el, o) => {
     const data = terms(o); let q = '';
     const rows = () => {
-      const f = LX.fold(q.trim()), hit = data.filter((x) => !f || LX.fold(x.slice(0, 5).join(' ')).includes(f));
-      return `<p class="afn" aria-live="polite">${hit.length} thuật ngữ</p><div class="scroll"><table class="glt stk"><thead><tr><th>Term</th><th>Thuật ngữ tiếng Việt</th><th>Giải thích ngắn</th><th>Ví dụ</th><th>Học ở</th></tr></thead><tbody>${hit.map((x) => `<tr><th scope="row" lang="en">${x[0]}</th><td><b>${x[1]}</b></td><td>${md(x[2])}</td><td data-h="Ví dụ">${md(x[3])}</td><td data-h="Học ở"><a href="#${x[4]}">${(LX.byId.get(x[4]).short || LX.byId.get(x[4]).nav).split(', ').map((t) => /\d|[A-D]$/.test(t) ? `<span class="${t.length < 11 ? 'lbw' : 'lbl'}">${t.replace(' ', '\u00a0')}</span>` : t).join(', ')}</a></td></tr>`).join('') || '<tr><td colspan="5">Không có thuật ngữ nào khớp.</td></tr>'}</tbody></table></div>`;
+      const f = LX.fold(q.trim()), hit = data.filter((x) => !f || LX.fold(LX.plain(x.slice(0, 5).join(' '))).includes(f));
+      return `<p class="afn" aria-live="polite">${hit.length} thuật ngữ</p><div class="scroll"><table class="glt stk"><thead><tr><th>Term</th><th>Thuật ngữ tiếng Việt</th><th>Giải thích ngắn</th><th>Ví dụ</th><th>Học ở</th></tr></thead><tbody>${hit.map((x) => `<tr><th scope="row" lang="en">${x[0]}</th><td><b>${x[1]}</b></td><td>${md(x[2])}</td><td data-h="Ví dụ">${md(x[3])}</td><td data-h="Học ở"><a href="#${x[4]}">${(LX.byId.get(x[4]).short || LX.byId.get(x[4]).nav).split(', ').map((t) => /\d|[A-D]$/.test(t) ? `<span class="${t.length < 11 ? 'lbw' : 'lbl'}">${t.replace(' ', '\u00a0')}</span>` : t).join(', ')}</a>${o && o.source ? o.source(x) : ''}</td></tr>`).join('') || '<tr><td colspan="5">Không có thuật ngữ nào khớp.</td></tr>'}</tbody></table></div>`;
     };
     el.className = 'afx';
     el.innerHTML = `<div class="row"><label class="afq">${ic('search')}<input type="search" placeholder="Lọc: ${(o && o.ph) || 'allomorph, tha hinh vi'}…" aria-label="Lọc thuật ngữ"></label></div><div class="afr">${rows()}</div>`;

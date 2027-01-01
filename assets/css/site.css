@@ -766,3 +766,14 @@ a.card:hover { background: var(--panel-2); }
   .aft td.vi, .aft td:last-child { flex: 1 0 100%; }
   .aft .afg { padding: 0; border: 0; }
 }
+
+/* Giữ cả bốn tab trong tầm nhìn khi thanh công cụ chiếm nhiều chỗ. */
+.tabs { container: books / inline-size; }
+@container books (max-width: 39rem) {
+  .tab { padding-inline: .55rem; font-size: .9rem; }
+  .tab small { font-size: .75rem; }
+}
+@container books (max-width: 33rem) {
+  .tab { flex: 1 0 0; min-width: 0; padding-inline: .15rem; text-align: center; white-space: normal; text-wrap: balance; font-size: clamp(.75rem, 3.25cqw, .86rem); }
+  .tab small { display: none; }
+}
