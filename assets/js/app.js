@@ -161,6 +161,18 @@
       (p.blocks || []).forEach((b, i) => {
         if (b.k === 'h' || b.k === 'ex') { push(); seg = { p, at: b.k === 'h' ? b.id : p.id + '-' + b.id, title: b.k === 'h' ? LX.plain(LX.md(b.vi)) + ' · ' + LX.plain(LX.md(b.en)) : LX.plain(LX.md(b.title || 'Exercise ' + b.no)) + ' · ' + LX.plain(LX.md(p.vi)), text: '' };
           if (b.k === 'ex') { seg.ex = true; seg.show = LX.plain(LX.md(b.vi || '')) + ' ' + LX.plain(LX.md(b.en || '')); } }   // kết quả tìm kiếm không để lộ đáp án
+        // Bài có liên kết tới từng câu. Tìm cả lời giải nhưng chỉ hiển thị đề.
+        if (b.k === 'ex' && b.items[0]?.anchor) {
+          const group = seg;
+          group.text = group.show;
+          b.items.forEach((item) => {
+            push();
+            const show = LX.plain(item.q);
+            seg = { p, at: item.anchor, title: group.title + ' · Câu ' + item.n, ex: true,
+              show, text: show + ' ' + LX.plain(item.a + ' ' + item.w) };
+          });
+          return;
+        }
         if (b.k !== 'w' && b.k !== 'h') seg.text += ' ' + LX.plain(LX.R[b.k](b, p, i).replace(/<button\b[^>]*\sdata-(?:g|act)=[\s\S]*?<\/button>/g, ' '));   // bỏ chữ trên nút điều khiển
         if (b.k === 'w' && LX.W[b.name].text) seg.text += ' ' + LX.plain(LX.W[b.name].text(b.o));
       });

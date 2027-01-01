@@ -78,3 +78,51 @@ html[data-book='research'][data-theme='dark'] {
 [data-book='research'] .ians .research-pair { display: grid; gap: .4rem; font-weight: 400; color: var(--ink); }
 [data-book='research'] .foot .bi { margin-top: .6rem; gap: .15rem; }
 .pause-bar strong { flex: none; font-variant-numeric: tabular-nums; }
+
+/* Bài tập trong sách */
+.research-index > div { display: grid; grid-template-columns: 1fr auto; gap: 1rem; }
+.research-index > div > a + a { font-size: .88rem; text-align: center; text-decoration: underline; }
+.workbook-nav, .workbook-ref { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.workbook-nav a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--accent); background: var(--panel); border-radius: .5rem; text-decoration: none; }
+.workbook-nav a:hover { background: var(--panel-2); }
+.workbook-nav [aria-current] { background: var(--board); color: var(--chalk); }
+.workbook-ref { font: 500 .85rem/1.4 var(--sans); margin-block: .4rem; color: var(--ink-2); }
+.workbook-ref .research-pair > span { display: inline; margin-right: .5rem; }
+.workbook-ref .pg { color: var(--accent); line-height: 1.4; white-space: normal; }
+.body:has(.workbook-nav) .ians .research-pair { background: var(--panel); border-left: .25rem solid var(--accent); padding: .7rem .9rem; margin: .35rem 0 .75rem; }
+@container main (min-width: 46rem) {
+  .body:has(.workbook-nav) :is(.iq, .why) > .bi, .body:has(.workbook-nav) .ians .research-pair {
+    grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .body:has(.workbook-nav) .iq { width: 100%; }
+  [data-lang='en'] .body:has(.workbook-nav) .ians .research-pair, [data-lang='vi'] .body:has(.workbook-nav) .ians .research-pair { grid-template-columns: 1fr; }
+}
+@container main (max-width: 36rem) {
+  .research-index > div { gap: .25rem; }
+  .research-index a { gap: .45rem; }
+  .research-index small { display: none; }
+  .workbook-nav { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .workbook-nav a { width: 100%; }
+}
+.wb-flow { display: block; border: 1px solid var(--line-2); border-radius: .45rem; padding: .4rem .7rem; background: var(--sheet); }
+.research-pair > span:has(.wb-flow) { text-align: center; }
+.workbook-ref:target { background: var(--panel-2); outline: .15rem solid var(--accent); border-radius: .4rem; }
+.wb-data { margin-top: .65rem; padding: .6rem .85rem; background: var(--panel); border: 1px solid var(--line); border-radius: .55rem; font-size: .93rem; }
+.wb-data summary { color: var(--accent); cursor: pointer; font-weight: 600; }
+.wb-data summary .vi { margin-left: .5rem; }
+.wb-data[open] summary, .wb-data p + p { margin-bottom: .6rem; }
+.wb-data p + p, .wb-data table { margin-top: .6rem; }
+.wb-data table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.wb-data th, .wb-data td { text-align: center; padding: .35rem .25rem; border-bottom: 1px solid var(--line); }
+.wb-data th { color: var(--ink); background: var(--panel-2); }
+.wb-data summary .en + .vi::before { content: '· '; }
+[data-lang='vi'] .wb-data summary .vi { margin: 0; }
+[data-lang='vi'] .wb-data summary .en, [data-lang='vi'] .wb-data summary .vi::before { display: none; }
+@container main (min-width: 46rem) {
+  .wb-data .bi { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+}
+@container main (max-width: 29rem) {
+  .wb-data { padding: .55rem .4rem; }
+  .wb-data table { font-size: .8rem; }
+  .wb-data th, .wb-data td { padding: .3rem .1rem; }
+}
